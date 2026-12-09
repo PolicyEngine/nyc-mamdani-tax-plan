@@ -13,7 +13,7 @@
 
 ## Tax year 2027 static effects
 
-| Plan | NYC revenue ($B) | Federal income tax ($B) | Net income ($B) | Tax units paying | Kish n | People in them | Mean per paying unit |
+| Plan | Change in NYC tax ($B) | Federal income tax ($B) | Net income ($B) | Tax units paying | Kish n | People in them | Mean per paying unit |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | December 2026 plan, marginal reading | $1.16 | $0.00 | -$1.16 | 136,528 | 3.7 | 303,418 (3.51%) | $8,498 |
 | December 2026 plan, whole-income reading | $3.92 | $0.00 | -$3.92 | 136,528 | 3.7 | 303,418 (3.51%) | $28,697 |

@@ -4,7 +4,9 @@ Source: New York State Department of Taxation and Finance, "Personal Income Tax
 Filers, Summary Dataset 2 - Major Items and Income & Deduction Components by
 Place of Residence and Broad Income Range: Beginning Tax Year 2015"
 (data.ny.gov id f3t7-zvbx), rows for tax year 2024, full-year residents, place
-of residence "All New York City". The rows include returns of dependent filers.
+of residence "All New York City": full-year New York State residents who lived
+in New York City at the end of the year. DTF counts every return filed; nothing
+in its documentation excludes dependent filers.
 """
 
 SOURCE_URL = (
@@ -25,15 +27,18 @@ TY2024_NYC = {
     "ny_agi_1m_plus": 189_661_071_619,
     "taxable_income_1m_plus": 185_940_603_836,
 }
-# The returns over $1 million of NY AGI carry this much taxable income above
-# $1 million each, at least: their taxable income less $1 million per return.
-# Returns whose taxable income falls below $1 million make it a lower bound.
+# In total, the returns over $1 million of NY AGI carry at least this much
+# taxable income above $1 million: their taxable income less $1 million per
+# return. Returns in the group with taxable income under $1 million make it a
+# lower bound, and no return under $1 million of NY AGI has taxable income over
+# $1 million, since taxable income is NY AGI less deductions and exemptions.
 TY2024_NYC["taxable_income_excess_over_1m_lower_bound"] = (
     TY2024_NYC["taxable_income_1m_plus"] - TY2024_NYC["returns_1m_plus"] * 1e6
 )
 
 # The gate a dataset's 2024 NYC tail must pass before this analysis reports
-# 2027 revenue from it. Set before any screened dataset was run.
+# 2027 revenue from it. Written after the certified local and national files
+# were run, and before screen_dataset.zsh ran on any other build.
 GATE = {
     "tolerance": 0.25,
     "min_kish_n_1m_plus": 30,

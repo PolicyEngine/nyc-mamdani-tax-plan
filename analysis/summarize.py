@@ -238,7 +238,7 @@ def tables(summary: dict) -> str:
         )
     lines += ["", "## Tax year 2027 static effects", ""]
     lines.append(
-        "| Plan | NYC revenue ($B) | Federal income tax ($B) | Net income ($B) "
+        "| Plan | Change in NYC tax ($B) | Federal income tax ($B) | Net income ($B) "
         "| Tax units paying | Kish n | People in them | Mean per paying unit |"
     )
     lines.append("|---|---:|---:|---:|---:|---:|---:|---:|")
