@@ -1,0 +1,98 @@
+"""Cut New York State or New York City rows out of the certified local-area dataset.
+
+Usage: uv run python analysis/cut_subset.py <source .h5> <output .h5> <manifest .json> [--nyc]
+
+With ``--nyc``, keep only households in the five boroughs (county FIPS 36005,
+36047, 36061, 36081, 36085); households elsewhere pay no NYC income tax, so the
+reform cannot change them.
+
+policyengine.py's managed surface can't scope the certified local-area file
+(``populace_us_2024_acs_local``) to one state, because that file carries legacy
+SPM declarations, and a national run over its 1.6M households needs far more
+memory than one state. So this script keeps every household with state FIPS 36
+and every person and group entity that belongs to one, leaving all columns and
+weights unchanged. The analysis then runs on the subset as an explicit local
+(unmanaged) dataset, and the manifest records the source hash, row counts and
+weight sums so the cut can be checked and rebuilt.
+"""
+
+import hashlib
+import json
+import sys
+
+import pandas as pd
+
+GROUP_ENTITIES = ["tax_unit", "spm_unit", "family", "marital_unit"]
+NYC_COUNTY_FIPS = ["36005", "36047", "36061", "36081", "36085"]
+
+
+def sha256(path: str) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 24), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def main(
+    source: str,
+    output: str,
+    manifest_path: str,
+    state_fips: int = 36,
+    nyc: bool = False,
+) -> None:
+    manifest = {
+        "source": source,
+        "source_sha256": sha256(source),
+        "state_fips": state_fips,
+        "county_fips": NYC_COUNTY_FIPS if nyc else None,
+    }
+    with pd.HDFStore(source, mode="r") as store:
+        household = store["/household"]
+        person = store["/person"]
+        groups = {name: store[f"/{name}"] for name in GROUP_ENTITIES}
+        time_period = store["/_time_period"]
+        staging_metadata = store["/_populace_staging_metadata"]
+
+    keep_hh = household["state_fips"] == state_fips
+    if nyc:
+        keep_hh &= household["county_fips"].astype(str).isin(NYC_COUNTY_FIPS)
+    hh_ids = set(household.loc[keep_hh, "household_id"])
+    keep_person = person["person_household_id"].isin(hh_ids)
+    out = {"household": household[keep_hh], "person": person[keep_person]}
+    for name, frame in groups.items():
+        member_ids = set(person.loc[keep_person, f"person_{name}_id"])
+        out[name] = frame[frame[f"{name}_id"].isin(member_ids)]
+        # Every kept group must have all of its members kept: a group that
+        # straddles the state line would be cut in half.
+        all_members = person.loc[person[f"person_{name}_id"].isin(member_ids)]
+        straddling = (~all_members["person_household_id"].isin(hh_ids)).sum()
+        manifest[f"{name}_members_outside_state"] = int(straddling)
+
+    manifest["rows"] = {
+        name: {"source": len(frame), "subset": len(out[name])}
+        for name, frame in [
+            ("household", household),
+            ("person", person),
+            *groups.items(),
+        ]
+    }
+    manifest["household_weight_sum"] = {
+        "source_kept": float(household.loc[keep_hh, "household_weight"].sum()),
+        "subset": float(out["household"]["household_weight"].sum()),
+    }
+
+    with pd.HDFStore(output, mode="w") as store:
+        for name, frame in out.items():
+            store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
+        store.put("/_time_period", time_period, format="table")
+        store.put("/_populace_staging_metadata", staging_metadata, format="table")
+    manifest["output"] = output
+    manifest["output_sha256"] = sha256(output)
+    with open(manifest_path, "w") as f:
+        json.dump(manifest, f, indent=2)
+    print(json.dumps(manifest, indent=2))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2], sys.argv[3], nyc="--nyc" in sys.argv[4:])
