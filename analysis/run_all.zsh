@@ -47,6 +47,9 @@ done
 step "summarize"
 py analysis/summarize.py $RUNS results results/data/nyc_subset_manifest.json
 
+step "benchmark gate (recorded in results/gate.json; this file fails it)"
+py analysis/benchmark_gate.py $RUNS results results/data/nyc_subset_manifest.json || true
+
 step "probe the national certified dataset's NYC tail, for comparison"
 py analysis/probe_data.py populace_us_2024 2024 results/probe/populace_us_2024_2024.json
 if (( ! tests_ok )); then
