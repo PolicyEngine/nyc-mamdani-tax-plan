@@ -13,18 +13,25 @@ runs whose tax units, households, weights, wages or long-term capital gains
 differ.
 
 It reports weighted totals for all NYC tax units and for those over $1 million
-of NY AGI under each version, and measures, from the cut and the two runs, the
-inputs that policyengine-us reads differently since 2.2.2:
-- estate and trust income, which federal gross income counts since #9633;
-- state income tax refunds, which federal gross income counts and New York
-  subtracts since #9422;
-- the stored tax-unit roles, which policyengine-us uses since #9617 (2.2.2
-  assigned head and spouse by age), measured over tax units where the file
-  marks an adult as a dependent;
-- the tax-unit mortgage-interest inputs, which policyengine-us stopped reading
-  in #9605 (2.2.2 used them when the person-level input was zero).
-Sums over people count only the head and spouse the file names, since
-policyengine-us leaves dependents' income out of the unit's gross income.
+of NY AGI under each version, then splits the change in federal AGI and in NY
+AGI by cause, from the cut and the two runs:
+- Estate and trust income, which federal gross income counts since #9633, and
+  state income tax refunds, which federal gross income counts and New York
+  subtracts since #9422. Both are summed over each unit's head and spouse,
+  since policyengine-us leaves dependents' income out of gross income.
+- What remains of each unit's change, grouped by the first of these it meets:
+  - its head or spouse differs between the versions (2.2.2 assigned them by
+    age; since #9617 policyengine-us reads the roles the file stores);
+  - federal: a head or spouse has disability benefits (counted in gross income
+    since #10185), or traditional IRA contributions (deduction phased out with
+    income since #10032); New York: a head or spouse has taxable retirement
+    distributions (in New York's pension exclusion since #9423);
+  - other units.
+  A unit's remainder can mix causes; the groups say where the change sits,
+  not what each rule change alone does.
+It also counts the units that lose mortgage interest because policyengine-us
+stopped reading the file's tax-unit mortgage-interest columns in #9605 (2.2.2
+used them when the person-level input was zero).
 """
 
 import hashlib
@@ -52,6 +59,13 @@ VARIABLES = [
 ]
 # Inputs whose per-unit values must match exactly across versions.
 UNCHANGED = ["employment_income", "long_term_capital_gains"]
+RETIREMENT_DISTRIBUTIONS = [
+    "taxable_ira_distributions",
+    "taxable_401k_distributions",
+    "taxable_403b_distributions",
+    "taxable_sep_distributions",
+    "keogh_distributions",
+]
 
 
 def sha256(path: Path) -> str:
@@ -67,6 +81,43 @@ def model_version(meta: dict) -> str:
     if "policyengine_us" in meta:
         return meta["policyengine_us"]
     return meta["bundle"]["model_version"]
+
+
+def first_by_age(unit, age, eligible) -> np.ndarray:
+    """The oldest eligible member of each unit, earlier members first on ties.
+
+    policyengine-core's get_rank sorts with a stable argsort over members in
+    file order, so equal ages go to the member listed first.
+    """
+    order = np.arange(len(unit))
+    frame = pd.DataFrame({"unit": unit, "age": age, "order": order})[eligible]
+    first = frame.sort_values(
+        ["unit", "age", "order"], ascending=[True, False, True]
+    ).groupby("unit", sort=False)
+    chosen = np.zeros(len(unit), dtype=bool)
+    chosen[first.head(1)["order"].to_numpy()] = True
+    return chosen
+
+
+def filers_222(person: pd.DataFrame) -> np.ndarray:
+    """Head and spouse as policyengine-us 2.2.2 assigns them.
+
+    2.2.2's is_tax_unit_head takes the oldest member who isn't a child
+    (is_child: age under 18). Its is_tax_unit_spouse takes the next oldest
+    such member, unless any member of the unit is separated.
+    """
+    unit = person["person_tax_unit_id"].to_numpy()
+    age = person["age"].to_numpy()
+    adult = age >= 18
+    head = first_by_age(unit, age, adult)
+    separated = (
+        pd.Series(person["is_separated"].astype(bool).to_numpy())
+        .groupby(unit)
+        .transform("any")
+        .to_numpy()
+    )
+    spouse = first_by_age(unit, age, adult & ~head & ~separated)
+    return head | spouse
 
 
 def main(old_path: str, new_path: str, dataset: str, out_path: str) -> None:
@@ -91,7 +142,7 @@ def main(old_path: str, new_path: str, dataset: str, out_path: str) -> None:
         if not np.array_equal(old[f"{entity}.weight"], new[f"{entity}.weight"]):
             raise AssertionError(f"{entity} weights differ between the runs")
     for name in UNCHANGED:
-        if not np.allclose(old[f"tax_unit.{name}"], new[f"tax_unit.{name}"], atol=0.01):
+        if not np.array_equal(old[f"tax_unit.{name}"], new[f"tax_unit.{name}"]):
             raise AssertionError(f"{name} differs between the runs")
     ids = new["tax_unit.tax_unit_id"]
     weight = new["tax_unit.weight"]
@@ -105,8 +156,16 @@ def main(old_path: str, new_path: str, dataset: str, out_path: str) -> None:
     def count(mask) -> dict:
         return {"tax_units": int(mask.sum()), "weighted": total(mask)}
 
+    def change(name):
+        return new[f"tax_unit.{name}"] - old[f"tax_unit.{name}"]
+
+    def above_1m(run):
+        return np.maximum(run["tax_unit.nyc_taxable_income"] - OVER, 0)
+
     tail_old = old["tax_unit.ny_agi"] > OVER
     tail_new = new["tax_unit.ny_agi"] > OVER
+    either_tail = tail_old | tail_new
+    largest_ny_agi = np.maximum(old["tax_unit.ny_agi"], new["tax_unit.ny_agi"])
     out = {
         "inputs": {
             "nyc_cut_sha256": cut_sha,
@@ -125,8 +184,8 @@ def main(old_path: str, new_path: str, dataset: str, out_path: str) -> None:
         },
         "over_1m_ny_agi": {"old": count(tail_old), "new": count(tail_new)},
         "taxable_income_above_1m": {
-            "old": total(np.maximum(old["tax_unit.nyc_taxable_income"] - OVER, 0)),
-            "new": total(np.maximum(new["tax_unit.nyc_taxable_income"] - OVER, 0)),
+            "old": total(above_1m(old)),
+            "new": total(above_1m(new)),
         },
         "totals": {
             name: {
@@ -134,100 +193,116 @@ def main(old_path: str, new_path: str, dataset: str, out_path: str) -> None:
                 "all_new": total(new[f"tax_unit.{name}"]),
                 "over_1m_old": total(old[f"tax_unit.{name}"], tail_old),
                 "over_1m_new": total(new[f"tax_unit.{name}"], tail_new),
-                "tax_units_changed": int(
-                    (
-                        np.abs(new[f"tax_unit.{name}"] - old[f"tax_unit.{name}"]) > 1
-                    ).sum()
-                ),
+                "tax_units_changed": int((np.abs(change(name)) > 1).sum()),
             }
             for name in VARIABLES
         },
     }
 
     with pd.HDFStore(cut, mode="r") as store:
-        person = store["/person"]
+        person = store["/person"].reset_index(drop=True)
         tax_unit = store["/tax_unit"].set_index("tax_unit_id")
     if set(person["person_tax_unit_id"]) != set(ids) or set(tax_unit.index) != set(ids):
         raise AssertionError("the cut's tax units differ from the runs'")
-    filer = person["tax_unit_role_input"].isin(["HEAD", "SPOUSE"])
-    adult_dependent = (person["tax_unit_role_input"] == "DEPENDENT") & (
-        person["age"] >= 18
-    )
+    # policyengine-us reads the stored roles when every member of a unit has
+    # one (tax_unit_roles_supplied), unless is_tax_unit_head is an input.
+    role = person["tax_unit_role_input"]
+    heads = (role == "HEAD").groupby(person["person_tax_unit_id"]).sum()
+    if (
+        "is_tax_unit_head" in person
+        or not role.isin(["HEAD", "SPOUSE", "DEPENDENT"]).all()
+        or (heads != 1).any()
+    ):
+        raise AssertionError("the cut doesn't store one head and a role for everyone")
+    filer = role.isin(["HEAD", "SPOUSE"]).to_numpy()
+    filer_changed = filer != filers_222(person)
+
+    def filer_sum(column):
+        return np.where(filer, person[column].clip(lower=0), 0)
+
     people = pd.DataFrame(
         {
             "tax_unit": person["person_tax_unit_id"],
-            "estate_income": np.where(filer, person["estate_income"].clip(lower=0), 0),
-            "salt_refund_income": np.where(
-                filer, person["salt_refund_income"].clip(lower=0), 0
+            "estate_income": filer_sum("estate_income"),
+            "salt_refund_income": filer_sum("salt_refund_income"),
+            "disability_benefits": filer_sum("disability_benefits"),
+            "ira_contributions": filer_sum("traditional_ira_contributions_desired"),
+            "retirement_distributions": sum(
+                filer_sum(column) for column in RETIREMENT_DISTRIBUTIONS
             ),
             "home_mortgage_interest": person["home_mortgage_interest"],
-            "adult_dependent": adult_dependent,
+            "filer_changed": filer_changed,
         }
     )
-    by_unit = (
-        people.groupby("tax_unit")
-        .agg(
-            estate_income=("estate_income", "sum"),
-            salt_refund_income=("salt_refund_income", "sum"),
-            home_mortgage_interest=("home_mortgage_interest", "sum"),
-            adult_dependent=("adult_dependent", "any"),
-        )
-        .reindex(ids)
-    )
+    by_unit = people.groupby("tax_unit").agg("sum").reindex(ids)
     tax_unit = tax_unit.reindex(ids)
+    estate = by_unit["estate_income"].to_numpy()
+    refunds = by_unit["salt_refund_income"].to_numpy()
+    roles = by_unit["filer_changed"].to_numpy() > 0
 
-    def change(name):
-        return new[f"tax_unit.{name}"] - old[f"tax_unit.{name}"]
+    def split(remainder, groups) -> dict:
+        """Each group's share of the remainder; a unit joins its first group."""
+        left = np.ones(len(ids), dtype=bool)
+        result = {}
+        for name, mask in [*groups, ("other", left)]:
+            members = left & mask
+            left &= ~mask
+            moved = members & (np.abs(remainder) > 1)
+            result[name] = {
+                "tax_units": int(members.sum()),
+                "change": total(remainder, members),
+                "tax_units_changed": {
+                    **count(moved),
+                    "over_1m_either_version": int((moved & either_tail).sum()),
+                    "largest_ny_agi_either_version": float(
+                        largest_ny_agi[moved].max() if moved.any() else 0
+                    ),
+                },
+            }
+        return result
 
-    def largest(name, mask) -> float:
-        values = np.maximum(old[f"tax_unit.{name}"], new[f"tax_unit.{name}"])
-        return float(values[mask].max()) if mask.any() else 0.0
-
-    out["changes"] = {
-        "federal_agi": {
-            "all": total(change("adjusted_gross_income")),
-            "over_1m": total(change("adjusted_gross_income"), tail_new),
+    federal = change("adjusted_gross_income")
+    new_york = change("ny_agi")
+    federal_rest = federal - estate - refunds
+    # New York subtracts the refunds that federal AGI now counts.
+    new_york_rest = new_york - federal + refunds
+    out["federal_agi_change"] = {
+        "all": total(federal),
+        "over_1m": total(federal, tail_new),
+        "estate_income": {"all": total(estate), "over_1m": total(estate, tail_new)},
+        "state_income_tax_refunds": {
+            "all": total(refunds),
+            "over_1m": total(refunds, tail_new),
         },
-        "ny_agi": {
-            "all": total(change("ny_agi")),
-            "over_1m": total(change("ny_agi"), tail_new),
-        },
-        "taxable_income_above_1m": out["taxable_income_above_1m"]["new"]
-        - out["taxable_income_above_1m"]["old"],
+        "rest": split(
+            federal_rest,
+            [
+                ("head_or_spouse_changed", roles),
+                ("disability_benefits", by_unit["disability_benefits"].to_numpy() > 0),
+                ("ira_contributions", by_unit["ira_contributions"].to_numpy() > 0),
+            ],
+        ),
     }
-    out["estate_income"] = {
-        "all": total(by_unit["estate_income"]),
-        "over_1m": total(by_unit["estate_income"], tail_new),
+    out["ny_agi_change"] = {
+        "all": total(new_york),
+        "over_1m": total(new_york, tail_new),
+        "federal_agi_change_less_refunds": total(federal - refunds),
+        "rest_of_new_york_change": split(
+            new_york_rest,
+            [
+                ("head_or_spouse_changed", roles),
+                (
+                    "retirement_distributions",
+                    by_unit["retirement_distributions"].to_numpy() > 0,
+                ),
+            ],
+        ),
     }
-    out["state_income_tax_refunds"] = {
-        "all": total(by_unit["salt_refund_income"]),
-        "over_1m": total(by_unit["salt_refund_income"], tail_new),
-    }
-    either_tail = tail_old | tail_new
-
-    def above_1m_change(mask) -> float:
-        above = {
-            run: np.maximum(r["tax_unit.nyc_taxable_income"] - OVER, 0)
-            for run, r in [("old", old), ("new", new)]
-        }
-        return total(above["new"] - above["old"], mask)
-
-    # The AGI change that estate income and refunds leave unexplained.
-    residual = (
-        change("adjusted_gross_income")
-        - by_unit["estate_income"].to_numpy()
-        - by_unit["salt_refund_income"].to_numpy()
-    )
-    roles = by_unit["adult_dependent"].to_numpy()
-    moved = roles & (np.abs(residual) > 1)
-    out["adult_dependents"] = {
-        **count(roles),
-        "federal_agi_change_less_estate_and_refunds": total(residual, roles),
-        "with_that_change": {
-            **count(moved),
-            "tax_units_over_1m_either_version": int((moved & either_tail).sum()),
-            "largest_ny_agi_either_version": largest("ny_agi", moved),
-        },
+    with_estate = estate > 0
+    out["taxable_income_above_1m_change"] = {
+        "all": total(above_1m(new) - above_1m(old)),
+        "units_with_estate_income": total(above_1m(new) - above_1m(old), with_estate),
+        "other_units": total(above_1m(new) - above_1m(old), ~with_estate),
     }
     structured = (
         tax_unit["first_home_mortgage_interest"]
@@ -237,16 +312,11 @@ def main(old_path: str, new_path: str, dataset: str, out_path: str) -> None:
     out["mortgage_interest_dropped"] = {
         **count(dropped),
         "interest": total(structured, dropped),
-        "ny_taxable_income_change": total(change("ny_taxable_income"), dropped),
         "over_1m_either_version": {
             **count(dropped & either_tail),
             "interest": total(structured, dropped & either_tail),
-            "taxable_income_above_1m_change": above_1m_change(dropped),
         },
     }
-    out["changes"]["taxable_income_above_1m_from_estate_income_units"] = (
-        above_1m_change(by_unit["estate_income"].to_numpy() > 0)
-    )
     Path(out_path).write_text(json.dumps(out, indent=2) + "\n")
     print(json.dumps(out, indent=2))
 

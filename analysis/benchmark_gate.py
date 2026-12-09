@@ -4,7 +4,8 @@ Usage: uv run python analysis/benchmark_gate.py <runs dir> <out dir> <NYC cut ma
 
 Reads the 2024 baseline run, compares NYC's tax units over $1 million of NY AGI
 with the tax year 2024 DTF figures in admin.py, and writes ``gate.json``. Exits
-1 if any check fails, so a run script can stop before the 2027 scenarios.
+3 if any check fails, so a run script can stop before the 2027 scenarios and tell
+a failed gate from a crash (exit 1).
 """
 
 import json

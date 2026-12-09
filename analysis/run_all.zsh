@@ -1,6 +1,7 @@
 #!/bin/zsh -f
-# Reproduce every population-run number in the README, from the repository root
-# (analysis/households.zsh makes the household examples):
+# Reproduce every population-run number in the README, from the repository root,
+# except the household examples (analysis/households.zsh) and the version
+# comparison (analysis/compare_versions.py, which needs a 2.2.2 run; see README):
 #   zsh -f analysis/run_all.zsh
 # Needs data/releases/.../populace_us_2024_acs_local.h5 and populace_us_2024.h5
 # (see README, "Reproduce").
