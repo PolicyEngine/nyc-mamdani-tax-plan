@@ -1,0 +1,52 @@
+{
+  "script_sha256": "00b0e565a7b20c5852fba67039488a52ec5ff0b2b80ae8d6263e92d1447f0684",
+  "source": "data/derived/populace_us_2024_acs_local_ny.h5",
+  "source_sha256": "40760f0cd4f136e350cf989490422da1a66ac829a0cd9e22264845a0e2952744",
+  "state_fips": 36,
+  "county_fips": [
+    "36005",
+    "36047",
+    "36061",
+    "36081",
+    "36085"
+  ],
+  "households_by_county_fips": {
+    "36005": 4556,
+    "36047": 9990,
+    "36061": 6244,
+    "36081": 8488,
+    "36085": 1787
+  },
+  "rows": {
+    "household": {
+      "source": 98348,
+      "subset": 31065
+    },
+    "person": {
+      "source": 216135,
+      "subset": 69992
+    },
+    "tax_unit": {
+      "source": 139078,
+      "subset": 48200
+    },
+    "spm_unit": {
+      "source": 98458,
+      "subset": 31108
+    },
+    "family": {
+      "source": 98657,
+      "subset": 31193
+    },
+    "marital_unit": {
+      "source": 177046,
+      "subset": 59840
+    }
+  },
+  "household_weight_sum": {
+    "source": 7548621.202695195,
+    "subset": 3082565.228284384
+  },
+  "output": "data/derived/populace_us_2024_acs_local_nyc.h5",
+  "output_sha256": "b6fc634fd9c54a56ce2c1923ed81830922ac0d0a86c55c97aee7cd6b12739840"
+}

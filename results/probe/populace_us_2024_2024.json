@@ -1,0 +1,110 @@
+{
+  "dataset": "populace_us_2024",
+  "year": 2024,
+  "bundle": {
+    "bundle_id": "us-6.24.0",
+    "country_id": "us",
+    "policyengine_version": "6.24.0",
+    "model_package": "policyengine-us",
+    "model_version": "2.2.2",
+    "data_package": "microcosm-data",
+    "data_version": "0.1.0",
+    "default_dataset": "populace_us_2024",
+    "default_dataset_uri": "hf://policyengine/populace-us/releases/microcosm-us-2024-national/populace-us-2024-spm-20260915/populace_us_2024.h5@0ff35303e4e5c10bf1cfb2da8f65c83d7dfa9ab3",
+    "certified_data_build_id": "populace-us-2024-spm-20260915",
+    "certified_data_artifact_sha256": "6496cc4393d4d3c6574f76eca231de5898c803b9067645591fd5c4d3e65aee84",
+    "data_build_model_version": "2.2.1",
+    "data_build_model_git_sha": "None",
+    "data_build_fingerprint": "None",
+    "compatibility_basis": "legacy_compatible_model_package",
+    "certified_by": "None",
+    "managed_by": "policyengine.py",
+    "runtime_dataset": "populace_us_2024",
+    "runtime_dataset_uri": "hf://policyengine/populace-us/releases/microcosm-us-2024-national/populace-us-2024-spm-20260915/populace_us_2024.h5@0ff35303e4e5c10bf1cfb2da8f65c83d7dfa9ab3",
+    "runtime_dataset_source": "data/releases/microcosm-us-2024-national/populace-us-2024-spm-20260915/populace_us_2024.h5",
+    "runtime_dataset_data_package": "microcosm-data",
+    "runtime_dataset_repo_type": "dataset",
+    "runtime_dataset_revision": "0ff35303e4e5c10bf1cfb2da8f65c83d7dfa9ab3",
+    "runtime_dataset_sha256": "6496cc4393d4d3c6574f76eca231de5898c803b9067645591fd5c4d3e65aee84",
+    "spm": "{'forecast_content_sha256': '335e6755dc8e0bd883e09b76c2bd53a5315683773e44d50085c7d6b8832b6291', 'scenario': 'ce_trend', 'geography_kind': 'county', 'geography_id': None, 'county_vintage': '2020', 'as_of': None}",
+    "legacy_input_renames": "{'would_claim_wic': 'takes_up_wic_if_eligible'}",
+    "scoping": "{'strategy': {'strategy_type': 'row_filter', 'variable_name': 'state_fips', 'variable_value': 36, 'additional_filters': {}}, 'cache_key': 'row_filter:state_fips=36', 'years': {'2024': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': '69770f1a9567564c6b2cd97672f3317ebefc6a127dcf4d17a99b422fe1a744d5'}, '2025': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': '24418a8e16083a84d33715bfc27ba8a4839a96ad3aa7ec1e7ba4a175d0771ef7'}, '2026': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': 'bc28462cc17af2586641f725035f87889b51b8a1a18e95e676107593de35263d'}, '2027': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': '9342d3891bdd6b591dd3a7d98573c64a98d633c642d55b79682bdd325139856a'}, '2028': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': '432530a13762408bddc6b2d3c7de77809d73a1fdeb8250628fd160a792889701'}, '2029': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': '7dcab2d8c6b25a34491bc8b8d2b92580346dbdccb7320473b3a1c3fe1abc9faa'}, '2030': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': 'efc19d1455d5284e995a27fd911dc4f05d9c25c1d3bf7224b2f0c4164e65bfa1'}, '2031': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': '76775f980a54e3efc6d02cd23c0f213b865912b6361fec27b917b373cbac0b78'}, '2032': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': '52b63d0a637946e31d3b0d0ef6daecdb5f0e425ee263362c1d48186e152f811a'}, '2033': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': '98105dac8c561999927555db051442c8230645c2dd8f336ae9e492e852c1308c'}, '2034': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': '90e5ca3b9384b3bf3ae87eb5d140de3efd3ef80bb85bc85a07d592c43f3aa633'}, '2035': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': '097a215def6ec975fd605f91901786c4de7f5e1fdb459c6f6ef42382320b684e'}, '2036': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': 'ee81c6e74617c632f1f0192d9c5b32c2caeef7793c64c65a6eb8ef91824cc52c'}}, 'method': 'native_projected_history_row_filter'}"
+  },
+  "ny_people_weighted": 19868837.08031232,
+  "ny_people_weighted_sum": 19868837.08031232,
+  "nyc_people_weighted": 7209887.4555472,
+  "nyc_tax_units_weighted": 3608423.6358281253,
+  "nyc_income_tax_total": 12170646834.521467,
+  "nyc_taxable_income_total": 349769474667.7909,
+  "nyc_tax_units_over_1m_weighted": 95821.20334787818,
+  "nyc_tax_units_over_1m_records": 24,
+  "nyc_tax_units_over_1m_kish_n": 4.918433523269685,
+  "nyc_taxable_income_over_1m_total": 125776844292.80696,
+  "nyc_taxable_income_excess_over_1m_total": 29955640944.92878,
+  "nyc_agi_over_1m_weighted_units": 95821.20512368728,
+  "nyc_ny_agi_over_1m_weighted_units": 95821.20512368728,
+  "nyc_ny_agi_total": 398803822843.93036,
+  "top_counties": {
+    "KINGS_COUNTY_NY": {
+      "records": 275,
+      "weighted_households": 915104.5555216724
+    },
+    "SUFFOLK_COUNTY_NY": {
+      "records": 187,
+      "weighted_households": 884211.0822159922
+    },
+    "QUEENS_COUNTY_NY": {
+      "records": 248,
+      "weighted_households": 623519.0156797091
+    },
+    "NASSAU_COUNTY_NY": {
+      "records": 172,
+      "weighted_households": 536918.2189089039
+    },
+    "NEW_YORK_COUNTY_NY": {
+      "records": 165,
+      "weighted_households": 524789.0106909524
+    },
+    "BRONX_COUNTY_NY": {
+      "records": 135,
+      "weighted_households": 422880.54758092435
+    },
+    "ERIE_COUNTY_NY": {
+      "records": 101,
+      "weighted_households": 401479.14617883944
+    },
+    "WESTCHESTER_COUNTY_NY": {
+      "records": 89,
+      "weighted_households": 388089.17122753465
+    },
+    "MONROE_COUNTY_NY": {
+      "records": 102,
+      "weighted_households": 316387.1798253939
+    },
+    "ONONDAGA_COUNTY_NY": {
+      "records": 49,
+      "weighted_households": 275310.60793210205
+    },
+    "RICHMOND_COUNTY_NY": {
+      "records": 58,
+      "weighted_households": 219704.0700471913
+    },
+    "ORANGE_COUNTY_NY": {
+      "records": 57,
+      "weighted_households": 178231.9977300373
+    },
+    "DUTCHESS_COUNTY_NY": {
+      "records": 33,
+      "weighted_households": 152367.22689223272
+    },
+    "ROCKLAND_COUNTY_NY": {
+      "records": 41,
+      "weighted_households": 114633.40744594508
+    },
+    "BROOME_COUNTY_NY": {
+      "records": 23,
+      "weighted_households": 112765.04768852866
+    }
+  },
+  "seconds": 30.6
+}

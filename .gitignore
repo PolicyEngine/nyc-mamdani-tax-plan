@@ -1,5 +1,5 @@
 .venv/
-data/
+/data/
 *.h5
 __pycache__/
 .ipynb_checkpoints/
@@ -7,3 +7,4 @@ __pycache__/
 .venv-upstream/
 .tmp-tests/
 results/runs/*.npz
+results/screen/*/runs/*.npz

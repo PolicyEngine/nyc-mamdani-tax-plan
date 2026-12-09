@@ -1,0 +1,41 @@
+{
+  "source": "data/releases/microcosm-us-2024-local/populace-us-2024-buildo-acs-local-766b7c7-20261017T030317Z/populace_us_2024_acs_local.h5",
+  "source_sha256": "3ce781c440a7f933b1d952ff4e9d9f65f4698c64b94d2fad165af0c662838d6c",
+  "state_fips": 36,
+  "tax_unit_members_outside_state": 0,
+  "spm_unit_members_outside_state": 0,
+  "family_members_outside_state": 0,
+  "marital_unit_members_outside_state": 0,
+  "rows": {
+    "household": {
+      "source": 1586908,
+      "subset": 98348
+    },
+    "person": {
+      "source": 3587263,
+      "subset": 216135
+    },
+    "tax_unit": {
+      "source": 2175528,
+      "subset": 139078
+    },
+    "spm_unit": {
+      "source": 1589568,
+      "subset": 98458
+    },
+    "family": {
+      "source": 1594874,
+      "subset": 98657
+    },
+    "marital_unit": {
+      "source": 2867105,
+      "subset": 177046
+    }
+  },
+  "household_weight_sum": {
+    "source_state": 7548621.202695195,
+    "subset": 7548621.202695195
+  },
+  "output": "data/derived/populace_us_2024_acs_local_ny.h5",
+  "output_sha256": "40760f0cd4f136e350cf989490422da1a66ac829a0cd9e22264845a0e2952744"
+}

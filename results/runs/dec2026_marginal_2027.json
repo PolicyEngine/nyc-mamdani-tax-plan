@@ -1,0 +1,58 @@
+{
+  "dataset": "data/derived/populace_us_2024_acs_local_nyc.h5",
+  "dataset_sha256": "b6fc634fd9c54a56ce2c1923ed81830922ac0d0a86c55c97aee7cd6b12739840",
+  "year": 2027,
+  "scenario": "dec2026_marginal",
+  "plan": {
+    "key": "dec2026_marginal",
+    "label": "December 2026 plan, marginal reading",
+    "brackets": [
+      [
+        1000000,
+        0.02
+      ],
+      [
+        2500000,
+        0.03
+      ]
+    ],
+    "mode": "marginal"
+  },
+  "code_sha256": {
+    "reform.py": "59edb54b354d0402f7f1f26b280453ac7f28e33a7896ddca423deef6f05b2cc2",
+    "run_scenario.py": "c61068fe98292b67e5322b56016102055cfae0972b9d7f58eae59be7ef830257"
+  },
+  "errors": {},
+  "policyengine": "6.24.0",
+  "bundle": {
+    "managed_by": "policyengine.py",
+    "runtime_dataset": "populace_us_2024_acs_local_nyc",
+    "runtime_dataset_uri": "data/derived/populace_us_2024_acs_local_nyc.h5",
+    "runtime_dataset_source": "data/derived/populace_us_2024_acs_local_nyc.h5",
+    "data_selection": "explicit_local_unmanaged",
+    "compatibility_basis": "unverified_explicit_local_unmanaged",
+    "certified_by": null,
+    "country_id": "us",
+    "model_package": "policyengine-us",
+    "model_version": "2.2.2",
+    "policyengine_version": "6.24.0",
+    "runtime_packages": {
+      "policyengine": "6.24.0",
+      "policyengine-us": "2.2.2",
+      "policyengine-core": "3.34.10",
+      "spm-calculator": "1.1.0"
+    },
+    "runtime_dataset_sha256": "b6fc634fd9c54a56ce2c1923ed81830922ac0d0a86c55c97aee7cd6b12739840",
+    "spm": {
+      "forecast_content_sha256": "335e6755dc8e0bd883e09b76c2bd53a5315683773e44d50085c7d6b8832b6291",
+      "scenario": "ce_trend",
+      "geography_kind": "county",
+      "geography_id": null,
+      "county_vintage": "2020",
+      "as_of": null
+    },
+    "legacy_input_renames": {}
+  },
+  "seconds": 44.6,
+  "peak_rss_gib": 4.51
+}
