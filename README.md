@@ -31,7 +31,7 @@ The households live in Manhattan unless the table says otherwise, and they have 
 - **Federal and New York State income tax do not change** for any example household, so each household's net income falls by exactly its added city tax.
 - **Only city residents pay.** The Westchester resident with $3 million of wages pays nothing, because the city income tax applies only to city residents ([Tax Law § 1301](https://www.nysenate.gov/legislation/laws/TAX/1301)).
 
-These examples run policyengine-us 2.184.2, the latest release, directly. The latest policyengine.py release pins policyengine-us 2.2.2, which cuts NYC's rates from 2027. 2.184.2 keeps them through 2029, as [Chapter 127 of the Laws of 2026](https://www.nysenate.gov/legislation/bills/2025/A11561) provides. Household results do not depend on the microdata, so the benchmark failure below does not affect them.
+These examples run policyengine-us 2.184.2, the latest release as of December 9, 2026, directly. policyengine.py 6.25.0, its latest release on that date, pins policyengine-us 2.2.2, which cuts NYC's rates from 2027. 2.184.2 keeps them through 2029, as [Chapter 127 of the Laws of 2026](https://www.nysenate.gov/legislation/bills/2025/A11561) provides. Household results do not depend on the microdata, so the benchmark failure below does not affect them.
 
 ## Revenue: no estimate yet
 

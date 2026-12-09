@@ -10,7 +10,7 @@ tests/test_reform.py::test_once_per_return_regardless_of_household_size
 tests/test_reform.py::test_zero_before_start_year
 tests/test_reform.py::test_marginal_reading_monotone_in_wages
 tests/test_reform.py::test_whole_reading_jumps_at_thresholds
-  /Users/maxghenis/PolicyEngine/nyc-mamdani-tax-plan/.venv/lib/python3.12/site-packages/policyengine_us/variables/gov/irs/income/taxable_income/adjusted_gross_income/irs_gross_income/unemployment_insurance/taxable_unemployment_insurance.py:22: RuntimeWarning: invalid value encountered in divide
+  <repo>/.venv/lib/python3.12/site-packages/policyengine_us/variables/gov/irs/income/taxable_income/adjusted_gross_income/irs_gross_income/unemployment_insurance/taxable_unemployment_insurance.py:22: RuntimeWarning: invalid value encountered in divide
     share = where(tax_unit_uc > 0, person_uc / tax_unit_uc, 0)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
@@ -71,21 +71,21 @@ tests/test_reform.py::test_whole_reading_jumps_at_thresholds
             12599824  peak memory footprint
 12:27:53Z reuse the New York State cut: its hashes match its manifest
 12:27:53Z cut New York City from the New York State cut
-/Users/maxghenis/PolicyEngine/nyc-mamdani-tax-plan/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+<repo>/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
   store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
-/Users/maxghenis/PolicyEngine/nyc-mamdani-tax-plan/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+<repo>/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
   store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
-/Users/maxghenis/PolicyEngine/nyc-mamdani-tax-plan/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+<repo>/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
   store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
-/Users/maxghenis/PolicyEngine/nyc-mamdani-tax-plan/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+<repo>/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
   store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
-/Users/maxghenis/PolicyEngine/nyc-mamdani-tax-plan/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+<repo>/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
   store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
-/Users/maxghenis/PolicyEngine/nyc-mamdani-tax-plan/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+<repo>/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
   store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
-/Users/maxghenis/PolicyEngine/nyc-mamdani-tax-plan/analysis/cut_subset.py:104: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+<repo>/analysis/cut_subset.py:104: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
   store.put("/_time_period", time_period, format="table")
-/Users/maxghenis/PolicyEngine/nyc-mamdani-tax-plan/analysis/cut_subset.py:105: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+<repo>/analysis/cut_subset.py:105: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
   store.put("/_populace_staging_metadata", staging_metadata, format="table")
 {
   "script_sha256": "00b0e565a7b20c5852fba67039488a52ec5ff0b2b80ae8d6263e92d1447f0684",
