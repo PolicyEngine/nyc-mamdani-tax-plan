@@ -8,12 +8,13 @@ Two plans, each under two readings of how the extra rate applies:
 - **Campaign plan / Fair Share Act** (campaign revenue plan, 2025; S8577/A8953):
   2% on NYC taxable income above $1 million.
 
-Neither source says whether the extra rate applies only to income above each
+The sources disagree on whether the extra rate applies only to income above each
 threshold (``marginal``, a new top bracket) or to all of a filer's income once it
-crosses the threshold (``whole``, which creates a jump at each threshold). The
-Fair Share Act's sponsor describes the marginal reading; the bill text and the
-mayor's "$20,000 at $1 million" example fit the whole-income reading. So every
-plan is scored both ways.
+crosses the threshold (``whole``, which creates a jump at each threshold), and
+none settles it. The Fair Share Act's sponsors describe the marginal reading; the
+bill text and the campaign plan's "$20,000 at $1 million" example fit the
+whole-income reading; the December release says neither. So the pipeline runs
+every plan both ways.
 
 The base is NYC taxable income (Form IT-201 line 47, ``nyc_taxable_income``), the
 base the Fair Share Act names. Thresholds are the same for every filing status,
@@ -22,9 +23,10 @@ as in every source.
 policyengine-us carries a contributed version of the campaign plan
 (``policyengine_us.reforms.local.ny.mamdani_income_tax``). The version pinned by
 the latest policyengine.py bundle (policyengine-us 2.2.2) levies it once per
-tax-unit member, which multiplies the tax by household size; policyengine-us
-fixed that in PolicyEngine/policyengine-us#9683 (2026-09-29), after the pinned
-release. This module implements the fixed semantics so the analysis can run on
+tax-unit member, which multiplies the tax by the number of people in the tax
+unit. policyengine-us fixed that in PolicyEngine/policyengine-us#9683
+(2026-09-29), but the 2.2 release line that policyengine.py pins does not carry
+the fix. This module implements the fixed semantics so the analysis can run on
 the certified bundle. ``tests/`` checks it against a closed form, the baseline,
 and the fixed upstream reform.
 
