@@ -1,12 +1,18 @@
 {
   "assumptions": {
-    "baseline_marginal_rate_by_class": {
-      "$10M+": 0.54776,
-      "$1M-$5M": 0.5352600000000001,
-      "$5M-$10M": 0.54176
-    },
     "bins_per_class": 20000,
+    "federal_rates": {
+      "dividend_share_of_dividends_and_interest": 0.3900388457090294,
+      "ordinary": 0.4,
+      "preferential": 0.23800000000000002
+    },
     "population_2024_to_2027": 1.022254,
+    "state_rate_by_class": {
+      "$10M+": 0.109,
+      "$1M-$5M": 0.0965,
+      "$500K-$1M": 0.0965,
+      "$5M-$10M": 0.103
+    },
     "uprating_2024_to_2027": {
       "business_income": 1.056982976040353,
       "capital_gains": 1.2736380713838449,
@@ -14,11 +20,29 @@
       "other": 1.1401510256078873,
       "wages": 1.1401510256078873
     },
-    "uprating_source": "policyengine-us 2.189.0, calibration.gov.irs.soi.* and calibration.gov.census.populations.total"
+    "uprating_source": "policyengine-us 2.189.0: calibration.gov.irs.soi.* (IRS SOI series projected by calibration.gov.cbo.income_by_source.*), per capita with calibration.gov.census.populations.total"
   },
   "classes": [
     {
+      "agi": 43837682871,
+      "baseline_marginal_rate_2024": 0.5166883441999909,
+      "baseline_marginal_rate_2027": 0.5151894516190313,
+      "business_income": 4247322567,
+      "capital_gains": 3655766525,
+      "dividends_interest": 3511903765,
+      "growth_2024_2027_per_return": 1.1175953689746445,
+      "label": "$500K-$1M",
+      "lower": 500000.0,
+      "returns": 64447,
+      "taxable_income": 42192881803,
+      "upper": 1000000.0,
+      "wages": 31380039296,
+      "yoy_sd": 0.15
+    },
+    {
       "agi": 66000000000.0,
+      "baseline_marginal_rate_2024": 0.5039834380994254,
+      "baseline_marginal_rate_2027": 0.5013508990496153,
       "business_income": 12200000000.0,
       "capital_gains": 9700000000.0,
       "dividends_interest": 7800000000.0,
@@ -33,6 +57,8 @@
     },
     {
       "agi": 24100000000.0,
+      "baseline_marginal_rate_2024": 0.49389167872535417,
+      "baseline_marginal_rate_2027": 0.4900613908439152,
       "business_income": 5400000000.0,
       "capital_gains": 5600000000.0,
       "dividends_interest": 3900000000.0,
@@ -47,6 +73,8 @@
     },
     {
       "agi": 96400000000.0,
+      "baseline_marginal_rate_2024": 0.4691058473419637,
+      "baseline_marginal_rate_2027": 0.46488445350171154,
       "business_income": 11400000000.0,
       "capital_gains": 36000000000.0,
       "dividends_interest": 27700000000.0,
@@ -60,11 +88,17 @@
       "yoy_sd": 0.38
     }
   ],
+  "crossers_2027_central": {
+    "returns": 4199.9267255475,
+    "ti_above_1m": 154108149.61344725
+  },
   "distribution_2024": {
     "returns_over_1m_ti": 39778.715,
+    "returns_over_2_5m_from_5m_plus_classes": 6000.0,
     "returns_over_2_5m_ti": 12971.23,
     "ti_above_1m": 142208434310.44247,
     "ti_above_2_5m": 109388847622.14954,
+    "ti_above_2_5m_from_5m_plus_classes": 103100000000.0,
     "ti_all_classes": 182900000000.0
   },
   "elasticities": [
@@ -73,6 +107,7 @@
     0.5,
     1.1
   ],
+  "label": "Benchmark from published tax tables, not a PolicyEngine estimate. It gives what the NYC Comptroller's tables imply, to compare a PolicyEngine microsimulation with once a dataset passes analysis/benchmark_gate.py.",
   "pareto_fits": {
     "$10M+": {
       "alpha": 1.350140056022409,
@@ -81,6 +116,10 @@
     "$1M-$5M": {
       "alpha": 1.2763913872808748,
       "mean_agi": 1902017.2910662824
+    },
+    "$500K-$1M": {
+      "alpha": 1.4777679421668792,
+      "mean_agi": 680212.9326578429
     },
     "$5M-$10M": {
       "alpha": 1.167114387887814,
@@ -96,19 +135,19 @@
           "static_tax_on_new_income": 2844168686.208849
         },
         "0.25": {
-          "returns_paying": 39237.395000000004,
-          "revenue": 2725349286.27112,
-          "static_tax_on_new_income": 2803765683.4737654
+          "returns_paying": 39272.094999999994,
+          "revenue": 2738830287.4217825,
+          "static_tax_on_new_income": 2808349305.3876586
         },
         "0.5": {
-          "returns_paying": 38703.01499999999,
-          "revenue": 2607968721.254915,
-          "static_tax_on_new_income": 2763929630.876018
+          "returns_paying": 38770.68,
+          "revenue": 2634634298.095963,
+          "static_tax_on_new_income": 2772986469.259361
         },
         "1.1": {
-          "returns_paying": 37450.344999999994,
-          "revenue": 2332020831.821292,
-          "static_tax_on_new_income": 2670589074.9578333
+          "returns_paying": 37596.08499999999,
+          "revenue": 2389149461.367407,
+          "static_tax_on_new_income": 2689943266.027017
         }
       },
       "campaign_whole": {
@@ -118,19 +157,19 @@
           "static_tax_on_new_income": 3639742986.208849
         },
         "0.25": {
-          "returns_paying": 39237.395000000004,
-          "revenue": 3510097186.2711205,
-          "static_tax_on_new_income": 3588513583.4737654
+          "returns_paying": 39272.094999999994,
+          "revenue": 3524272187.4217825,
+          "static_tax_on_new_income": 3593791205.387659
         },
         "0.5": {
-          "returns_paying": 38703.01499999999,
-          "revenue": 3382029021.2549157,
-          "static_tax_on_new_income": 3537989930.876018
+          "returns_paying": 38770.68,
+          "revenue": 3410047898.095963,
+          "static_tax_on_new_income": 3548400069.259361
         },
         "1.1": {
-          "returns_paying": 37450.344999999994,
-          "revenue": 3081027731.821292,
-          "static_tax_on_new_income": 3419595974.9578333
+          "returns_paying": 37596.08499999999,
+          "revenue": 3141071161.367407,
+          "static_tax_on_new_income": 3441864966.027017
         }
       },
       "dec2026_marginal": {
@@ -140,19 +179,19 @@
           "static_tax_on_new_income": 3938057162.4303446
         },
         "0.25": {
-          "returns_paying": 39237.395000000004,
-          "revenue": 3747589029.1757684,
-          "static_tax_on_new_income": 3857495932.0542355
+          "returns_paying": 39272.094999999994,
+          "revenue": 3770342437.190023,
+          "static_tax_on_new_income": 3867256739.95987
         },
         "0.5": {
-          "returns_paying": 38703.01499999999,
-          "revenue": 3560407808.530576,
-          "static_tax_on_new_income": 3778465861.2944484
+          "returns_paying": 38770.68,
+          "revenue": 3605186084.830572,
+          "static_tax_on_new_income": 3797657647.481288
         },
         "1.1": {
-          "returns_paying": 37450.344999999994,
-          "revenue": 3124244685.1840672,
-          "static_tax_on_new_income": 3594871958.5137343
+          "returns_paying": 37596.08499999999,
+          "revenue": 3219014639.833878,
+          "static_tax_on_new_income": 3635401727.953888
         }
       },
       "dec2026_whole": {
@@ -162,199 +201,199 @@
           "static_tax_on_new_income": 5057912212.430344
         },
         "0.25": {
-          "returns_paying": 39237.395000000004,
-          "revenue": 4850241554.175769,
-          "static_tax_on_new_income": 4960148457.054235
+          "returns_paying": 39272.094999999994,
+          "revenue": 4874122712.190023,
+          "static_tax_on_new_income": 4971037014.959869
         },
         "0.5": {
-          "returns_paying": 38703.01499999999,
-          "revenue": 4646170108.530577,
-          "static_tax_on_new_income": 4864228161.294449
+          "returns_paying": 38770.68,
+          "revenue": 4693082434.830572,
+          "static_tax_on_new_income": 4885553997.481288
         },
         "1.1": {
-          "returns_paying": 37450.344999999994,
-          "revenue": 4170509710.1840672,
-          "static_tax_on_new_income": 4641136983.513735
+          "returns_paying": 37596.08499999999,
+          "revenue": 4269886089.833878,
+          "static_tax_on_new_income": 4686273177.953888
         }
       }
     },
     "2027_central": {
       "campaign_marginal": {
         "0.0": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 3418161933.854783,
-          "static_tax_on_new_income": 3418161933.854783
+          "returns_paying": 45805.664525547516,
+          "revenue": 3421244096.847052,
+          "static_tax_on_new_income": 3421244096.847052
         },
         "0.25": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 3279329268.869223,
-          "static_tax_on_new_income": 3370907793.2878804
+          "returns_paying": 45169.910911405816,
+          "revenue": 3296454362.488108,
+          "static_tax_on_new_income": 3378813763.1539
         },
         "0.5": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 3142040379.200512,
-          "static_tax_on_new_income": 3324179103.8158884
+          "returns_paying": 44547.33353797171,
+          "revenue": 3173020711.889495,
+          "static_tax_on_new_income": 3336931594.289915
         },
         "1.1": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 2818743307.3925505,
-          "static_tax_on_new_income": 3214139256.3659363
+          "returns_paying": 43084.770819428115,
+          "revenue": 2882220749.6437316,
+          "static_tax_on_new_income": 3238606198.5235996
         }
       },
       "campaign_whole": {
         "0.0": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 4250276689.854783,
-          "static_tax_on_new_income": 4250276689.854783
+          "returns_paying": 45805.664525547516,
+          "revenue": 4337357387.358002,
+          "static_tax_on_new_income": 4337357387.358002
         },
         "0.25": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 4111444024.8692226,
-          "static_tax_on_new_income": 4203022549.2878804
+          "returns_paying": 45169.910911405816,
+          "revenue": 4199852580.7162247,
+          "static_tax_on_new_income": 4282211981.382016
         },
         "0.5": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 3974155135.2005124,
-          "static_tax_on_new_income": 4156293859.815889
+          "returns_paying": 44547.33353797171,
+          "revenue": 4063967382.648929,
+          "static_tax_on_new_income": 4227878265.04935
         },
         "1.1": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 3650858063.392551,
-          "static_tax_on_new_income": 4046254012.3659363
+          "returns_paying": 43084.770819428115,
+          "revenue": 3743916166.032294,
+          "static_tax_on_new_income": 4100301614.9121623
         }
       },
       "dec2026_marginal": {
         "0.0": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 4744792824.592482,
-          "static_tax_on_new_income": 4744792824.592482
+          "returns_paying": 45805.664525547516,
+          "revenue": 4747874987.58475,
+          "static_tax_on_new_income": 4747874987.58475
         },
         "0.25": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 4519836917.831659,
-          "static_tax_on_new_income": 4649266952.73268
+          "returns_paying": 45169.910911405816,
+          "revenue": 4548551069.507983,
+          "static_tax_on_new_income": 4663643728.812481
         },
         "0.5": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 4298642819.406024,
-          "static_tax_on_new_income": 4555422666.391077
+          "returns_paying": 44547.33353797171,
+          "revenue": 4352262700.732125,
+          "static_tax_on_new_income": 4580843142.35196
         },
         "1.1": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 3782742535.719716,
-          "static_tax_on_new_income": 4336876793.017273
+          "returns_paying": 43084.770819428115,
+          "revenue": 3893276521.741079,
+          "static_tax_on_new_income": 4387814915.976866
         }
       },
       "dec2026_whole": {
         "0.0": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 5955760279.825982,
-          "static_tax_on_new_income": 5955760279.825982
+          "returns_paying": 45805.664525547516,
+          "revenue": 6042840977.329201,
+          "static_tax_on_new_income": 6042840977.329201
         },
         "0.25": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 5723310867.89991,
-          "static_tax_on_new_income": 5852740902.80093
+          "returns_paying": 45169.910911405816,
+          "revenue": 5823840565.01135,
+          "static_tax_on_new_income": 5938933224.315846
         },
         "0.5": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 5494756285.110774,
-          "static_tax_on_new_income": 5751536132.095827
+          "returns_paying": 44547.33353797171,
+          "revenue": 5608227907.34306,
+          "static_tax_on_new_income": 5836808348.962894
         },
         "1.1": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 4961873679.067716,
-          "static_tax_on_new_income": 5516007936.3652725
+          "returns_paying": 43084.770819428115,
+          "revenue": 5104116658.305641,
+          "static_tax_on_new_income": 5598655052.541428
         }
       }
     },
     "2027_high": {
       "campaign_marginal": {
         "0.0": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 4594275686.112146,
-          "static_tax_on_new_income": 4594275686.112146
+          "returns_paying": 55236.55881201221,
+          "revenue": 4623749501.362659,
+          "static_tax_on_new_income": 4623749501.362659
         },
         "0.25": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 4416837964.400927,
-          "static_tax_on_new_income": 4533881635.155298
+          "returns_paying": 54455.86655008692,
+          "revenue": 4458995889.368442,
+          "static_tax_on_new_income": 4567727006.752157
         },
         "0.5": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 4241375376.7789025,
-          "static_tax_on_new_income": 4474159855.842152
+          "returns_paying": 53688.35052886922,
+          "revenue": 4296020195.3511,
+          "static_tax_on_new_income": 4512416120.489092
         },
         "1.1": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 3828192641.090365,
-          "static_tax_on_new_income": 4333525840.971991
+          "returns_paying": 51889.79367228181,
+          "revenue": 3912012833.3147287,
+          "static_tax_on_new_income": 4382516196.678648
         }
       },
       "campaign_whole": {
         "0.0": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 5426390442.112146,
-          "static_tax_on_new_income": 5426390442.112146
+          "returns_paying": 55236.55881201221,
+          "revenue": 5728480677.602903,
+          "static_tax_on_new_income": 5728480677.602903
         },
         "0.25": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 5248952720.400927,
-          "static_tax_on_new_income": 5365996391.155298
+          "returns_paying": 54455.86655008692,
+          "revenue": 5548113220.370179,
+          "static_tax_on_new_income": 5656844337.753896
         },
         "0.5": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 5073490132.778902,
-          "static_tax_on_new_income": 5306274611.842152
+          "returns_paying": 53688.35052886922,
+          "revenue": 5369787205.928484,
+          "static_tax_on_new_income": 5586183131.066476
         },
         "1.1": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 4660307397.090364,
-          "static_tax_on_new_income": 5165640596.97199
+          "returns_paying": 51889.79367228181,
+          "revenue": 4949808706.760365,
+          "static_tax_on_new_income": 5420312070.124284
         }
       },
       "dec2026_marginal": {
         "0.0": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 6450951312.150557,
-          "static_tax_on_new_income": 6450951312.150557
+          "returns_paying": 55236.55881201221,
+          "revenue": 6480425127.401069,
+          "static_tax_on_new_income": 6480425127.401069
         },
         "0.25": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 6157090586.351543,
-          "static_tax_on_new_income": 6325298199.747724
+          "returns_paying": 54455.86655008692,
+          "revenue": 6214986499.480807,
+          "static_tax_on_new_income": 6367931583.083457
         },
         "0.5": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 5868184443.432611,
-          "static_tax_on_new_income": 6201861255.26662
+          "returns_paying": 53688.35052886922,
+          "revenue": 5953576694.754125,
+          "static_tax_on_new_income": 6257324688.718493
         },
         "1.1": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 5194518639.371599,
-          "static_tax_on_new_income": 5914417325.673066
+          "returns_paying": 51889.79367228181,
+          "revenue": 5342262094.874904,
+          "static_tax_on_new_income": 5999377982.1536255
         }
       },
       "dec2026_whole": {
         "0.0": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 7731399966.164806,
-          "static_tax_on_new_income": 7731399966.164806
+          "returns_paying": 55236.55881201221,
+          "revenue": 8033490201.655561,
+          "static_tax_on_new_income": 8033490201.655561
         },
         "0.25": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 7428582506.381293,
-          "static_tax_on_new_income": 7596790119.777473
+          "returns_paying": 54455.86655008692,
+          "revenue": 7744101758.253796,
+          "static_tax_on_new_income": 7897046841.856445
         },
         "0.5": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 7130896990.546861,
-          "static_tax_on_new_income": 7464573802.380868
+          "returns_paying": 53688.35052886922,
+          "revenue": 7459183023.928759,
+          "static_tax_on_new_income": 7762931017.893129
         },
         "1.1": {
-          "returns_paying": 41605.73780000001,
-          "revenue": 6436923344.085349,
-          "static_tax_on_new_income": 7156822030.386816
+          "returns_paying": 51889.79367228181,
+          "revenue": 6792919652.53479,
+          "static_tax_on_new_income": 7450035539.813511
         }
       }
     },
@@ -366,63 +405,63 @@
           "static_tax_on_new_income": 2244393674.3659687
         },
         "0.25": {
-          "returns_paying": 37657.68040406001,
-          "revenue": 2146351153.0682766,
-          "static_tax_on_new_income": 2211060912.651335
+          "returns_paying": 37693.15261786001,
+          "revenue": 2157609328.848511,
+          "static_tax_on_new_income": 2214887800.221344
         },
         "0.5": {
-          "returns_paying": 37145.106914650016,
-          "revenue": 2049509951.7587523,
-          "static_tax_on_new_income": 2178211036.0496874
+          "returns_paying": 37216.05134225001,
+          "revenue": 2071776464.5607991,
+          "static_tax_on_new_income": 2185769969.9183464
         },
         "1.1": {
-          "returns_paying": 35944.37247752001,
-          "revenue": 1821903723.96128,
-          "static_tax_on_new_income": 2101300326.2022872
+          "returns_paying": 36095.12938617001,
+          "revenue": 1869596030.0143588,
+          "static_tax_on_new_income": 2117439880.75074
         }
       },
       "campaign_whole": {
         "0.0": {
           "returns_paying": 38177.34833623001,
-          "revenue": 3007940641.0905685,
-          "static_tax_on_new_income": 3007940641.0905685
+          "revenue": 3007940641.090569,
+          "static_tax_on_new_income": 3007940641.090569
         },
         "0.25": {
-          "returns_paying": 37657.68040406001,
-          "revenue": 2899504761.1494765,
-          "static_tax_on_new_income": 2964214520.7325354
+          "returns_paying": 37693.15261786001,
+          "revenue": 2911472381.2057114,
+          "static_tax_on_new_income": 2968750852.5785446
         },
         "0.5": {
-          "returns_paying": 37145.106914650016,
-          "revenue": 2792412090.051752,
-          "static_tax_on_new_income": 2921113174.3426876
+          "returns_paying": 37216.05134225001,
+          "revenue": 2816097491.405799,
+          "static_tax_on_new_income": 2930090996.7633467
         },
         "1.1": {
-          "returns_paying": 35944.37247752001,
-          "revenue": 2540791173.5116796,
-          "static_tax_on_new_income": 2820187775.752687
+          "returns_paying": 36095.12938617001,
+          "revenue": 2591498617.7377586,
+          "static_tax_on_new_income": 2839342468.47414
         }
       },
       "dec2026_marginal": {
         "0.0": {
           "returns_paying": 38177.34833623001,
-          "revenue": 3051224962.187315,
-          "static_tax_on_new_income": 3051224962.187315
+          "revenue": 3051224962.1873145,
+          "static_tax_on_new_income": 3051224962.1873145
         },
         "0.25": {
-          "returns_paying": 37657.68040406001,
-          "revenue": 2896713514.1953087,
-          "static_tax_on_new_income": 2986245730.3451185
+          "returns_paying": 37693.15261786001,
+          "revenue": 2915457184.454484,
+          "static_tax_on_new_income": 2994251550.6282253
         },
         "0.5": {
-          "returns_paying": 37145.106914650016,
-          "revenue": 2744876356.2377524,
-          "static_tax_on_new_income": 2922526321.487935
+          "returns_paying": 37216.05134225001,
+          "revenue": 2781763060.5581436,
+          "static_tax_on_new_income": 2938263568.2795143
         },
         "1.1": {
-          "returns_paying": 35944.37247752001,
-          "revenue": 2391101632.777586,
-          "static_tax_on_new_income": 2774598946.431859
+          "returns_paying": 36095.12938617001,
+          "revenue": 2469167271.046852,
+          "static_tax_on_new_income": 2807813604.1243296
         }
       },
       "dec2026_whole": {
@@ -432,34 +471,34 @@
           "static_tax_on_new_income": 4126936866.201415
         },
         "0.25": {
-          "returns_paying": 37657.68040406001,
-          "revenue": 3955957442.952759,
-          "static_tax_on_new_income": 4045489659.102568
+          "returns_paying": 37693.15261786001,
+          "revenue": 3975809619.8931837,
+          "static_tax_on_new_income": 4054603986.066925
         },
         "0.5": {
-          "returns_paying": 37145.106914650016,
-          "revenue": 3787882879.128252,
-          "static_tax_on_new_income": 3965532844.3784356
+          "returns_paying": 37216.05134225001,
+          "revenue": 3827030937.078394,
+          "static_tax_on_new_income": 3983531444.799764
         },
         "1.1": {
-          "returns_paying": 35944.37247752001,
-          "revenue": 3396303643.810736,
-          "static_tax_on_new_income": 3779800957.4650087
+          "returns_paying": 36095.12938617001,
+          "revenue": 3479113690.675752,
+          "static_tax_on_new_income": 3817760023.7532296
         }
       }
     }
   },
   "scenarios": {
-    "2024": "Tax year 2024 incomes (latest tables), static",
-    "2027_central": "Tax year 2027, incomes grown with PolicyEngine-US uprating",
-    "2027_high": "Tax year 2027, incomes one year-over-year SD higher",
-    "2027_low": "Tax year 2027, incomes one year-over-year SD lower"
+    "2024": "Tax year 2024 incomes (latest tables)",
+    "2027_central": "Tax year 2027, central growth",
+    "2027_high": "Tax year 2027, one year-over-year SD higher",
+    "2027_low": "Tax year 2027, one year-over-year SD lower"
   },
   "sensitivity_dtf_count_scaling_2027_static": {
-    "campaign_marginal": 3470400182.5736446,
-    "campaign_whole": 4315231778.333645,
-    "dec2026_marginal": 4817305383.238587,
-    "dec2026_whole": 6046779515.552069
+    "campaign_marginal": 3473482345.565913,
+    "campaign_whole": 4402312475.8368635,
+    "dec2026_marginal": 4820387546.230856,
+    "dec2026_whole": 6133860213.055286
   },
   "single_pareto_diagnostic": {
     "agi_over_5m": {
@@ -474,12 +513,20 @@
   },
   "sources": {
     "comptroller": {
-      "title": "NYC Comptroller, Comments on New York City's Executive Budget for Fiscal Year 2027 and Financial Plan for Fiscal Years 2026-2030 (June 9, 2026), Tables F-9 and F-11 to F-14",
+      "title": "NYC Comptroller, Comments on New York City's Executive Budget for Fiscal Year 2027 and Financial Plan for Fiscal Years 2026-2030 (June 9, 2026), Tables F-9 and F-11 to F-15 and the text beside them",
       "url": "https://comptroller.nyc.gov/reports/comments-on-new-york-citys-executive-budget-for-fiscal-year-2027-and-financial-plan-for-fiscal-years-2026-2030/"
     },
+    "comptroller_nyagi_note": {
+      "title": "NYC Comptroller, The NYC Personal Income Tax Before and After the Pandemic (November 12, 2025), Table 4",
+      "url": "https://comptroller.nyc.gov/reports/the-nyc-personal-income-tax-before-and-after-the-pandemic/"
+    },
     "dtf": {
-      "title": "NYS DTF, Personal Income Tax Filers, Summary Dataset 2, tax year 2024, full-year residents, All New York City, NY AGI $1,000,000 and over",
+      "title": "NYS DTF, Personal Income Tax Filers, Summary Dataset 2, tax year 2024, full-year residents, All New York City, NY AGI $500,000-999,999 and $1,000,000 and over",
       "url": "https://data.ny.gov/d/f3t7-zvbx"
+    },
+    "raising_revenues": {
+      "title": "NYC Comptroller, Raising Revenues (2023): elasticity of taxable income",
+      "url": "https://comptroller.nyc.gov/reports/raising-revenues/"
     }
   }
 }

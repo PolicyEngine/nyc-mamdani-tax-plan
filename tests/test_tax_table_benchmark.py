@@ -3,19 +3,22 @@
 Needs only numpy, pytest and hypothesis, so it also runs without the project's
 PolicyEngine environment:
 
-    uv run --no-project --with numpy==2.3.5 --with pytest==9.2.0 \
+    uv run --no-project --python 3.12 --with numpy==2.3.5 --with pytest==9.2.0 \
         --with hypothesis==6.170.35 pytest tests/test_tax_table_benchmark.py
 """
 
 import itertools
+import json
 import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "analysis"))
 
 import tax_table_benchmark as tb
 
@@ -111,3 +114,60 @@ def test_zero_elasticity_is_static_tax():
         assert np.isclose(
             tb.revenue(ti, w, t0, plan, 0.0)["revenue"], static, rtol=1e-12
         )
+
+
+def test_checks_pass():
+    """The script's own checks, including the strict > at each threshold."""
+    tb.checks()
+
+
+def test_committed_results_match_the_script():
+    """results/tax_table_benchmark.json is what the script produces now."""
+    r = tb.run()
+    committed = json.loads((REPO / "results" / "tax_table_benchmark.json").read_text())
+    assert committed == json.loads(json.dumps(r, sort_keys=True))
+    md = (REPO / "results" / "tax_table_benchmark.md").read_text()
+    assert md == tb.to_markdown(r)
+
+
+def test_both_outputs_carry_the_label():
+    r = tb.run()
+    assert "not a PolicyEngine estimate" in r["label"]
+    assert tb.to_markdown(r).startswith(f"**{r['label']}**")
+
+
+def test_2027_adds_filers_who_cross_1m():
+    _, _, _, labels24 = tb.build_population("2024")
+    ti27, w27, _, labels27 = tb.build_population("2027_central")
+    below = labels27 == tb.BELOW_THRESHOLD.label
+
+    assert tb.BELOW_THRESHOLD.label not in set(labels24)
+    assert np.all(ti27[below] < 1e6 * tb.class_growth(tb.BELOW_THRESHOLD))
+    assert 0 < np.sum(w27[below & (ti27 > 1e6)]) < np.sum(w27[below])
+    # Crossers add to the whole-income reading more than to the marginal one.
+    _, b, _ = tb.PLANS["dec2026_marginal"]
+    whole = np.sum(tb.extra_tax(ti27[below], b, "whole") * w27[below])
+    marginal = np.sum(tb.extra_tax(ti27[below], b, "marginal") * w27[below])
+    assert whole > 10 * marginal > 0
+
+
+def test_federal_rate_weights_the_income_mix():
+    for cls in (tb.BELOW_THRESHOLD, *tb.TY2024):
+        for grown in (False, True):
+            parts = tb.class_parts(cls, grown)
+            share = (
+                parts["capital_gains"] + tb.DIVIDEND_SHARE * parts["dividends_interest"]
+            ) / sum(parts.values())
+            expected = 0.238 * share + 0.40 * (1 - share)
+            assert np.isclose(tb.federal_rate(cls, grown), expected)
+            assert 0.238 < tb.federal_rate(cls, grown) < 0.40
+    # The top class, with the most capital income, has the lowest federal rate.
+    rates = [tb.federal_rate(c) for c in tb.TY2024]
+    assert rates == sorted(rates, reverse=True)
+
+
+def test_help_writes_nothing(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(SystemExit):
+        tb.main(["--help"])
+    assert not any(tmp_path.iterdir())
