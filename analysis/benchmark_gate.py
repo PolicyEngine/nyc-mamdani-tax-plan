@@ -2,7 +2,7 @@
 
 Usage: uv run python analysis/benchmark_gate.py <runs dir> <out dir> <NYC cut manifest>
 
-Reads the pinned 2024 run, compares NYC's tax units over $1 million of NY AGI
+Reads the 2024 baseline run, compares NYC's tax units over $1 million of NY AGI
 with the tax year 2024 DTF figures in admin.py, and writes ``gate.json``. Exits
 1 if any check fails, so a run script can stop before the 2027 scenarios.
 """
@@ -57,7 +57,7 @@ def main(runs_dir: str, out_dir: str, manifest_path: str) -> int:
     dataset_sha = manifest["output_sha256"]
     if sha256(Path(manifest["output"])) != dataset_sha:
         raise AssertionError("the NYC cut differs from its manifest")
-    run = load(Path(runs_dir), "pinned", BENCHMARK_YEAR, dataset_sha)
+    run = load(Path(runs_dir), "baseline", BENCHMARK_YEAR, dataset_sha)
     result = {"dataset": manifest["source"], "nyc_cut_sha256": dataset_sha}
     result["benchmark_2024"] = benchmark(run)
     result.update(gate(result["benchmark_2024"]))

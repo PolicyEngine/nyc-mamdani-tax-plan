@@ -13,9 +13,10 @@ example is one simulation), for every plan in ``reform.PLANS``:
    the baseline formula).
 5. The tax is zero before the start year.
 6. Monotonicity: under the marginal reading the tax never falls as wages rise.
-7. The 2027 baseline correction keeps the 2026 NYC rate schedule.
+7. policyengine-us's 2027 baseline keeps the 2026 NYC rate schedule (Chapter 127
+   of the Laws of 2026), and each plan adds its closed form on top of it.
 
-The differential test against the fixed upstream reform lives in
+The differential test against policyengine-us's contributed reform lives in
 test_upstream_differential.py.
 """
 
@@ -30,7 +31,7 @@ from policyengine_us import Simulation
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))
 
-from reform import PLANS, build_reform, nyc_rate_extension, plan_reform
+from reform import PLANS, build_reform, plan_reform
 from situations import NON_NYC_NY_COUNTIES, NYC_COUNTIES, build_situation
 
 YEAR = 2026
@@ -173,15 +174,14 @@ def test_whole_reading_jumps_at_thresholds():
     np.testing.assert_allclose(delta, [0.02 * ti[0], 0.03 * ti[1]], rtol=1e-6)
 
 
-def test_plans_on_top_of_2027_rate_extension():
-    # The scenario runner applies (rate extension, plan) as one reform tuple.
+def test_plans_on_top_of_2027_baseline():
     households = [
         {"wages": w, "married": m, "county": "KINGS_COUNTY_NY"}
         for w, m in [(800_000, False), (1_800_000, True), (6_000_000, False)]
     ]
-    base = run(households, nyc_rate_extension(), year=2027)
+    base = run(households, year=2027)
     for key, plan in PLANS.items():
-        ref = run(households, (nyc_rate_extension(), plan_reform(key)), year=2027)
+        ref = run(households, plan_reform(key), year=2027)
         expected = [
             scalar_extra_tax(ti, plan.brackets, plan.mode)
             for ti in base["nyc_taxable_income"]
@@ -197,19 +197,12 @@ def test_plans_on_top_of_2027_rate_extension():
 
 def test_2027_baseline_keeps_2026_nyc_schedule():
     households = [{"wages": 500_000, "county": "BRONX_COUNTY_NY"}]
-    fixed = run(households, nyc_rate_extension(), year=2027)
-    ti = fixed["nyc_taxable_income"][0]
+    base = run(households, year=2027)
+    ti = base["nyc_taxable_income"][0]
     # Single schedule, 2026 rates: 3.078% to $12k, 3.762% to $25k, 3.819% to $50k,
     # 3.876% above. Compare tax before credits: at this income the filer still
     # gets the refundable NYC school tax credit (taxable income under $500,000).
     schedule = (
         0.03078 * 12_000 + 0.03762 * 13_000 + 0.03819 * 25_000 + 0.03876 * (ti - 50_000)
     )
-    assert fixed["nyc_income_tax_before_credits"][0] == pytest.approx(
-        schedule, rel=1e-5
-    )
-    unfixed = run(households, year=2027)
-    assert (
-        unfixed["nyc_income_tax_before_credits"][0]
-        < 0.5 * fixed["nyc_income_tax_before_credits"][0]
-    )
+    assert base["nyc_income_tax_before_credits"][0] == pytest.approx(schedule, rel=1e-5)

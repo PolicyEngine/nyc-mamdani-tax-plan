@@ -10,7 +10,7 @@ resolution-markers = [
 [manifest]
 requirements = [
     { name = "matplotlib", specifier = "==3.11.2" },
-    { name = "policyengine-us", specifier = "==2.184.2" },
+    { name = "policyengine-us", specifier = "==2.189.0" },
 ]
 
 [[package]]
@@ -850,7 +850,7 @@ wheels = [
 
 [[package]]
 name = "policyengine-us"
-version = "2.184.2"
+version = "2.189.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "microdf-python" },
@@ -860,8 +860,9 @@ dependencies = [
     { name = "tables" },
     { name = "tqdm" },
 ]
+sdist = { url = "https://files.pythonhosted.org/packages/7e/65/4bc73b07285fe536914dea5ffd8f1f73ee0476380f2767e0e27f6d339093/policyengine_us-2.189.0.tar.gz", hash = "sha256:6ca80fac5a09c3938a2fd40cca552e683e4bdb4a6eaa23f866bbb14ab73128d1", size = 22540791, upload-time = "2026-12-09T15:45:57.415Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b4/3e/7155bc7475cf6678ce58796e49d4f9175fc5e1ed37cd94d8dd97aa2e4e01/policyengine_us-2.184.2-py3-none-any.whl", hash = "sha256:389627a86cbd0dabe3ec4eb01072487db5bf848a633fdfa68118bd2d155f5195", size = 27600021, upload-time = "2026-12-08T22:47:16.475Z" },
+    { url = "https://files.pythonhosted.org/packages/4e/7b/1e2c22299c124dc29f6cb0ea5dbae1e8c18de42902c27963d59a605b6a41/policyengine_us-2.189.0-py3-none-any.whl", hash = "sha256:2a0f2382e0cd5337805e37b2087ef5d62ace7eea177c64f07084f783a58499a1", size = 27768126, upload-time = "2026-12-09T15:45:49.728Z" },
 ]
 
 [[package]]

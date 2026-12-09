@@ -1,19 +1,21 @@
 """Probe a certified dataset's NYC coverage and top tail before scoring the reform.
 
-Usage: uv run python analysis/probe_data.py <dataset name> <year> <output json>
+Usage: uv run python analysis/probe_data.py <New York cut .h5> <cut manifest> <year> <output json>
 
-Runs the baseline only, scoped to New York State, and reports the weighted NYC
-population, NYC income tax, tax units with NYC taxable income above $1M, their
-unweighted record count and Kish effective sample size.
+Runs the baseline only, on a New York State cut of the dataset (cut_subset.py),
+and reports the weighted NYC population, NYC income tax, tax units with NYC
+taxable income above $1M, their unweighted record count and Kish effective sample
+size.
 """
 
+import hashlib
 import json
 import sys
 import time
+from importlib.metadata import version
 
 import numpy as np
-import policyengine as pe
-from policyengine.core.scoping_strategy import RowFilterStrategy
+from policyengine_us import Microsimulation
 
 
 def kish(weights: np.ndarray) -> float:
@@ -23,19 +25,21 @@ def kish(weights: np.ndarray) -> float:
     return float(weights.sum() ** 2 / (weights**2).sum())
 
 
-def main(dataset: str, year: int, out_path: str) -> None:
+def sha256(path: str) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 24), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def main(dataset: str, manifest_path: str, year: int, out_path: str) -> None:
     start = time.time()
-    if dataset.endswith(".h5"):
-        # The New York cut of the certified local-area file (cut_ny_subset.py).
-        sim = pe.us.managed_microsimulation(dataset=dataset, allow_unmanaged=True)
-    else:
-        sim = pe.us.managed_microsimulation(
-            dataset=dataset,
-            scoping_strategy=RowFilterStrategy(
-                variable_name="state_fips", variable_value=36
-            ),
-        )
-    bundle = getattr(sim, "policyengine_bundle", None)
+    with open(manifest_path) as f:
+        manifest = json.load(f)
+    if sha256(dataset) != manifest["output_sha256"] or manifest["state_fips"] != 36:
+        raise AssertionError("the dataset is not the New York cut its manifest names")
+    sim = Microsimulation(dataset=dataset)
 
     in_nyc_person = sim.calc("in_nyc", period=year, map_to="person")
     county = sim.calc("county_str", period=year, map_to="household")
@@ -67,11 +71,12 @@ def main(dataset: str, year: int, out_path: str) -> None:
     )
 
     result = {
-        "dataset": dataset,
+        "dataset": manifest["source"],
+        "dataset_sha256": manifest["source_sha256"],
+        "new_york_cut_sha256": manifest["output_sha256"],
         "year": year,
-        "bundle": {k: str(v) for k, v in (bundle or {}).items()}
-        if isinstance(bundle, dict)
-        else str(bundle),
+        "policyengine_us": version("policyengine-us"),
+        "policyengine_core": version("policyengine-core"),
         "ny_people_weighted": float(
             in_nyc_person.count() if hasattr(in_nyc_person, "count") else 0
         ),
@@ -103,4 +108,4 @@ def main(dataset: str, year: int, out_path: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], int(sys.argv[2]), sys.argv[3])
+    main(sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4])

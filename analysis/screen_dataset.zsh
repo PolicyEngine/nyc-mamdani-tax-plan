@@ -29,14 +29,14 @@ mkdir -p $RUNS $OUT/data
 
 step "cut New York City from $SOURCE"
 py analysis/cut_subset.py $SOURCE $CUT $MANIFEST --nyc
-step "run pinned 2024"
-py analysis/run_scenario.py $CUT 2024 pinned $RUNS/pinned_2024.npz
+step "run baseline 2024"
+py analysis/run_scenario.py $CUT 2024 baseline $RUNS/baseline_2024.npz
 step "benchmark gate"
 if ! py analysis/benchmark_gate.py $RUNS $OUT $MANIFEST; then
   print -r -- "$(date -u +%H:%M:%SZ) done: the 2024 benchmark fails the gate, so no 2027 scenario runs"
   exit 0
 fi
-for scenario in pinned baseline dec2026_marginal dec2026_whole \
+for scenario in baseline dec2026_marginal dec2026_whole \
     campaign_marginal campaign_whole; do
   step "run $scenario 2027"
   py analysis/run_scenario.py $CUT 2027 $scenario $RUNS/${scenario}_2027.npz

@@ -4,8 +4,7 @@ Usage:
     uv run python analysis/run_scenario.py <dataset.h5> <year> <scenario> <out.npz>
 
 Scenarios:
-    pinned    current law as encoded in the pinned policyengine-us (2.2.2)
-    baseline  current law: pinned, plus the Chapter 127 of 2026 NYC rate extension
+    baseline  current law as policyengine-us encodes it
     <plan>    a key of ``reform.PLANS``, applied on top of ``baseline``
 
 One process runs exactly one simulation (Fleet ops memory rule). The script saves
@@ -20,14 +19,15 @@ import json
 import resource
 import sys
 import time
+from importlib.metadata import version
 from pathlib import Path
 
 import numpy as np
-import policyengine as pe
+from policyengine_us import Microsimulation
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from reform import PLANS, nyc_rate_extension, plan_reform
+from reform import PLANS, plan_reform
 
 # in_nyc is a household variable. policyengine-core maps one group entity to
 # another through people with a "mean" step, so in_nyc mapped to tax units would
@@ -59,12 +59,10 @@ OPTIONAL_VARIABLES = {"household_net_income", "household_tax", "household_benefi
 
 
 def build(scenario: str):
-    if scenario == "pinned":
-        return None
     if scenario == "baseline":
-        return nyc_rate_extension()
+        return None
     if scenario in PLANS:
-        return (nyc_rate_extension(), plan_reform(scenario))
+        return plan_reform(scenario)
     raise ValueError(f"unknown scenario {scenario!r}")
 
 
@@ -86,12 +84,10 @@ def code_hashes() -> dict:
 
 def main(dataset: str, year: int, scenario: str, out_path: str) -> None:
     start = time.time()
-    # An explicit local cut of the certified local-area file (cut_subset.py).
-    # policyengine.py's managed scoping refuses this file's legacy SPM
-    # declarations, so it runs as an unmanaged dataset; the README says so.
-    sim = pe.us.managed_microsimulation(
-        dataset=dataset, allow_unmanaged=True, reform=build(scenario)
-    )
+    # A local cut of the certified local-area file (cut_subset.py), loaded by
+    # policyengine-us itself. It warns about, and ignores, stored columns this
+    # version doesn't define; the README lists the ones that matter.
+    sim = Microsimulation(dataset=dataset, reform=build(scenario))
     arrays = {}
     errors = {}
     for entity, names in [
@@ -122,7 +118,6 @@ def main(dataset: str, year: int, scenario: str, out_path: str) -> None:
         series = sim.calc("nyc_millionaire_tax", period=year, map_to="tax_unit")
         arrays["tax_unit.nyc_millionaire_tax"] = np.asarray(series.values, dtype=float)
 
-    bundle = getattr(sim, "policyengine_bundle", None)
     meta = {
         "dataset": dataset,
         "dataset_sha256": sha256(dataset),
@@ -132,8 +127,8 @@ def main(dataset: str, year: int, scenario: str, out_path: str) -> None:
         # summarize.py refuses a run whose code differs from the current files.
         "code_sha256": code_hashes(),
         "errors": errors,
-        "policyengine": pe.__version__ if hasattr(pe, "__version__") else None,
-        "bundle": json.loads(json.dumps(bundle, default=str)) if bundle else None,
+        "policyengine_us": version("policyengine-us"),
+        "policyengine_core": version("policyengine-core"),
         "seconds": round(time.time() - start, 1),
         # macOS reports ru_maxrss in bytes.
         "peak_rss_gib": round(
