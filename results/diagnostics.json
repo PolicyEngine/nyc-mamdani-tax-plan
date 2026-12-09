@@ -1,0 +1,63 @@
+{
+  "dataset_sha256": "b6fc634fd9c54a56ce2c1923ed81830922ac0d0a86c55c97aee7cd6b12739840",
+  "units_over_1m_ny_agi": {
+    "records": 266,
+    "weighted": 130043.80217797923,
+    "share_on_top_records": 0.8356700670893418,
+    "top_records": 5,
+    "heaviest_record": {
+      "weight": 65164.265625,
+      "ny_agi": 1151854.75
+    },
+    "donor_records": 25,
+    "share_on_donor_records": 0.8500894009752092,
+    "largest_ny_agi": 5501535.5
+  },
+  "units_over_2_5m_nyc_taxable_income": {
+    "records": 8,
+    "weighted": 365.3647386119701,
+    "nyc_taxable_income": 1116232928.4302235
+  },
+  "donor_households": {
+    "spine": "asec_puf",
+    "records": 881,
+    "share_of_household_weight": 0.6783383504298159
+  },
+  "largest_income_input": {
+    "variable": "partnership_income",
+    "value": 3882000.0,
+    "inputs_checked": [
+      "alimony_income",
+      "employment_income_before_lsr",
+      "estate_income",
+      "farm_income",
+      "farm_operations_income",
+      "farm_rent_income",
+      "home_mortgage_interest",
+      "investment_income_elected_form_4952",
+      "investment_interest_expense",
+      "long_term_capital_gains_before_response",
+      "long_term_capital_gains_on_collectibles",
+      "miscellaneous_income",
+      "non_qualified_dividend_income",
+      "non_sch_d_capital_gains",
+      "partnership_income",
+      "qualified_bdc_income",
+      "qualified_dividend_income",
+      "qualified_reit_and_ptp_income",
+      "rental_income",
+      "s_corp_income",
+      "salt_refund_income",
+      "self_employment_income_before_lsr",
+      "self_employment_income_last_year",
+      "short_term_capital_gains",
+      "sstb_self_employment_income_before_lsr",
+      "student_loan_interest",
+      "tax_exempt_interest_income",
+      "tax_exempt_private_pension_income",
+      "taxable_interest_income",
+      "taxable_private_pension_income",
+      "tip_income"
+    ]
+  }
+}
