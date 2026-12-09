@@ -1,3 +1,5 @@
+**Not estimates.** This dataset's 2024 NYC top tail fails the benchmark gate (gate.json), so the 2027 figures below are model output only.
+
 ## Benchmark: NYC tax units by NY AGI, tax year 2024 (pinned law)
 
 | NY AGI class | Tax units | Records | Kish n | NY AGI ($B) | NYC TI ($B) | NYC tax before credits ($B) |

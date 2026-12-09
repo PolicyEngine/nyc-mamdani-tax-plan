@@ -299,8 +299,19 @@ def main(runs_dir: str, out_dir: str, manifest_path: str) -> None:
         "plans": {key: compare(base, plans[key], key) for key in PLANS},
         "runs": RUN_META,
     }
+    gate_path = out / "gate.json"
+    gate = json.loads(gate_path.read_text()) if gate_path.exists() else None
+    summary["gate_passes"] = None if gate is None else gate["passes"]
     (out / "summary.json").write_text(json.dumps(summary, indent=2))
-    (out / "tables.md").write_text(tables(summary))
+    text = tables(summary)
+    if not summary["gate_passes"]:
+        text = (
+            "**Not estimates.** This dataset's 2024 NYC top tail "
+            + ("fails" if gate else "has not passed")
+            + " the benchmark gate (gate.json), so the 2027 figures below are "
+            "model output only.\n\n" + text
+        )
+    (out / "tables.md").write_text(text)
     print((out / "tables.md").read_text())
 
 

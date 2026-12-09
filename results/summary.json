@@ -765,5 +765,6 @@
         "legacy_input_renames": {}
       }
     }
-  }
+  },
+  "gate_passes": false
 }
