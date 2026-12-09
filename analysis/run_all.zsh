@@ -16,7 +16,10 @@ RUNS=results/runs
 mkdir -p $RUNS results/data results/probe
 
 step "tests"
-$UV run --frozen pytest -x -q tests
+# A failing test doesn't stop the runs (one compute slot covers both), but it
+# fails the script at the end, and no result ships while a test fails.
+tests_ok=1
+$UV run --frozen pytest -q tests || tests_ok=0
 
 SOURCE_SHA256=3ce781c440a7f933b1d952ff4e9d9f65f4698c64b94d2fad165af0c662838d6c
 NY_MANIFEST=results/data/ny_subset_manifest.json
@@ -46,4 +49,8 @@ py analysis/summarize.py $RUNS results results/data/nyc_subset_manifest.json
 
 step "probe the national certified dataset's NYC tail, for comparison"
 py analysis/probe_data.py populace_us_2024 2024 results/probe/populace_us_2024_2024.json
+if (( ! tests_ok )); then
+  step "done, but tests failed"
+  exit 1
+fi
 step "done"
