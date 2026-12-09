@@ -13,6 +13,9 @@ outs=(households.json households.md households.svg)
 {
   print -r -- "analysis/households.py sha256 $(shasum -a 256 analysis/households.py | cut -c1-64)"
   print -r -- "analysis/households.py.lock sha256 $(shasum -a 256 analysis/households.py.lock | cut -c1-64)"
+  for f in analysis/reform.py analysis/situations.py; do
+    print -r -- "$f sha256 $(shasum -a 256 $f | cut -c1-64)"
+  done
   for i dir in 1 results 2 $tmp; do
     print -r -- "$(date -u +%FT%TZ) run $i"
     /usr/bin/time -l uv run --frozen --script analysis/households.py $dir 2> $tmp/stderr.$i \

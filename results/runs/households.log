@@ -1,16 +1,18 @@
-analysis/households.py sha256 43e0c8f021d5fb6d272ba9e56304ed43c961b1e28a672b82bfdda2496efdd095
+analysis/households.py sha256 f1cc1e37540d790e72eb3ca56216840b50edeaaf20fc3831f01645d174298c69
 analysis/households.py.lock sha256 dc0e097bd1e58e0e901d77027d40a12ae9088a2beb281b58c605607b9bbe9b5c
-2026-12-09T13:55:55Z run 1
+analysis/reform.py sha256 f572487008b405a24cee89f287bb901cb067e698a8d0ab13e570fa2aac7f3f98
+analysis/situations.py sha256 869ba92ae975f2835660fcf6c64b1630d79c329682ecd24f6ffc88c95652f205
+2026-12-09T15:27:51Z run 1
 {"examples": 11, "sweep": 501}
-       81.18 real        73.84 user         3.86 sys
-          1926643712  maximum resident set size
+      288.33 real       144.86 user        14.41 sys
+          1940062208  maximum resident set size
   households.json eaeb6992a3f71546020d6b0596c30531955bcfa9ec53334a282cfbfb9b1cdc47
   households.md 46529a3946e48e4c692dbf04fad2abd9369b50c4ad9de93b15e879a1c9e9b302
   households.svg 8fc706215fc928b6144f5b7e727a2c5839551b04069a55bcdb50f1fa35a20fa2
-2026-12-09T13:57:16Z run 2
+2026-12-09T15:32:39Z run 2
 {"examples": 11, "sweep": 501}
-       91.32 real        83.43 user         4.14 sys
-          1924759552  maximum resident set size
+      280.54 real       142.72 user        13.72 sys
+          1911832576  maximum resident set size
   households.json eaeb6992a3f71546020d6b0596c30531955bcfa9ec53334a282cfbfb9b1cdc47
   households.md 46529a3946e48e4c692dbf04fad2abd9369b50c4ad9de93b15e879a1c9e9b302
   households.svg 8fc706215fc928b6144f5b7e727a2c5839551b04069a55bcdb50f1fa35a20fa2

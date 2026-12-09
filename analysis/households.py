@@ -22,8 +22,9 @@ the script checks that:
 - this repo's campaign-plan reform (marginal reading) gives every household the
   same change in NYC income tax as policyengine-us's own contributed reform;
 - each household's change in NYC income tax equals an independent closed form of
-  the plan (``scalar_extra_tax`` below, not the reform's own formula) on its NYC
-  taxable income, which the plans do not change;
+  the plan (``scalar_extra_tax`` below, not the reform's own formula, with the
+  brackets typed from the sources in ``PLAN_TEXT``, not read from reform.PLANS) on
+  its NYC taxable income, which the plans do not change;
 - the household's net income falls by exactly its change in NYC income tax.
 
 Usage: uv run --frozen --script analysis/households.py <out dir>
@@ -91,6 +92,16 @@ EXAMPLES = [
 SWEEP_WAGES = np.arange(800_000, 3_300_001, 5_000)
 
 
+# Each plan's brackets as the sources state them, typed here rather than read from
+# reform.PLANS, so the closed-form check also catches a wrong rate or threshold.
+PLAN_TEXT = {
+    "dec2026_marginal": (((1_000_000, 0.02), (2_500_000, 0.03)), "marginal"),
+    "dec2026_whole": (((1_000_000, 0.02), (2_500_000, 0.03)), "whole"),
+    "campaign_marginal": (((1_000_000, 0.02),), "marginal"),
+    "campaign_whole": (((1_000_000, 0.02),), "whole"),
+}
+
+
 def scalar_extra_tax(taxable_income: float, brackets, mode: str) -> float:
     """Independent restatement of each plan, one filer at a time."""
     if mode == "marginal":
@@ -132,14 +143,15 @@ def run_all(situation: dict) -> tuple[dict, dict]:
     base = run(situation, None)
     plans = {key: run(situation, plan_reform(key)) for key in PLANS}
     contrib = run(situation, CONTRIB)
-    for key, plan in PLANS.items():
+    assert set(PLAN_TEXT) == set(PLANS), (set(PLAN_TEXT), set(PLANS))
+    for key, (brackets, mode) in PLAN_TEXT.items():
         r = plans[key]
         np.testing.assert_allclose(
             r["nyc_taxable_income"], base["nyc_taxable_income"], atol=0.01
         )
         closed = np.array(
             [
-                scalar_extra_tax(ti, plan.brackets, plan.mode) if ti > 0 else 0.0
+                scalar_extra_tax(ti, brackets, mode) if ti > 0 else 0.0
                 for ti in base["nyc_taxable_income"]
             ]
         )

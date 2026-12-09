@@ -25,11 +25,11 @@ This analysis applies both plans to NYC taxable income, the base the Fair Share 
 The households live in Manhattan unless the table says otherwise, and they have no deductions beyond New York's standard deduction and dependent exemptions.
 
 - **In this model, the threshold applies to taxable income, not wages.** A single filer with $1,000,000 of wages has $992,000 of NYC taxable income and pays nothing more under either plan or reading. The campaign plan's example, $20,000 for someone earning $1 million, holds in this model only for a filer just over $1 million of taxable income under the whole-income reading.
-- **The whole-income reading adds a fixed sum on top of the marginal reading:** $20,000 once NYC taxable income passes $1 million and, under the December plan, $45,000 once it passes $2.5 million. Just above a threshold, that sum is nearly all of the added tax: at $1,010,000 of wages, the marginal reading adds $40 and the whole-income reading adds $20,040.
-- **The whole-income reading makes earning more leave a filer with less at each threshold.** For the single Manhattan filer in the chart, net income falls by $17,543 when wages rise from $1,005,000 to $1,010,000, and does not regain its level until wages reach about $1,050,000. Under the December plan, it falls again, by $22,764, when wages rise from $2,505,000 to $2,510,000, and does not regain its level until about $2,565,000. The marginal readings add no such drop. Current law already lowers this filer's net income as wages rise from $1,085,000 to $1,125,000, under every plan and reading, because New York State's supplemental tax phases in a higher rate on all of the filer's taxable income over that range ([Tax Law § 601](https://www.nysenate.gov/legislation/laws/TAX/601)).
+- **The whole-income reading adds a fixed sum on top of the marginal reading:** $20,000 once NYC taxable income passes $1 million and, under the December plan, $45,000 once it passes $2.5 million. Just above $1 million, that sum is nearly all of the added tax: at $1,010,000 of wages, the marginal reading adds $40 and the whole-income reading adds $20,040. Just above $2.5 million under the December plan, it is $45,000 of $75,060.
+- **The whole-income reading makes earning more leave a filer with less at each threshold.** For the single Manhattan filer in the chart, net income falls by $17,543 when wages rise from $1,005,000 to $1,010,000, and does not regain its level until wages reach about $1,050,000. Under the December plan, it falls again, by $22,764, when wages rise from $2,505,000 to $2,510,000, and does not regain its level until about $2,565,000 (`results/households.json`, `sweep.household_net_income`). The marginal readings add no such drop. Current law already lowers this filer's net income as wages rise from $1,085,000 to $1,125,000, under every plan and reading, because New York State's supplemental tax phases in a higher rate on all of the filer's taxable income over that range ([Tax Law § 601](https://www.nysenate.gov/legislation/laws/TAX/601)).
 - **The plans differ only above $2.5 million.** Up to $2.5 million of taxable income, the December plan and the campaign plan give the same tax. At $5 million of wages, the December plan adds $104,760 under the marginal reading and the campaign plan adds $79,840.
 - **Federal and New York State income tax do not change** for any example household, so each household's net income falls by exactly its added city tax.
-- **Only city residents pay.** The Westchester resident with $3 million of wages pays nothing, because the city income tax applies only to city residents.
+- **Only city residents pay.** The Westchester resident with $3 million of wages pays nothing, because the city income tax applies only to city residents ([Tax Law § 1301](https://www.nysenate.gov/legislation/laws/TAX/1301)).
 
 These examples run policyengine-us 2.184.2, the latest release, directly. The latest policyengine.py release pins policyengine-us 2.2.2, which cuts NYC's rates from 2027. 2.184.2 keeps them through 2029, as [Chapter 127 of the Laws of 2026](https://www.nysenate.gov/legislation/bills/2025/A11561) provides. Household results do not depend on the microdata, so the benchmark failure below does not affect them.
 
@@ -144,7 +144,7 @@ uv pip install --python .venv-upstream policyengine-us==2.184.2
 `analysis/households.py` writes nothing unless four checks pass:
 - for every filing status, the 2026 and 2027 NYC rates equal the ones in `analysis/reform.py`, and the bracket thresholds are the same in both years;
 - this repo's campaign-plan reform gives every household the same change in city tax as policyengine-us's own contributed reform, which implements the marginal reading;
-- every change matches an independent closed form of the plan, written separately from the reform's own formula;
+- every change matches an independent closed form of the plan, written separately from the reform's own formula, with each plan's rates and thresholds typed in from the sources;
 - net income falls by exactly the added city tax.
 
 `analysis/households.zsh` runs the script twice and fails unless the two runs' outputs are byte-identical. `results/runs/households.log` records each run's time, peak memory and output hashes.
@@ -161,7 +161,7 @@ The household examples need only uv and a network connection. This command insta
 uv run --frozen --script analysis/households.py results/
 ```
 
-This one runs it twice and checks that the outputs match. `results/runs/households.log` records the double run that made the committed outputs, with each run's time and peak memory:
+This one runs it twice and checks that the outputs match. Like `run_all.zsh`, it needs zsh and macOS's `/usr/bin/time -l`. `results/runs/households.log` records the double run that made the committed outputs, with each run's time and peak memory:
 
 ```bash
 zsh -f analysis/households.zsh
