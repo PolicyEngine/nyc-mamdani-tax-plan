@@ -1,62 +1,48 @@
-11:44:07Z tests
-.............                                                            [100%]
-=============================== warnings summary ===============================
-tests/test_reform.py::test_closed_form_and_accounting[campaign_marginal]
-tests/test_reform.py::test_closed_form_and_accounting[campaign_whole]
-tests/test_reform.py::test_closed_form_and_accounting[dec2026_marginal]
-tests/test_reform.py::test_closed_form_and_accounting[dec2026_whole]
-tests/test_reform.py::test_zero_rate_is_baseline
-tests/test_reform.py::test_once_per_return_regardless_of_household_size
-tests/test_reform.py::test_zero_before_start_year
-tests/test_reform.py::test_marginal_reading_monotone_in_wages
-tests/test_reform.py::test_whole_reading_jumps_at_thresholds
-  <repo>/.venv/lib/python3.12/site-packages/policyengine_us/variables/gov/irs/income/taxable_income/adjusted_gross_income/irs_gross_income/unemployment_insurance/taxable_unemployment_insurance.py:22: RuntimeWarning: invalid value encountered in divide
-    share = where(tax_unit_uc > 0, person_uc / tax_unit_uc, 0)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-13 passed, 9 warnings in 2591.35s (0:43:11)
-     2621.48 real       570.06 user       111.91 sys
-          3563995136  maximum resident set size
+23:17:57Z tests
+............                                                             [100%]
+12 passed in 397.81s (0:06:37)
+      412.65 real       284.77 user        16.62 sys
+          2138685440  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-             2376904  page reclaims
-                3860  page faults
+             1521940  page reclaims
+                1892  page faults
                    0  swaps
                    0  block input operations
                    0  block output operations
                    1  messages sent
                    1  messages received
                    1  signals received
-              450785  voluntary context switches
-             7369355  involuntary context switches
-           281316440  instructions retired
-           311902871  cycles elapsed
-            12714512  peak memory footprint
-        0.17 real         0.03 user         0.04 sys
-            30277632  maximum resident set size
+               24458  voluntary context switches
+             1032969  involuntary context switches
+           197246642  instructions retired
+           131201651  cycles elapsed
+            12534288  peak memory footprint
+        0.23 real         0.03 user         0.04 sys
+            30081024  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-                3439  page reclaims
-                   0  page faults
+                3409  page reclaims
+                   6  page faults
                    0  swaps
                    0  block input operations
                    0  block output operations
                    1  messages sent
                    1  messages received
                    1  signals received
-                 312  voluntary context switches
-                1132  involuntary context switches
-           178495389  instructions retired
-           133416004  cycles elapsed
-            12649000  peak memory footprint
-        0.09 real         0.02 user         0.02 sys
-            30244864  maximum resident set size
+                 347  voluntary context switches
+                 578  involuntary context switches
+           166126516  instructions retired
+           111346486  cycles elapsed
+            12468752  peak memory footprint
+        0.15 real         0.03 user         0.02 sys
+            30081024  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-                3439  page reclaims
+                3419  page reclaims
                    0  page faults
                    0  swaps
                    0  block input operations
@@ -65,438 +51,419 @@ tests/test_reform.py::test_whole_reading_jumps_at_thresholds
                    1  messages received
                    1  signals received
                    0  voluntary context switches
-                 144  involuntary context switches
-           150265338  instructions retired
-            87742523  cycles elapsed
-            12599824  peak memory footprint
-12:27:53Z reuse the New York State cut: its hashes match its manifest
-12:27:53Z cut New York City from the New York State cut
-<repo>/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
-  store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
-<repo>/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
-  store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
-<repo>/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
-  store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
-<repo>/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
-  store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
-<repo>/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
-  store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
-<repo>/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
-  store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
-<repo>/analysis/cut_subset.py:104: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
-  store.put("/_time_period", time_period, format="table")
-<repo>/analysis/cut_subset.py:105: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
-  store.put("/_populace_staging_metadata", staging_metadata, format="table")
-{
-  "script_sha256": "00b0e565a7b20c5852fba67039488a52ec5ff0b2b80ae8d6263e92d1447f0684",
-  "source": "data/derived/populace_us_2024_acs_local_ny.h5",
-  "source_sha256": "40760f0cd4f136e350cf989490422da1a66ac829a0cd9e22264845a0e2952744",
-  "state_fips": 36,
-  "county_fips": [
-    "36005",
-    "36047",
-    "36061",
-    "36081",
-    "36085"
-  ],
-  "households_by_county_fips": {
-    "36005": 4556,
-    "36047": 9990,
-    "36061": 6244,
-    "36081": 8488,
-    "36085": 1787
-  },
-  "rows": {
-    "household": {
-      "source": 98348,
-      "subset": 31065
-    },
-    "person": {
-      "source": 216135,
-      "subset": 69992
-    },
-    "tax_unit": {
-      "source": 139078,
-      "subset": 48200
-    },
-    "spm_unit": {
-      "source": 98458,
-      "subset": 31108
-    },
-    "family": {
-      "source": 98657,
-      "subset": 31193
-    },
-    "marital_unit": {
-      "source": 177046,
-      "subset": 59840
-    }
-  },
-  "household_weight_sum": {
-    "source": 7548621.202695195,
-    "subset": 3082565.228284384
-  },
-  "output": "data/derived/populace_us_2024_acs_local_nyc.h5",
-  "output_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665"
-}
-        9.13 real         3.46 user         0.69 sys
-          2139750400  maximum resident set size
+                 279  involuntary context switches
+           146025159  instructions retired
+            70763535  cycles elapsed
+            12485160  peak memory footprint
+23:24:53Z reuse the New York State cut: its hashes match its manifest
+        0.07 real         0.02 user         0.01 sys
+            30031872  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-              135556  page reclaims
-                 345  page faults
+                3426  page reclaims
+                   0  page faults
                    0  swaps
                    0  block input operations
                    0  block output operations
                    1  messages sent
                    1  messages received
                    1  signals received
-                1706  voluntary context switches
-               31484  involuntary context switches
-           134866595  instructions retired
-            77307826  cycles elapsed
-            12665384  peak memory footprint
-12:28:02Z run pinned 2024
-WARNING:root:The dataset contains 228 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, ADJHSG, ADJINC, AGEP, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, … (218 more)
-{"scenario": "pinned", "year": 2024, "seconds": 111.5, "peak_rss_gib": 5.07}
-      175.54 real        61.36 user         8.61 sys
-          5444632576  maximum resident set size
+                   2  voluntary context switches
+                 335  involuntary context switches
+           133968235  instructions retired
+            64858157  cycles elapsed
+            12436008  peak memory footprint
+        0.13 real         0.03 user         0.02 sys
+            30064640  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-              581456  page reclaims
-                 574  page faults
+                3414  page reclaims
+                   0  page faults
                    0  swaps
                    0  block input operations
                    0  block output operations
                    1  messages sent
                    1  messages received
                    1  signals received
-               17997  voluntary context switches
-              798927  involuntary context switches
-           151319264  instructions retired
-            82154371  cycles elapsed
-            12599824  peak memory footprint
-12:30:57Z run pinned 2027
-WARNING:root:The dataset contains 228 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, ADJHSG, ADJINC, AGEP, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, … (218 more)
-{"scenario": "pinned", "year": 2027, "seconds": 44.3, "peak_rss_gib": 3.53}
-       96.48 real        39.24 user         6.12 sys
-          3789750272  maximum resident set size
+                   0  voluntary context switches
+                 270  involuntary context switches
+           144575145  instructions retired
+            72585747  cycles elapsed
+            12452368  peak memory footprint
+23:24:58Z reuse the New York City cut: its hashes match its manifest
+23:24:58Z run baseline 2024
+WARNING:root:The dataset contains 227 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, ADJHSG, ADJINC, AGEP, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, … (217 more)
+{"scenario": "baseline", "year": 2024, "seconds": 96.2, "peak_rss_gib": 4.53}
+      144.35 real        84.73 user         7.31 sys
+          4869406720  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-              291787  page reclaims
-                 326  page faults
+              498128  page reclaims
+                 724  page faults
                    0  swaps
                    0  block input operations
                    0  block output operations
                    1  messages sent
                    1  messages received
                    1  signals received
-               18894  voluntary context switches
-              465055  involuntary context switches
-           178923440  instructions retired
-           153486846  cycles elapsed
-            12550672  peak memory footprint
-12:32:34Z run baseline 2027
-WARNING:root:The dataset contains 228 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, ADJHSG, ADJINC, AGEP, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, … (218 more)
-{"scenario": "baseline", "year": 2027, "seconds": 71.3, "peak_rss_gib": 4.5}
-      117.64 real        50.32 user         8.52 sys
-          4837097472  maximum resident set size
+               23843  voluntary context switches
+              336783  involuntary context switches
+           147623633  instructions retired
+            86879907  cycles elapsed
+            12567080  peak memory footprint
+23:27:23Z run baseline 2027
+WARNING:root:The dataset contains 227 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, ADJHSG, ADJINC, AGEP, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, … (217 more)
+{"scenario": "baseline", "year": 2027, "seconds": 76.5, "peak_rss_gib": 3.89}
+      125.89 real        79.36 user         7.16 sys
+          4177133568  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-              356592  page reclaims
-                 326  page faults
+              447505  page reclaims
+                 708  page faults
                    0  swaps
                    0  block input operations
                    0  block output operations
                    1  messages sent
                    1  messages received
                    1  signals received
-               27526  voluntary context switches
-              533043  involuntary context switches
-           175433154  instructions retired
-           137295856  cycles elapsed
+               23933  voluntary context switches
+              302506  involuntary context switches
+           166241882  instructions retired
+           123465419  cycles elapsed
             12567056  peak memory footprint
-12:34:32Z run dec2026_marginal 2027
-WARNING:root:The dataset contains 228 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, ADJHSG, ADJINC, AGEP, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, … (218 more)
-{"scenario": "dec2026_marginal", "year": 2027, "seconds": 85.7, "peak_rss_gib": 4.44}
-      137.93 real        50.26 user         9.16 sys
-          4762861568  maximum resident set size
+23:29:29Z run dec2026_marginal 2027
+WARNING:root:The dataset contains 227 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, ADJHSG, ADJINC, AGEP, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, … (217 more)
+{"scenario": "dec2026_marginal", "year": 2027, "seconds": 98.4, "peak_rss_gib": 4.43}
+      156.88 real        91.36 user         7.90 sys
+          4762025984  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-              352648  page reclaims
-                 326  page faults
+              483209  page reclaims
+                 712  page faults
                    0  swaps
                    0  block input operations
                    0  block output operations
                    1  messages sent
                    1  messages received
                    1  signals received
-               33686  voluntary context switches
-              558278  involuntary context switches
-           175102254  instructions retired
-           125139778  cycles elapsed
-            12632592  peak memory footprint
-12:36:50Z run dec2026_whole 2027
-WARNING:root:The dataset contains 228 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, ADJHSG, ADJINC, AGEP, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, … (218 more)
-{"scenario": "dec2026_whole", "year": 2027, "seconds": 73.2, "peak_rss_gib": 4.44}
-      114.51 real        51.58 user         8.24 sys
-          4765761536  maximum resident set size
+               24022  voluntary context switches
+              363431  involuntary context switches
+           167071382  instructions retired
+           113186072  cycles elapsed
+            12501520  peak memory footprint
+23:32:05Z run dec2026_whole 2027
+WARNING:root:The dataset contains 227 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, ADJHSG, ADJINC, AGEP, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, … (217 more)
+{"scenario": "dec2026_whole", "year": 2027, "seconds": 111.4, "peak_rss_gib": 4.44}
+      178.03 real        91.58 user         7.16 sys
+          4763058176  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-              355601  page reclaims
-                 326  page faults
+              483161  page reclaims
+                 693  page faults
                    0  swaps
                    0  block input operations
                    0  block output operations
                    1  messages sent
                    1  messages received
                    1  signals received
-               31115  voluntary context switches
-              475783  involuntary context switches
-           177779765  instructions retired
-           132935811  cycles elapsed
-            12649000  peak memory footprint
-12:38:44Z run campaign_marginal 2027
-WARNING:root:The dataset contains 228 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, ADJHSG, ADJINC, AGEP, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, … (218 more)
-{"scenario": "campaign_marginal", "year": 2027, "seconds": 112.9, "peak_rss_gib": 4.44}
-      176.93 real        53.17 user         8.07 sys
-          4766121984  maximum resident set size
+               24210  voluntary context switches
+              302183  involuntary context switches
+           166424968  instructions retired
+            97217769  cycles elapsed
+            12485136  peak memory footprint
+23:35:03Z run campaign_marginal 2027
+WARNING:root:The dataset contains 227 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, ADJHSG, ADJINC, AGEP, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, … (217 more)
+{"scenario": "campaign_marginal", "year": 2027, "seconds": 109.9, "peak_rss_gib": 4.42}
+      167.32 real        91.17 user         7.58 sys
+          4751228928  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-              355357  page reclaims
-                 326  page faults
+              482630  page reclaims
+                 693  page faults
                    0  swaps
                    0  block input operations
                    0  block output operations
                    1  messages sent
                    1  messages received
                    1  signals received
-               21934  voluntary context switches
-              489912  involuntary context switches
-           167672457  instructions retired
-            99748105  cycles elapsed
-            12567056  peak memory footprint
-12:41:41Z run campaign_whole 2027
-WARNING:root:The dataset contains 228 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, ADJHSG, ADJINC, AGEP, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, … (218 more)
-{"scenario": "campaign_whole", "year": 2027, "seconds": 105.7, "peak_rss_gib": 4.44}
-      171.68 real        53.38 user         9.17 sys
-          4770381824  maximum resident set size
+               24293  voluntary context switches
+              335781  involuntary context switches
+           168500185  instructions retired
+           105855300  cycles elapsed
+            12452368  peak memory footprint
+23:37:51Z run campaign_whole 2027
+WARNING:root:The dataset contains 227 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, ADJHSG, ADJINC, AGEP, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, … (217 more)
+{"scenario": "campaign_whole", "year": 2027, "seconds": 92.3, "peak_rss_gib": 4.45}
+      150.96 real        90.27 user         7.32 sys
+          4776476672  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-              355623  page reclaims
-                 326  page faults
+              484088  page reclaims
+                 705  page faults
                    0  swaps
                    0  block input operations
                    0  block output operations
                    1  messages sent
                    1  messages received
                    1  signals received
-               32692  voluntary context switches
-              556814  involuntary context switches
-           179924241  instructions retired
-           147262221  cycles elapsed
-            12616232  peak memory footprint
-12:44:33Z benchmark gate (recorded in results/gate.json; this file fails it)
-tax_units_1m_plus {"model": 130043.80217797923, "admin": 41322, "ratio": 3.1470839305449694, "passes": false}
-ny_agi_1m_plus {"model": 165272136259.5254, "admin": 189661071619, "ratio": 0.8714077952250093, "passes": true}
-taxable_income_excess_over_1m {"model": 33405034991.454384, "admin": 144618603836.0, "ratio": 0.23098712133423907, "passes": false}
+               24004  voluntary context switches
+              303751  involuntary context switches
+           167448099  instructions retired
+           105327256  cycles elapsed
+            12436008  peak memory footprint
+23:40:22Z benchmark gate (recorded in results/gate.json; this file fails it)
+tax_units_1m_plus {"model": 130526.28841395545, "admin": 41322, "ratio": 3.158760186195137, "passes": false}
+ny_agi_1m_plus {"model": 174205548435.9202, "admin": 189661071619, "ratio": 0.9185097761435853, "passes": true}
+taxable_income_excess_over_1m {"model": 41205289743.139915, "admin": 144618603836.0, "ratio": 0.2849238524655336, "passes": false}
 kish_n_1m_plus {"model": 3.5, "minimum": 30, "passes": false}
 gate fails
-       43.69 real        16.60 user         4.05 sys
-          1199849472  maximum resident set size
+       56.29 real        25.65 user         4.82 sys
+          1104019456  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-               96965  page reclaims
-                   1  page faults
+              114916  page reclaims
+                 368  page faults
                    0  swaps
                    0  block input operations
                    0  block output operations
                    1  messages sent
                    1  messages received
                    1  signals received
-               18754  voluntary context switches
-              181379  involuntary context switches
-           176123287  instructions retired
-           130984076  cycles elapsed
-            12665384  peak memory footprint
-12:45:16Z record-level diagnostics of the 2024 tail
-{"dataset_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665", "units_over_1m_ny_agi": {"records": 266, "weighted": 130043.80217797923, "share_on_top_records": 0.8356700670893418, "top_records": 5, "heaviest_record": {"weight": 65164.265625, "ny_agi": 1151854.75}, "donor_records": 25, "share_on_donor_records": 0.8500894009752092, "largest_ny_agi": 5501535.5}, "units_over_2_5m_nyc_taxable_income": {"records": 8, "weighted": 365.3647386119701, "nyc_taxable_income": 1116232928.4302235}, "donor_households": {"spine": "asec_puf", "records": 881, "share_of_household_weight": 0.6783383504298159}}
+               23560  voluntary context switches
+              109085  involuntary context switches
+           168133371  instructions retired
+           104530159  cycles elapsed
+            12517904  peak memory footprint
+23:41:18Z record-level diagnostics of the 2024 tail
+{"dataset_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665", "units_over_1m_ny_agi": {"records": 274, "weighted": 130526.28841395545, "share_on_top_records": 0.832581039506567, "top_records": 5, "heaviest_record": {"weight": 65164.265625, "ny_agi": 1277113.125}, "donor_records": 25, "share_on_donor_records": 0.8469470727875034, "largest_ny_agi": 5480035.5}, "units_over_2_5m_nyc_taxable_income": {"records": 11, "weighted": 779.2058946178295, "nyc_taxable_income": 2206819649.789774}, "donor_households": {"spine": "asec_puf", "records": 881, "share_of_household_weight": 0.6783383504298159}}
 largest income input: partnership_income 3882000.0
-       89.89 real        28.48 user         6.60 sys
-          1626505216  maximum resident set size
+       80.71 real        42.52 user         7.61 sys
+          2114617344  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-              142959  page reclaims
-                 313  page faults
+              168065  page reclaims
+                 699  page faults
                    0  swaps
                    0  block input operations
                    0  block output operations
                    1  messages sent
                    1  messages received
                    1  signals received
-               23030  voluntary context switches
-              289524  involuntary context switches
-           162175372  instructions retired
-           120003892  cycles elapsed
-            12665360  peak memory footprint
-12:46:47Z summarize
+               37569  voluntary context switches
+              179693  involuntary context switches
+           162732940  instructions retired
+            91236211  cycles elapsed
+            12583464  peak memory footprint
+23:42:39Z summarize
 **Not estimates.** This dataset's 2024 NYC top tail fails the benchmark gate (gate.json), so the 2027 figures below are model output only.
 
-## Benchmark: NYC tax units by NY AGI, tax year 2024 (pinned law)
+## Benchmark: NYC tax units by NY AGI, tax year 2024 (current law)
 
 | NY AGI class | Tax units | Records | Kish n | NY AGI ($B) | NYC TI ($B) | NYC tax before credits ($B) |
 |---|---:|---:|---:|---:|---:|---:|
-| under $1M | 4,230,431 | 47,934 | 338.0 | $316.19 | $261.15 | $9.68 |
-| $1M-$5M | 130,044 | 265 | 3.5 | $165.27 | $163.44 | $6.31 |
+| under $1M | 4,229,948 | 47,926 | 337.9 | $315.18 | $260.69 | $9.67 |
+| $1M-$5M | 130,526 | 273 | 3.5 | $174.21 | $171.71 | $6.63 |
 | $5M-$10M | 0 | 1 | 1.0 | $0.00 | $0.00 | $0.00 |
 | $10M+ | 0 | 0 | 0.0 | $0.00 | $0.00 | $0.00 |
-| $1M+ | 130,044 | 266 | 3.5 | $165.27 | $163.44 | $6.31 |
-| all | 4,360,474 | 48,200 | 329.1 | $481.46 | $424.59 | $16.00 |
+| $1M+ | 130,526 | 274 | 3.5 | $174.21 | $171.71 | $6.63 |
+| all | 4,360,474 | 48,200 | 329.1 | $489.39 | $432.40 | $16.30 |
 
 ## Tax year 2027 static effects
 
 | Plan | Change in NYC tax ($B) | Federal income tax ($B) | Net income ($B) | Tax units paying | Kish n | People in them | Mean per paying unit |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| December 2026 plan, marginal reading | $1.16 | $0.00 | -$1.16 | 136,528 | 3.7 | 303,418 (3.51%) | $8,498 |
-| December 2026 plan, whole-income reading | $3.92 | $0.00 | -$3.92 | 136,528 | 3.7 | 303,418 (3.51%) | $28,697 |
-| Campaign plan (Fair Share Act), marginal reading | $1.15 | $0.00 | -$1.15 | 136,528 | 3.7 | 303,418 (3.51%) | $8,460 |
-| Campaign plan (Fair Share Act), whole-income reading | $3.89 | $0.00 | -$3.89 | 136,528 | 3.7 | 303,418 (3.51%) | $28,460 |
+| December 2026 plan, marginal reading | $1.26 | $0.00 | -$1.26 | 136,447 | 3.7 | 303,051 (3.50%) | $9,254 |
+| December 2026 plan, whole-income reading | $4.02 | $0.00 | -$4.02 | 136,447 | 3.7 | 303,051 (3.50%) | $29,456 |
+| Campaign plan (Fair Share Act), marginal reading | $1.26 | $0.00 | -$1.26 | 136,447 | 3.7 | 303,051 (3.50%) | $9,213 |
+| Campaign plan (Fair Share Act), whole-income reading | $3.99 | $0.00 | -$3.99 | 136,447 | 3.7 | 303,051 (3.50%) | $29,213 |
 
 ### December 2026 plan, marginal reading: by NYC taxable income
 
 | NYC taxable income | Tax units | Records | Kish n | NYC tax change ($M) | Share | Mean per unit | Share of NY AGI |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| under $1M | 4,320,985 | 47,861 | 337.4 | $0.0 | 0.0% | $0 | 0.00% |
-| $1M-$2.5M | 135,444 | 326 | 3.6 | $1,111.9 | 95.8% | $8,210 | 0.58% |
-| $2.5M-$5M | 1,071 | 11 | 4.7 | $46.8 | 4.0% | $43,709 | 1.47% |
-| $5M-$10M | 13 | 2 | 1.0 | $1.4 | 0.1% | $110,736 | 2.13% |
+| under $1M | 4,321,066 | 47,879 | 337.4 | $0.0 | 0.0% | $0 | 0.00% |
+| $1M-$2.5M | 135,341 | 306 | 3.6 | $1,212.6 | 96.0% | $8,960 | 0.61% |
+| $2.5M-$5M | 1,093 | 13 | 4.9 | $48.6 | 3.9% | $44,474 | 1.48% |
+| $5M-$10M | 13 | 2 | 1.0 | $1.4 | 0.1% | $107,326 | 2.11% |
 | $10M+ | 0 | 0 | 0.0 | $0.0 | 0.0% | $0 | 0.00% |
 
 ### December 2026 plan, whole-income reading: by NYC taxable income
 
 | NYC taxable income | Tax units | Records | Kish n | NYC tax change ($M) | Share | Mean per unit | Share of NY AGI |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| under $1M | 4,320,985 | 47,861 | 337.4 | $0.0 | 0.0% | $0 | 0.00% |
-| $1M-$2.5M | 135,444 | 326 | 3.6 | $3,820.8 | 97.5% | $28,210 | 1.98% |
-| $2.5M-$5M | 1,071 | 11 | 4.7 | $95.0 | 2.4% | $88,709 | 2.98% |
-| $5M-$10M | 13 | 2 | 1.0 | $2.0 | 0.1% | $155,736 | 2.99% |
+| under $1M | 4,321,066 | 47,879 | 337.4 | $0.0 | 0.0% | $0 | 0.00% |
+| $1M-$2.5M | 135,341 | 306 | 3.6 | $3,919.4 | 97.5% | $28,960 | 1.97% |
+| $2.5M-$5M | 1,093 | 13 | 4.9 | $97.8 | 2.4% | $89,474 | 2.98% |
+| $5M-$10M | 13 | 2 | 1.0 | $2.0 | 0.0% | $152,326 | 2.99% |
 | $10M+ | 0 | 0 | 0.0 | $0.0 | 0.0% | $0 | 0.00% |
 
 ### Campaign plan (Fair Share Act), marginal reading: by NYC taxable income
 
 | NYC taxable income | Tax units | Records | Kish n | NYC tax change ($M) | Share | Mean per unit | Share of NY AGI |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| under $1M | 4,320,985 | 47,861 | 337.4 | $0.0 | 0.0% | $0 | 0.00% |
-| $1M-$2.5M | 135,444 | 326 | 3.6 | $1,111.9 | 96.3% | $8,210 | 0.58% |
-| $2.5M-$5M | 1,071 | 11 | 4.7 | $41.9 | 3.6% | $39,139 | 1.31% |
-| $5M-$10M | 13 | 2 | 1.0 | $1.1 | 0.1% | $83,824 | 1.61% |
+| under $1M | 4,321,066 | 47,879 | 337.4 | $0.0 | 0.0% | $0 | 0.00% |
+| $1M-$2.5M | 135,341 | 306 | 3.6 | $1,212.6 | 96.5% | $8,960 | 0.61% |
+| $2.5M-$5M | 1,093 | 13 | 4.9 | $43.3 | 3.4% | $39,649 | 1.32% |
+| $5M-$10M | 13 | 2 | 1.0 | $1.1 | 0.1% | $81,551 | 1.60% |
 | $10M+ | 0 | 0 | 0.0 | $0.0 | 0.0% | $0 | 0.00% |
 
 ### Campaign plan (Fair Share Act), whole-income reading: by NYC taxable income
 
 | NYC taxable income | Tax units | Records | Kish n | NYC tax change ($M) | Share | Mean per unit | Share of NY AGI |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| under $1M | 4,320,985 | 47,861 | 337.4 | $0.0 | 0.0% | $0 | 0.00% |
-| $1M-$2.5M | 135,444 | 326 | 3.6 | $3,820.8 | 98.3% | $28,210 | 1.98% |
-| $2.5M-$5M | 1,071 | 11 | 4.7 | $63.4 | 1.6% | $59,139 | 1.99% |
-| $5M-$10M | 13 | 2 | 1.0 | $1.4 | 0.0% | $103,824 | 1.99% |
+| under $1M | 4,321,066 | 47,879 | 337.4 | $0.0 | 0.0% | $0 | 0.00% |
+| $1M-$2.5M | 135,341 | 306 | 3.6 | $3,919.4 | 98.3% | $28,960 | 1.97% |
+| $2.5M-$5M | 1,093 | 13 | 4.9 | $65.2 | 1.6% | $59,649 | 1.98% |
+| $5M-$10M | 13 | 2 | 1.0 | $1.3 | 0.0% | $101,551 | 1.99% |
 | $10M+ | 0 | 0 | 0.0 | $0.0 | 0.0% | $0 | 0.00% |
 
-       38.56 real        16.53 user         3.71 sys
-          1283702784  maximum resident set size
+       48.66 real        25.04 user         4.92 sys
+          1239040000  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-               96668  page reclaims
-                   1  page faults
+              109738  page reclaims
+                 368  page faults
                    0  swaps
                    0  block input operations
                    0  block output operations
                    1  messages sent
                    1  messages received
                    1  signals received
-               15668  voluntary context switches
-              150330  involuntary context switches
-           175323272  instructions retired
-           141015574  cycles elapsed
-            12649000  peak memory footprint
-12:47:25Z probe the national certified dataset's NYC tail, for comparison
-WARNING:root:The dataset contains 189 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, A_FAMTYP, A_FNLWGT, A_FTPT, … (179 more)
-WARNING:root:The dataset contains 189 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, A_FAMTYP, A_FNLWGT, A_FTPT, … (179 more)
+               23441  voluntary context switches
+              142999  involuntary context switches
+           164509287  instructions retired
+           103691846  cycles elapsed
+            12485160  peak memory footprint
+23:43:28Z probe the national certified dataset's NYC tail, for comparison
+<repo>/analysis/cut_subset.py:108: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+  store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
+<repo>/analysis/cut_subset.py:108: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+  store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
+<repo>/analysis/cut_subset.py:108: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+  store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
+<repo>/analysis/cut_subset.py:108: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+  store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
+<repo>/analysis/cut_subset.py:108: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+  store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
+<repo>/analysis/cut_subset.py:108: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+  store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
+<repo>/analysis/cut_subset.py:109: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+  store.put("/_time_period", time_period, format="table")
 {
-  "dataset": "populace_us_2024",
+  "script_sha256": "f557bde6c11230b2b4b0338a55702f641e2d0634fb41f90b6396d6c6ad33d7f3",
+  "source": "data/releases/microcosm-us-2024-national/populace-us-2024-spm-20260915/populace_us_2024.h5",
+  "source_sha256": "6496cc4393d4d3c6574f76eca231de5898c803b9067645591fd5c4d3e65aee84",
+  "state_fips": 36,
+  "county_fips": null,
+  "rows": {
+    "household": {
+      "source": 57240,
+      "subset": 2166
+    },
+    "person": {
+      "source": 166321,
+      "subset": 6263
+    },
+    "tax_unit": {
+      "source": 79729,
+      "subset": 3229
+    },
+    "spm_unit": {
+      "source": 59900,
+      "subset": 2276
+    },
+    "family": {
+      "source": 65206,
+      "subset": 2475
+    },
+    "marital_unit": {
+      "source": 130729,
+      "subset": 5031
+    }
+  },
+  "household_weight_sum": {
+    "source": 122537091.8856833,
+    "subset": 7522431.530461671
+  },
+  "output": "data/derived/populace_us_2024_ny.h5",
+  "output_sha256": "7b98b249924b23839aff60514cf8b8ddadabd62c83270c749900e40fdc1b0524"
+}
+        4.42 real         2.63 user         0.55 sys
+          1162559488  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               77495  page reclaims
+                 344  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+                1621  voluntary context switches
+               15777  involuntary context switches
+           167141873  instructions retired
+            97659760  cycles elapsed
+            12534312  peak memory footprint
+WARNING:root:The dataset contains 190 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, A_FAMTYP, A_FNLWGT, A_FTPT, … (180 more)
+{
+  "dataset": "data/releases/microcosm-us-2024-national/populace-us-2024-spm-20260915/populace_us_2024.h5",
+  "dataset_sha256": "6496cc4393d4d3c6574f76eca231de5898c803b9067645591fd5c4d3e65aee84",
+  "new_york_cut_sha256": "7b98b249924b23839aff60514cf8b8ddadabd62c83270c749900e40fdc1b0524",
   "year": 2024,
-  "bundle": {
-    "bundle_id": "us-6.24.0",
-    "country_id": "us",
-    "policyengine_version": "6.24.0",
-    "model_package": "policyengine-us",
-    "model_version": "2.2.2",
-    "data_package": "microcosm-data",
-    "data_version": "0.1.0",
-    "default_dataset": "populace_us_2024",
-    "default_dataset_uri": "hf://policyengine/populace-us/releases/microcosm-us-2024-national/populace-us-2024-spm-20260915/populace_us_2024.h5@0ff35303e4e5c10bf1cfb2da8f65c83d7dfa9ab3",
-    "certified_data_build_id": "populace-us-2024-spm-20260915",
-    "certified_data_artifact_sha256": "6496cc4393d4d3c6574f76eca231de5898c803b9067645591fd5c4d3e65aee84",
-    "data_build_model_version": "2.2.1",
-    "data_build_model_git_sha": "None",
-    "data_build_fingerprint": "None",
-    "compatibility_basis": "legacy_compatible_model_package",
-    "certified_by": "None",
-    "managed_by": "policyengine.py",
-    "runtime_dataset": "populace_us_2024",
-    "runtime_dataset_uri": "hf://policyengine/populace-us/releases/microcosm-us-2024-national/populace-us-2024-spm-20260915/populace_us_2024.h5@0ff35303e4e5c10bf1cfb2da8f65c83d7dfa9ab3",
-    "runtime_dataset_source": "data/releases/microcosm-us-2024-national/populace-us-2024-spm-20260915/populace_us_2024.h5",
-    "runtime_dataset_data_package": "microcosm-data",
-    "runtime_dataset_repo_type": "dataset",
-    "runtime_dataset_revision": "0ff35303e4e5c10bf1cfb2da8f65c83d7dfa9ab3",
-    "runtime_dataset_sha256": "6496cc4393d4d3c6574f76eca231de5898c803b9067645591fd5c4d3e65aee84",
-    "spm": "{'forecast_content_sha256': '335e6755dc8e0bd883e09b76c2bd53a5315683773e44d50085c7d6b8832b6291', 'scenario': 'ce_trend', 'geography_kind': 'county', 'geography_id': None, 'county_vintage': '2020', 'as_of': None}",
-    "legacy_input_renames": "{'would_claim_wic': 'takes_up_wic_if_eligible'}",
-    "scoping": "{'strategy': {'strategy_type': 'row_filter', 'variable_name': 'state_fips', 'variable_value': 36, 'additional_filters': {}}, 'cache_key': 'row_filter:state_fips=36', 'years': {'2024': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': '69770f1a9567564c6b2cd97672f3317ebefc6a127dcf4d17a99b422fe1a744d5'}, '2025': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': '24418a8e16083a84d33715bfc27ba8a4839a96ad3aa7ec1e7ba4a175d0771ef7'}, '2026': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': 'bc28462cc17af2586641f725035f87889b51b8a1a18e95e676107593de35263d'}, '2027': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': '9342d3891bdd6b591dd3a7d98573c64a98d633c642d55b79682bdd325139856a'}, '2028': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': '432530a13762408bddc6b2d3c7de77809d73a1fdeb8250628fd160a792889701'}, '2029': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': '7dcab2d8c6b25a34491bc8b8d2b92580346dbdccb7320473b3a1c3fe1abc9faa'}, '2030': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': 'efc19d1455d5284e995a27fd911dc4f05d9c25c1d3bf7224b2f0c4164e65bfa1'}, '2031': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': '76775f980a54e3efc6d02cd23c0f213b865912b6361fec27b917b373cbac0b78'}, '2032': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': '52b63d0a637946e31d3b0d0ef6daecdb5f0e425ee263362c1d48186e152f811a'}, '2033': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': '98105dac8c561999927555db051442c8230645c2dd8f336ae9e492e852c1308c'}, '2034': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': '90e5ca3b9384b3bf3ae87eb5d140de3efd3ef80bb85bc85a07d592c43f3aa633'}, '2035': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': '097a215def6ec975fd605f91901786c4de7f5e1fdb459c6f6ef42382320b684e'}, '2036': {'source_rows': {'person': 166321, 'household': 57240, 'tax_unit': 79729, 'spm_unit': 59900, 'family': 65206, 'marital_unit': 130729}, 'scoped_rows': {'person': 6263, 'household': 2166, 'tax_unit': 3229, 'spm_unit': 2276, 'family': 2475, 'marital_unit': 5031}, 'id_sha256': {'person': '7bb65f0e66e556895830c146a9e451dd0442328418b8023f3a193666453325a9', 'household': '9a944872fc830751ac142c9c68da071f2d3ac5ca9fd431a61147c58ca2e99020', 'tax_unit': '6dafd22ae1b8d2350d96884bcc62dffcea01961aa72c1577b1f6b461e386b7a0', 'spm_unit': '6554ebcb07580a9d90e46f27a031baecf91c0948579be77a4ef8668cfeb5f947', 'family': 'bf003c03f27a2ab276d0f6af724eab34134fd2b66d71685640e9989e062ad1ee', 'marital_unit': '103dfd467c6cb34b08153f5e0c1a4700e50179aea355b7f4f703fc581cbbb5fe'}, 'household_weight_sha256': 'ee81c6e74617c632f1f0192d9c5b32c2caeef7793c64c65a6eb8ef91824cc52c'}}, 'method': 'native_projected_history_row_filter'}"
+  "policyengine_us": "2.189.0",
+  "policyengine_core": "3.43.0",
+  "dropped_columns": [],
+  "kept_columns": [],
+  "tax_unit_roles": {
+    "HEAD": 3229,
+    "DEPENDENT": 1802,
+    "SPOUSE": 1232
   },
   "ny_people_weighted": 19868837.08031232,
   "ny_people_weighted_sum": 19868837.08031232,
   "nyc_people_weighted": 7209887.4555472,
   "nyc_tax_units_weighted": 3608423.6358281253,
-  "nyc_income_tax_total": 12170646834.521467,
-  "nyc_taxable_income_total": 349769474667.7909,
-  "nyc_tax_units_over_1m_weighted": 95821.20334787818,
-  "nyc_tax_units_over_1m_records": 24,
-  "nyc_tax_units_over_1m_kish_n": 4.918433523269685,
-  "nyc_taxable_income_over_1m_total": 125776844292.80696,
-  "nyc_taxable_income_excess_over_1m_total": 29955640944.92878,
+  "nyc_income_tax_total": 12339606087.143177,
+  "nyc_taxable_income_total": 353366177433.67926,
+  "nyc_tax_units_over_1m_weighted": 95821.20155606442,
+  "nyc_tax_units_over_1m_records": 23,
+  "nyc_tax_units_over_1m_kish_n": 4.918433339324669,
+  "nyc_taxable_income_over_1m_total": 129351713282.61354,
+  "nyc_taxable_income_excess_over_1m_total": 33530511726.5491,
   "nyc_agi_over_1m_weighted_units": 95821.20512368728,
   "nyc_ny_agi_over_1m_weighted_units": 95821.20512368728,
-  "nyc_ny_agi_total": 398803822843.93036,
-  "seconds": 58.3
+  "nyc_ny_agi_total": 402195969866.16455,
+  "seconds": 4.9
 }
-       65.38 real        31.86 user         6.46 sys
-          4858937344  maximum resident set size
+       50.57 real        28.06 user         5.08 sys
+          1203453952  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-              440697  page reclaims
-                 530  page faults
+              121072  page reclaims
+                1132  page faults
                    0  swaps
                    0  block input operations
                    0  block output operations
-                  16  messages sent
-                  39  messages received
+                   1  messages sent
+                   1  messages received
                    1  signals received
-               14760  voluntary context switches
-              268167  involuntary context switches
-           161005465  instructions retired
-           105321403  cycles elapsed
-            12583440  peak memory footprint
-12:48:31Z done
+               23517  voluntary context switches
+              148858  involuntary context switches
+           151870001  instructions retired
+            80268351  cycles elapsed
+            12468776  peak memory footprint
+23:44:27Z done

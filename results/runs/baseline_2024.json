@@ -1,0 +1,37 @@
+{
+  "dataset": "data/derived/populace_us_2024_acs_local_nyc.h5",
+  "dataset_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665",
+  "year": 2024,
+  "scenario": "baseline",
+  "plan": null,
+  "code_sha256": {
+    "dataset.py": "5d353d2e4b5b19dc79bddbe9171358a4b09bc97118fa5253a925d4f2f29a1053",
+    "reform.py": "b1f1564dbff70327e4d547718bae59db7fef369be35a70ffe6b06f7532a88527",
+    "run_scenario.py": "1904649c515135959754057f9b3b5af6abaac68e95b26e87334a9de498788bef"
+  },
+  "errors": {},
+  "dropped_columns": [
+    {
+      "column": "person.parent_1_id",
+      "rows": 69992,
+      "nan": 2629,
+      "other_value": 0.0
+    },
+    {
+      "column": "person.parent_2_id",
+      "rows": 69992,
+      "nan": 2629,
+      "other_value": 0.0
+    }
+  ],
+  "kept_columns": [],
+  "tax_unit_roles": {
+    "HEAD": 48200,
+    "DEPENDENT": 11640,
+    "SPOUSE": 10152
+  },
+  "policyengine_us": "2.189.0",
+  "policyengine_core": "3.43.0",
+  "seconds": 96.2,
+  "peak_rss_gib": 4.53
+}

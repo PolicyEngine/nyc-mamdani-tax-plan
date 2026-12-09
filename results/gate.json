@@ -6,34 +6,34 @@
     "nyc_tax_units": 4360474.352929787,
     "classes": {
       "under $1M": {
-        "tax_units": 4230430.550751807,
-        "records": 47934,
-        "kish_n": 338.0,
-        "ny_agi": 316192558237.19025,
-        "ny_taxable_income": 261153391025.05847,
-        "nyc_taxable_income": 261153391025.05847,
-        "nyc_tax_before_credits": 9684729957.232273,
-        "nyc_tax": 8497770840.752786
+        "tax_units": 4229948.064515831,
+        "records": 47926,
+        "kish_n": 337.9,
+        "ny_agi": 315180594156.8066,
+        "ny_taxable_income": 260688834146.76556,
+        "nyc_taxable_income": 260688834146.76556,
+        "nyc_tax_before_credits": 9669516298.225904,
+        "nyc_tax": 8489795794.029045
       },
       "$1M-$5M": {
-        "tax_units": 130043.79908935734,
-        "records": 265,
+        "tax_units": 130526.28532533356,
+        "records": 273,
         "kish_n": 3.5,
-        "ny_agi": 165272119267.36243,
-        "ny_taxable_income": 163435194025.82095,
-        "nyc_taxable_income": 163435194025.82095,
-        "nyc_tax_before_credits": 6312538341.116431,
-        "nyc_tax": 6312538341.116431
+        "ny_agi": 174205531510.1626,
+        "ny_taxable_income": 171711706745.25653,
+        "nyc_taxable_income": 171711706745.25653,
+        "nyc_tax_before_credits": 6633232573.838576,
+        "nyc_tax": 6633232573.838576
       },
       "$5M-$10M": {
         "tax_units": 0.003088621888309717,
         "records": 1,
         "kish_n": 1.0,
-        "ny_agi": 16992.162964612944,
-        "ny_taxable_income": 15435.165506051853,
-        "nyc_taxable_income": 15435.165506051853,
-        "nyc_tax_before_credits": 597.5730019696857,
-        "nyc_tax": 597.5730019696857
+        "ny_agi": 16925.757594014285,
+        "ny_taxable_income": 14891.52944593574,
+        "nyc_taxable_income": 14891.52944593574,
+        "nyc_tax_before_credits": 576.5016995518818,
+        "nyc_tax": 576.5016995518818
       },
       "$10M+": {
         "tax_units": 0.0,
@@ -46,33 +46,33 @@
         "nyc_tax": 0.0
       },
       "$1M+": {
-        "tax_units": 130043.80217797923,
-        "records": 266,
+        "tax_units": 130526.28841395545,
+        "records": 274,
         "kish_n": 3.5,
-        "ny_agi": 165272136259.5254,
-        "ny_taxable_income": 163435209460.98645,
-        "nyc_taxable_income": 163435209460.98645,
-        "nyc_tax_before_credits": 6312538938.689433,
-        "nyc_tax": 6312538938.689433
+        "ny_agi": 174205548435.9202,
+        "ny_taxable_income": 171711721636.78598,
+        "nyc_taxable_income": 171711721636.78598,
+        "nyc_tax_before_credits": 6633233150.340276,
+        "nyc_tax": 6633233150.340276
       },
       "all": {
         "tax_units": 4360474.352929787,
         "records": 48200,
         "kish_n": 329.1,
-        "ny_agi": 481464694496.7156,
-        "ny_taxable_income": 424588600486.04486,
-        "nyc_taxable_income": 424588600486.04486,
-        "nyc_tax_before_credits": 15997268895.921705,
-        "nyc_tax": 14810309779.442219
+        "ny_agi": 489386142592.72675,
+        "ny_taxable_income": 432400555783.55164,
+        "nyc_taxable_income": 432400555783.55164,
+        "nyc_tax_before_credits": 16302749448.566177,
+        "nyc_tax": 15123028944.36932
       }
     },
     "nyc_ti_over_1m": {
-      "tax_units": 129557.39861332251,
-      "records": 252,
+      "tax_units": 129630.97597804578,
+      "records": 259,
       "kish_n": 3.5
     },
-    "nyc_ti_excess_over_1m": 33405034991.454384,
-    "nyc_ti_excess_over_2_5m": 202821081.90029815
+    "nyc_ti_excess_over_1m": 41205289743.139915,
+    "nyc_ti_excess_over_2_5m": 258804913.2452003
   },
   "gate": {
     "tolerance": 0.25,
@@ -81,21 +81,21 @@
   "admin_source": "https://data.ny.gov/resource/f3t7-zvbx.json?$where=tax_year=2024 AND nys_residency_status='Full-Year Resident' AND place_of_residence='All New York City'&$order=sort_on_income_range",
   "checks": {
     "tax_units_1m_plus": {
-      "model": 130043.80217797923,
+      "model": 130526.28841395545,
       "admin": 41322,
-      "ratio": 3.1470839305449694,
+      "ratio": 3.158760186195137,
       "passes": false
     },
     "ny_agi_1m_plus": {
-      "model": 165272136259.5254,
+      "model": 174205548435.9202,
       "admin": 189661071619,
-      "ratio": 0.8714077952250093,
+      "ratio": 0.9185097761435853,
       "passes": true
     },
     "taxable_income_excess_over_1m": {
-      "model": 33405034991.454384,
+      "model": 41205289743.139915,
       "admin": 144618603836.0,
-      "ratio": 0.23098712133423907,
+      "ratio": 0.2849238524655336,
       "passes": false
     },
     "kish_n_1m_plus": {
