@@ -428,6 +428,9 @@ def fmt_b(x: float) -> str:
 
 def to_markdown(r: dict) -> str:
     d = r["distribution_2024"]
+    dtf_bound = DTF["taxable_income"] - DTF["returns"] * 1e6
+    comptroller_returns = sum(c.returns for c in TY2024)
+    comptroller_ti = sum(c.taxable_income for c in TY2024)
     lines = [
         (
             "**Benchmark from published tax tables, not a PolicyEngine estimate.** "
@@ -447,6 +450,19 @@ def to_markdown(r: dict) -> str:
         f"| Taxable income above $1M | {fmt_b(d['ti_above_1m'])} |",
         f"| Returns over $2.5M | {d['returns_over_2_5m_ti']:,.0f} |",
         f"| Taxable income above $2.5M | {fmt_b(d['ti_above_2_5m'])} |",
+        "",
+        (
+            "`analysis/benchmark_gate.py` already checks taxable income above $1M, "
+            "against a lower bound from DTF's records: "
+            f"{fmt_b(DTF['taxable_income'])} of taxable income for the "
+            f"{DTF['returns']:,} returns over $1M of NY AGI, less $1M a return, or "
+            f"{fmt_b(dtf_bound)}. The figure here is a second source for it, from "
+            f"the Comptroller's tables by federal AGI class, and is "
+            f"{1 - d['ti_above_1m'] / dtf_bound:.1%} lower because those tables "
+            f"total {comptroller_returns:,.0f} returns and "
+            f"{fmt_b(comptroller_ti)} of taxable income. The gate has no check "
+            "above $2.5M."
+        ),
         "",
         "## Implied annual NYC revenue by plan, reading and scenario (static)",
         "",

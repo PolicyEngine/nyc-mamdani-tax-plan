@@ -11,6 +11,8 @@ Full-year NYC residents, tax year 2024, by NYC taxable income.
 | Returns over $2.5M | 12,971 |
 | Taxable income above $2.5M | $109.39B |
 
+`analysis/benchmark_gate.py` already checks taxable income above $1M, against a lower bound from DTF's records: $185.94B of taxable income for the 41,322 returns over $1M of NY AGI, less $1M a return, or $144.62B. The figure here is a second source for it, from the Comptroller's tables by federal AGI class, and is 1.7% lower because those tables total 40,700 returns and $182.90B of taxable income. The gate has no check above $2.5M.
+
 ## Implied annual NYC revenue by plan, reading and scenario (static)
 
 | Plan | Tax year 2024 incomes (latest tables), static | Tax year 2027, incomes grown with PolicyEngine-US uprating | Tax year 2027, incomes one year-over-year SD lower | Tax year 2027, incomes one year-over-year SD higher |
