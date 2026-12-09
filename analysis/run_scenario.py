@@ -27,6 +27,7 @@ from policyengine_us import Microsimulation
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from dataset import load
 from reform import PLANS, plan_reform
 
 # in_nyc is a household variable. policyengine-core maps one group entity to
@@ -74,7 +75,7 @@ def sha256(path: str) -> str:
     return digest.hexdigest()
 
 
-CODE_FILES = ["reform.py", "run_scenario.py"]
+CODE_FILES = ["dataset.py", "reform.py", "run_scenario.py"]
 
 
 def code_hashes() -> dict:
@@ -84,10 +85,12 @@ def code_hashes() -> dict:
 
 def main(dataset: str, year: int, scenario: str, out_path: str) -> None:
     start = time.time()
-    # A local cut of the certified local-area file (cut_subset.py), loaded by
-    # policyengine-us itself. It warns about, and ignores, stored columns this
-    # version doesn't define; the README lists the ones that matter.
-    sim = Microsimulation(dataset=dataset, reform=build(scenario))
+    # A local cut of the certified local-area file (cut_subset.py).
+    # policyengine-us warns about, and ignores, stored columns it doesn't define;
+    # dataset.load drops two it does define but the file leaves empty. The README
+    # lists both.
+    data, dropped = load(dataset)
+    sim = Microsimulation(dataset=data, reform=build(scenario))
     arrays = {}
     errors = {}
     for entity, names in [
@@ -127,6 +130,7 @@ def main(dataset: str, year: int, scenario: str, out_path: str) -> None:
         # summarize.py refuses a run whose code differs from the current files.
         "code_sha256": code_hashes(),
         "errors": errors,
+        "dropped_columns": dropped,
         "policyengine_us": version("policyengine-us"),
         "policyengine_core": version("policyengine-core"),
         "seconds": round(time.time() - start, 1),

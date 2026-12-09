@@ -40,7 +40,7 @@ TI_CLASSES = [
 ]
 
 
-CODE_FILES = ["reform.py", "run_scenario.py"]
+CODE_FILES = ["dataset.py", "reform.py", "run_scenario.py"]
 RUN_META: dict = {}
 
 
