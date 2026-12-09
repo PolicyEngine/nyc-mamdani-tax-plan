@@ -87,9 +87,10 @@ def main(dataset: str, year: int, scenario: str, out_path: str) -> None:
     start = time.time()
     # A local cut of the certified local-area file (cut_subset.py).
     # policyengine-us warns about, and ignores, stored columns it doesn't define;
-    # dataset.load drops two it does define but the file leaves empty. The README
-    # lists both.
-    data, dropped = load(dataset)
+    # dataset.load drops the parent links where the file leaves them empty, and
+    # records the stored tax-unit roles, which policyengine-us reads. The README
+    # describes each.
+    data, loaded = load(dataset)
     sim = Microsimulation(dataset=data, reform=build(scenario))
     arrays = {}
     errors = {}
@@ -130,7 +131,7 @@ def main(dataset: str, year: int, scenario: str, out_path: str) -> None:
         # summarize.py refuses a run whose code differs from the current files.
         "code_sha256": code_hashes(),
         "errors": errors,
-        "dropped_columns": dropped,
+        **loaded,
         "policyengine_us": version("policyengine-us"),
         "policyengine_core": version("policyengine-core"),
         "seconds": round(time.time() - start, 1),

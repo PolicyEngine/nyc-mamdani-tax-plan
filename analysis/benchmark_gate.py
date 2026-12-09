@@ -50,6 +50,11 @@ def gate(bench: dict) -> dict:
     }
 
 
+# Exit code for a dataset that fails the gate, so callers can tell it from a crash
+# (Python exits 1 on an uncaught exception).
+GATE_FAILS = 3
+
+
 def main(runs_dir: str, out_dir: str, manifest_path: str) -> int:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -65,7 +70,7 @@ def main(runs_dir: str, out_dir: str, manifest_path: str) -> int:
     for name, check in result["checks"].items():
         print(name, json.dumps(check))
     print("gate passes" if result["passes"] else "gate fails")
-    return 0 if result["passes"] else 1
+    return 0 if result["passes"] else GATE_FAILS
 
 
 if __name__ == "__main__":

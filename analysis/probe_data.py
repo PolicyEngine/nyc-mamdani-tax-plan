@@ -44,7 +44,7 @@ def main(dataset: str, manifest_path: str, year: int, out_path: str) -> None:
         manifest = json.load(f)
     if sha256(dataset) != manifest["output_sha256"] or manifest["state_fips"] != 36:
         raise AssertionError("the dataset is not the New York cut its manifest names")
-    data, dropped = load(dataset)
+    data, loaded = load(dataset)
     sim = Microsimulation(dataset=data)
 
     in_nyc_person = sim.calc("in_nyc", period=year, map_to="person")
@@ -83,7 +83,7 @@ def main(dataset: str, manifest_path: str, year: int, out_path: str) -> None:
         "year": year,
         "policyengine_us": version("policyengine-us"),
         "policyengine_core": version("policyengine-core"),
-        "dropped_columns": dropped,
+        **loaded,
         "ny_people_weighted": float(
             in_nyc_person.count() if hasattr(in_nyc_person, "count") else 0
         ),
