@@ -22,10 +22,12 @@ AGI by cause, from the cut and the two runs:
 - What remains of each unit's change, grouped by the first of these it meets:
   - its head or spouse differs between the versions (2.2.2 assigned them by
     age; since #9617 policyengine-us reads the roles the file stores);
-  - federal: a head or spouse has disability benefits (counted in gross income
-    since #10185), or traditional IRA contributions (deduction phased out with
-    income since #10032); New York: a head or spouse has taxable retirement
-    distributions (in New York's pension exclusion since #9423);
+  - a head or spouse has disability benefits (counted in gross income since
+    #10185);
+  - federal: a head or spouse has traditional IRA contributions (deduction
+    phased out with income since #10032); New York: a head or spouse has
+    taxable retirement distributions (in New York's pension exclusion since
+    #9423);
   - other units.
   A unit's remainder can mix causes; the groups say where the change sits,
   not what each rule change alone does.
@@ -59,6 +61,13 @@ VARIABLES = [
 ]
 # Inputs whose per-unit values must match exactly across versions.
 UNCHANGED = ["employment_income", "long_term_capital_gains"]
+ROLE_FLAGS = [
+    "is_tax_unit_head",
+    "is_tax_unit_spouse",
+    "is_tax_unit_dependent",
+    "is_tax_unit_head_or_spouse",
+    "is_child",
+]
 RETIREMENT_DISTRIBUTIONS = [
     "taxable_ira_distributions",
     "taxable_401k_distributions",
@@ -204,15 +213,15 @@ def main(old_path: str, new_path: str, dataset: str, out_path: str) -> None:
         tax_unit = store["/tax_unit"].set_index("tax_unit_id")
     if set(person["person_tax_unit_id"]) != set(ids) or set(tax_unit.index) != set(ids):
         raise AssertionError("the cut's tax units differ from the runs'")
-    # policyengine-us reads the stored roles when every member of a unit has
-    # one (tax_unit_roles_supplied), unless is_tax_unit_head is an input.
+    # policyengine-us 2.189.0 reads the stored roles when every member of a
+    # unit has one (tax_unit_roles_supplied). A stored role flag would override
+    # the formulas in either version, and filers_222 rebuilds is_child from age.
+    stored_flags = set(ROLE_FLAGS) & set(person.columns)
+    if stored_flags:
+        raise AssertionError(f"the cut stores role flags {sorted(stored_flags)}")
     role = person["tax_unit_role_input"]
     heads = (role == "HEAD").groupby(person["person_tax_unit_id"]).sum()
-    if (
-        "is_tax_unit_head" in person
-        or not role.isin(["HEAD", "SPOUSE", "DEPENDENT"]).all()
-        or (heads != 1).any()
-    ):
+    if not role.isin(["HEAD", "SPOUSE", "DEPENDENT"]).all() or (heads != 1).any():
         raise AssertionError("the cut doesn't store one head and a role for everyone")
     filer = role.isin(["HEAD", "SPOUSE"]).to_numpy()
     filer_changed = filer != filers_222(person)
@@ -291,6 +300,7 @@ def main(old_path: str, new_path: str, dataset: str, out_path: str) -> None:
             new_york_rest,
             [
                 ("head_or_spouse_changed", roles),
+                ("disability_benefits", by_unit["disability_benefits"].to_numpy() > 0),
                 (
                     "retirement_distributions",
                     by_unit["retirement_distributions"].to_numpy() > 0,
