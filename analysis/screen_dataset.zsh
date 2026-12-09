@@ -3,10 +3,20 @@
 #   zsh -f analysis/screen_dataset.zsh <source.h5> <tag>
 # Cuts NYC from the source, runs the 2024 benchmark and its gate, and runs the
 # 2027 scenarios only if the gate passes. Writes to results/screen/<tag>/.
+# The per-unit runs (.npz) and the cut stay local: some builds carry tax-model
+# values that may be published only as aggregates.
 set -euo pipefail
 UV=${UV:-uv}
 py() { $UV run --frozen python "$@"; }
-step() { print -r -- "$(date -u +%H:%M:%SZ) $*"; }
+# STOP_BY (epoch seconds, optional): start no step after it, for a booked slot.
+STOP_BY=${STOP_BY:-0}
+step() {
+  if (( STOP_BY && $(date +%s) > STOP_BY )); then
+    print -r -- "$(date -u +%H:%M:%SZ) stop: past STOP_BY, before: $*"
+    exit 3
+  fi
+  print -r -- "$(date -u +%H:%M:%SZ) $*"
+}
 
 SOURCE=$1
 TAG=$2
@@ -22,7 +32,7 @@ step "run pinned 2024"
 py analysis/run_scenario.py $CUT 2024 pinned $RUNS/pinned_2024.npz
 step "benchmark gate"
 if ! py analysis/benchmark_gate.py $RUNS $OUT $MANIFEST; then
-  step "done: the 2024 benchmark fails the gate, so no 2027 scenario runs"
+  print -r -- "$(date -u +%H:%M:%SZ) done: the 2024 benchmark fails the gate, so no 2027 scenario runs"
   exit 0
 fi
 for scenario in pinned baseline dec2026_marginal dec2026_whole \
@@ -32,4 +42,4 @@ for scenario in pinned baseline dec2026_marginal dec2026_whole \
 done
 step "summarize"
 py analysis/summarize.py $RUNS $OUT $MANIFEST
-step "done"
+print -r -- "$(date -u +%H:%M:%SZ) done"
