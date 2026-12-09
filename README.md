@@ -2,6 +2,39 @@
 
 PolicyEngine-US microsimulation of the personal income tax piece of New York City Mayor Zohran Mamdani's tax plans: the plan his office announced on December 8, 2026, and the campaign plan that the Fair Share Act (S8577/A8953) would authorize.
 
+## What the plans mean for households
+
+![Extra NYC income tax for a single Manhattan filer by wages, tax year 2027, under each plan and reading](results/households.svg)
+
+This analysis applies both plans to NYC taxable income, the base the Fair Share Act names; the December release says only "incomes". Neither plan changes tax for a filer with $1 million or less of NYC taxable income. Across 11 example households in tax year 2027, PolicyEngine-US 2.184.2 gives these changes in city income tax (`results/households.md`):
+
+| Household | NYC taxable income | NYC income tax now | December plan, marginal | December plan, whole income | Campaign plan, marginal | Campaign plan, whole income |
+|---|---:|---:|---:|---:|---:|---:|
+| Single, $500,000 wages | $492,000 | $17,830 | $0 | $0 | $0 | $0 |
+| Single, $1,000,000 wages | $992,000 | $38,325 | $0 | $0 | $0 | $0 |
+| Single, $1,010,000 wages | $1,002,000 | $38,713 | $40 | $20,040 | $40 | $20,040 |
+| Single, $1,500,000 wages | $1,492,000 | $57,705 | $9,840 | $29,840 | $9,840 | $29,840 |
+| Single, $2,500,000 wages | $2,492,000 | $96,465 | $29,840 | $49,840 | $29,840 | $49,840 |
+| Single, $2,510,000 wages | $2,502,000 | $96,853 | $30,060 | $75,060 | $30,040 | $50,040 |
+| Single, $5,000,000 wages | $4,992,000 | $193,365 | $104,760 | $149,760 | $79,840 | $99,840 |
+| Single, $10,000,000 wages | $9,992,000 | $387,165 | $254,760 | $299,760 | $179,840 | $199,840 |
+| Married, two children, $2,000,000 wages (Brooklyn) | $1,981,950 | $76,596 | $19,639 | $39,639 | $19,639 | $39,639 |
+| Married, $400,000 wages and $5,000,000 long-term capital gains | $5,383,950 | $208,457 | $116,519 | $161,519 | $87,679 | $107,679 |
+| Single, $3,000,000 wages, Westchester resident | $0 | $0 | $0 | $0 | $0 | $0 |
+
+The households live in Manhattan unless the table says otherwise, and they have no deductions beyond New York's standard deduction and dependent exemptions.
+
+- **In this model, the threshold applies to taxable income, not wages.** A single filer with $1,000,000 of wages has $992,000 of NYC taxable income and pays nothing more under either plan or reading. The campaign plan's example, $20,000 for someone earning $1 million, holds in this model only for a filer just over $1 million of taxable income under the whole-income reading.
+- **The whole-income reading adds a fixed sum on top of the marginal reading:** $20,000 once NYC taxable income passes $1 million and, under the December plan, $45,000 once it passes $2.5 million. Just above a threshold, that sum is nearly all of the added tax: at $1,010,000 of wages, the marginal reading adds $40 and the whole-income reading adds $20,040.
+- **The whole-income reading makes earning more leave a filer with less at each threshold.** For the single Manhattan filer in the chart, net income falls by $17,543 when wages rise from $1,005,000 to $1,010,000, and does not regain its level until wages reach about $1,050,000. Under the December plan, it falls again, by $22,764, when wages rise from $2,505,000 to $2,510,000, and does not regain its level until about $2,565,000. The marginal readings add no such drop. Current law already lowers this filer's net income as wages rise from $1,085,000 to $1,125,000, under every plan and reading, because New York State's supplemental tax phases in a higher rate on all of the filer's taxable income over that range ([Tax Law § 601](https://www.nysenate.gov/legislation/laws/TAX/601)).
+- **The plans differ only above $2.5 million.** Up to $2.5 million of taxable income, the December plan and the campaign plan give the same tax. At $5 million of wages, the December plan adds $104,760 under the marginal reading and the campaign plan adds $79,840.
+- **Federal and New York State income tax do not change** for any example household, so each household's net income falls by exactly its added city tax.
+- **Only city residents pay.** The Westchester resident with $3 million of wages pays nothing, because the city income tax applies only to city residents.
+
+These examples run policyengine-us 2.184.2, the latest release, directly. The latest policyengine.py release pins policyengine-us 2.2.2, which cuts NYC's rates from 2027. 2.184.2 keeps them through 2029, as [Chapter 127 of the Laws of 2026](https://www.nysenate.gov/legislation/bills/2025/A11561) provides. Household results do not depend on the microdata, so the benchmark failure below does not affect them.
+
+## Revenue: no estimate yet
+
 **Finding: PolicyEngine's current US microdata cannot score this tax for New York City.** Both plans tax only units with more than $1 million of income, and in both datasets that policyengine.py 6.24.0 ships, NYC's tax units over $1 million look nothing like the state's tax records for 2024. The local-area file (certified for state runs; its area-level receipts are uncertified) has three times too many of them, at most a quarter of their income above $1 million, and no record with more than $5.6 million of NY AGI. The national file carries even less income above $1 million. An uncertified December 5, 2026 build of the local-area file comes closer on three of the gate's four checks, including an effective sample above the gate's minimum, but it still fails three: it has 27% too many units over $1 million, 73% of their NY AGI and at most 58% of their taxable income above $1 million. It also has 401 units over $10 million of NY AGI, where the Comptroller's tables, grouped by AGI, have about 2,500. The reform, its tests and the run pipeline are ready. Until a dataset's NYC tail passes the benchmark below, `analysis/benchmark_gate.py` stops a screened build before its 2027 runs, and the summary labels every 2027 figure as not an estimate. This README reports no revenue estimate.
 
 ### Benchmark: NYC's top tail, tax year 2024
@@ -65,7 +98,9 @@ This analysis has no estimate to set beside these. They also measure different t
 
 ## Method
 
-- **Model:** [policyengine.py](https://github.com/PolicyEngine/policyengine.py) 6.24.0, the latest release as of December 9, 2026, which pins policyengine-us 2.2.2 and policyengine-core 3.34.10.
+- **Model:**
+  - **Population runs:** [policyengine.py](https://github.com/PolicyEngine/policyengine.py) 6.24.0, which pins policyengine-us 2.2.2 and policyengine-core 3.34.10. policyengine.py 6.25.0, released on December 9, 2026, pins the same versions.
+  - **Household examples:** policyengine-us 2.184.2 and policyengine-core 3.43.0, run directly and locked in `analysis/households.py.lock`.
 - **Tax year:** 2027, the first year the Fair Share Act allows. The December plan names no year.
 - **Data:** `populace_us_2024_acs_local` ([policyengine/populace-us](https://huggingface.co/datasets/policyengine/populace-us/tree/28f355b8931d14fd9705ebe818554f578f1719d6) at revision `28f355b8`, SHA-256 `3ce781c4...`), the local-area dataset that the policyengine.py 6.24.0 bundle uses for state and congressional-district runs.
   - It combines 2024 American Community Survey records with households carried over from the national CPS-ASEC and IRS tax-model file. Microcosm calibrates its weights to state-level IRS income statistics, SNAP and Medicaid targets, and state and congressional-district population. No target pins incomes inside NYC or any county, so nothing in the calibration holds NYC's share of the state's top tail to tax records. The benchmark above checks it against NYC tax records.
@@ -75,7 +110,7 @@ This analysis has no estimate to set beside these. They also measure different t
   - policyengine.py's managed scoping refuses this file's legacy SPM declarations, so the runs load the NYC cut as an explicit local file (`allow_unmanaged=True`). policyengine-us ages the 2024 incomes and weights to 2027 with its default uprating.
 - **Why not the national dataset:** it fails every benchmark check its probe computes (see above), and it places 7.2 million people in NYC, against 8.5 million in the local-area file.
 - **The reform:** `analysis/reform.py` adds the plan's tax to the baseline formula for NYC income tax before credits, once per tax unit. policyengine-us ships a contributed version of the campaign plan, but the version in policyengine-us 2.2.2 levies it once per tax-unit member, multiplying it by the number of people in the tax unit. policyengine-us fixed that in [PolicyEngine/policyengine-us#9683](https://github.com/PolicyEngine/policyengine-us/pull/9683), but the 2.2 release line that policyengine.py pins does not carry the fix. `tests/test_upstream_differential.py` shows the bug in the pinned release and checks this reform against the fixed upstream one.
-- **Baseline correction:** [Chapter 127 of the Laws of 2026](https://www.nysenate.gov/legislation/bills/2025/A11561) (Part D) extended NYC's current income tax rates, including the 14% additional tax, through tax year 2029. policyengine-us 2.2.2 does not encode it and cuts the rates from 2027 to 1.345%-1.687% (1.18%-1.48% before the additional tax). The baseline restores the 2026 rates for 2027-2029, as [PolicyEngine/policyengine-us#9664](https://github.com/PolicyEngine/policyengine-us/pull/9664) does upstream. On the local-area file, the correction raises 2027 NYC income tax from $7.1 billion to $18.0 billion (model output on a file that fails the benchmark, not an estimate of collections).
+- **Baseline correction (population runs only):** [Chapter 127 of the Laws of 2026](https://www.nysenate.gov/legislation/bills/2025/A11561) (Part D) extended NYC's current income tax rates, including the 14% additional tax, through tax year 2029. policyengine-us 2.184.2 encodes it, so the household examples need no correction. policyengine-us 2.2.2 does not encode it and cuts the rates from 2027 to 1.345%-1.687% (1.18%-1.48% before the additional tax). The baseline restores the 2026 rates for 2027-2029, as [PolicyEngine/policyengine-us#9664](https://github.com/PolicyEngine/policyengine-us/pull/9664) does upstream. On the local-area file, the correction raises 2027 NYC income tax from $7.1 billion to $18.0 billion (model output on a file that fails the benchmark, not an estimate of collections).
 - **Static scoring:** the pipeline holds incomes and population fixed across scenarios. It leaves out behavioral responses. The [NYC Comptroller's 2023 analysis](https://comptroller.nyc.gov/reports/raising-revenues/) of similar options found migration effects small, but assumed a large income-shifting response (an elasticity of taxable income of 1.1).
 
 ### What the model leaves out
@@ -106,11 +141,33 @@ uv venv .venv-upstream --python 3.12
 uv pip install --python .venv-upstream policyengine-us==2.184.2
 ```
 
+`analysis/households.py` writes nothing unless four checks pass:
+- for every filing status, the 2026 and 2027 NYC rates equal the ones in `analysis/reform.py`, and the bracket thresholds are the same in both years;
+- this repo's campaign-plan reform gives every household the same change in city tax as policyengine-us's own contributed reform, which implements the marginal reading;
+- every change matches an independent closed form of the plan, written separately from the reform's own formula;
+- net income falls by exactly the added city tax.
+
+`analysis/households.zsh` runs the script twice and fails unless the two runs' outputs are byte-identical. `results/runs/households.log` records each run's time, peak memory and output hashes.
+
 `summarize.py` refuses any run whose metadata names another scenario, year, plan, dataset hash or code hash than the current files. It also asserts that weights and pre-tax incomes match across scenarios, and that the reform's own tax variable accounts for the whole change in tax before credits. `cut_subset.py` fails if a kept tax unit, SPM unit, family or marital unit loses a member, or if string and numeric readings of the county codes disagree.
 
 `benchmark_gate.py` compares a dataset's 2024 NYC tail with the tax records in `analysis/admin.py`. It passes only if the count of units over $1 million, their NY AGI and their taxable income above $1 million each fall within 25% of the records, and their effective sample is at least 30. We wrote the gate after running the local-area and national files, which miss by far more than any reasonable threshold would allow, and before screening the December 5 build. That build misses two checks by 2 to 3 points, but its taxable income above $1 million would fail even at a 40% tolerance.
 
 ## Reproduce
+
+The household examples need only uv and a network connection. This command installs the versions locked in `analysis/households.py.lock` and writes `results/households.json`, `results/households.md` and `results/households.svg`:
+
+```bash
+uv run --frozen --script analysis/households.py results/
+```
+
+This one runs it twice and checks that the outputs match. `results/runs/households.log` records the double run that made the committed outputs, with each run's time and peak memory:
+
+```bash
+zsh -f analysis/households.zsh
+```
+
+The population runs use the project environment:
 
 ```bash
 uv sync
@@ -128,7 +185,7 @@ Then run the tests, the cuts, every scenario, the gate, the diagnostics, the sum
 zsh -f analysis/run_all.zsh
 ```
 
-Each scenario runs as its own process. `results/runs/` holds each run's metadata (the per-unit results stay local), `results/summary.json` and `results/tables.md` hold the benchmark and the 2027 outputs, and `results/gate.json` holds the gate's result. `results/diagnostics.json` holds the record-level figures for the 2024 tail. The committed `results/runs/run_all.log` records the simulation runs, and each run's metadata records the hashes of the `reform.py` and `run_scenario.py` it used. We then regenerated the gate, summary and tables from those runs and computed the diagnostics from them. Since then, `reform.py` has changed only in its docstring, so regenerating any of them needs fresh runs, which `run_all.zsh` makes.
+Each scenario runs as its own process. `results/runs/` holds each run's metadata (the per-unit results stay local), `results/summary.json` and `results/tables.md` hold the benchmark and the 2027 outputs, and `results/gate.json` holds the gate's result. `results/diagnostics.json` holds the record-level figures for the 2024 tail. The committed `results/runs/run_all.log` records the run of `run_all.zsh` that produced all of these files and `results/probe/`, with each step's time and maximum resident set size. Each run's metadata records the hashes of the `reform.py` and `run_scenario.py` it used.
 
 To screen another build, pass its file and a short name; the 2027 scenarios run only if its 2024 tail passes the gate. `results/screen/dec5/` holds the December 5 build's screen; its manifest records the build file's SHA-256:
 

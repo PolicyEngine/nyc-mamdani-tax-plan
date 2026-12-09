@@ -1,5 +1,6 @@
 #!/bin/zsh -f
-# Reproduce every number in the README, from the repository root:
+# Reproduce every population-run number in the README, from the repository root
+# (analysis/households.zsh makes the household examples):
 #   zsh -f analysis/run_all.zsh
 # Needs data/releases/.../populace_us_2024_acs_local.h5 (see README, "Data").
 # Runs one simulation per process, one at a time. Every run reruns; only the New
