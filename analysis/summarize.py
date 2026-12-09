@@ -170,9 +170,10 @@ def compare(base: dict, ref: dict, plan_key: str) -> dict:
     )
     d_fed = ref["tax_unit.income_tax"] - base["tax_unit.income_tax"]
     d_nys = ref["tax_unit.ny_income_tax"] - base["tax_unit.ny_income_tax"]
-    d_net = (
-        ref["household.household_net_income"] - base["household.household_net_income"]
-    )
+    net = "household.household_net_income"
+    # run_scenario.py omits net income when a benefit formula can't run on
+    # this file; the tax figures don't depend on it.
+    d_net = ref[net] - base[net] if net in ref and net in base else None
     affected = d_nyc > 1.0
     people = float(ms(base, "person", base["person.in_nyc"]).sum())
     affected_people = float(
@@ -185,7 +186,9 @@ def compare(base: dict, ref: dict, plan_key: str) -> dict:
         "nyc_revenue_before_credits": float(ms(base, "tax_unit", d_before).sum()),
         "federal_income_tax_change": float(ms(base, "tax_unit", d_fed).sum()),
         "ny_state_income_tax_change": float(ms(base, "tax_unit", d_nys).sum()),
-        "household_net_income_change": float(ms(base, "household", d_net).sum()),
+        "household_net_income_change": None
+        if d_net is None
+        else float(ms(base, "household", d_net).sum()),
         "affected": cell(base, affected),
         "affected_people": affected_people,
         "affected_share_of_nyc_people": affected_people / people,
@@ -212,7 +215,9 @@ def compare(base: dict, ref: dict, plan_key: str) -> dict:
     return out
 
 
-def money(x: float, unit: float = 1e9, digits: int = 2) -> str:
+def money(x, unit: float = 1e9, digits: int = 2) -> str:
+    if x is None:
+        return "not computed"
     sign = "-" if x < 0 else ""
     return f"{sign}${abs(x) / unit:,.{digits}f}"
 

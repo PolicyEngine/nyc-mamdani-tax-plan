@@ -55,6 +55,7 @@ HOUSEHOLD_VARIABLES = [
     "household_benefits",
 ]
 PERSON_VARIABLES = ["in_nyc"]
+OPTIONAL_VARIABLES = {"household_net_income", "household_tax", "household_benefits"}
 
 
 def build(scenario: str):
@@ -92,6 +93,7 @@ def main(dataset: str, year: int, scenario: str, out_path: str) -> None:
         dataset=dataset, allow_unmanaged=True, reform=build(scenario)
     )
     arrays = {}
+    errors = {}
     for entity, names in [
         ("tax_unit", TAX_UNIT_VARIABLES),
         ("household", HOUSEHOLD_VARIABLES),
@@ -99,7 +101,16 @@ def main(dataset: str, year: int, scenario: str, out_path: str) -> None:
     ]:
         weights = None
         for name in names:
-            series = sim.calc(name, period=year, map_to=entity)
+            try:
+                series = sim.calc(name, period=year, map_to=entity)
+            except Exception as error:
+                # Household net income reaches benefit formulas that can need
+                # inputs this file lacks. Keep the tax results, record the
+                # failure, and let summarize.py report the measure as missing.
+                if name not in OPTIONAL_VARIABLES:
+                    raise
+                errors[name] = f"{type(error).__name__}: {error}"
+                continue
             arrays[f"{entity}.{name}"] = np.asarray(series.values, dtype=float)
             w = np.asarray(series.weights, dtype=float)
             if weights is None:
@@ -120,6 +131,7 @@ def main(dataset: str, year: int, scenario: str, out_path: str) -> None:
         "plan": PLANS[scenario].__dict__ if scenario in PLANS else None,
         # summarize.py refuses a run whose code differs from the current files.
         "code_sha256": code_hashes(),
+        "errors": errors,
         "policyengine": pe.__version__ if hasattr(pe, "__version__") else None,
         "bundle": json.loads(json.dumps(bundle, default=str)) if bundle else None,
         "seconds": round(time.time() - start, 1),
