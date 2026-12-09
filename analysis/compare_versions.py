@@ -67,6 +67,7 @@ ROLE_FLAGS = [
     "is_tax_unit_dependent",
     "is_tax_unit_head_or_spouse",
     "is_child",
+    "tax_unit_roles_supplied",
 ]
 RETIREMENT_DISTRIBUTIONS = [
     "taxable_ira_distributions",
@@ -216,7 +217,7 @@ def main(old_path: str, new_path: str, dataset: str, out_path: str) -> None:
     # policyengine-us 2.189.0 reads the stored roles when every member of a
     # unit has one (tax_unit_roles_supplied). A stored role flag would override
     # the formulas in either version, and filers_222 rebuilds is_child from age.
-    stored_flags = set(ROLE_FLAGS) & set(person.columns)
+    stored_flags = set(ROLE_FLAGS) & (set(person.columns) | set(tax_unit.columns))
     if stored_flags:
         raise AssertionError(f"the cut stores role flags {sorted(stored_flags)}")
     role = person["tax_unit_role_input"]
