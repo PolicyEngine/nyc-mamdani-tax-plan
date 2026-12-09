@@ -1,4 +1,4 @@
-04:05:10Z tests
+11:44:07Z tests
 .............                                                            [100%]
 =============================== warnings summary ===============================
 tests/test_reform.py::test_closed_form_and_accounting[campaign_marginal]
@@ -14,9 +14,63 @@ tests/test_reform.py::test_whole_reading_jumps_at_thresholds
     share = where(tax_unit_uc > 0, person_uc / tax_unit_uc, 0)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-13 passed, 9 warnings in 687.12s (0:11:27)
-04:16:58Z reuse the New York State cut: its hashes match its manifest
-04:16:58Z cut New York City from the New York State cut
+13 passed, 9 warnings in 2591.35s (0:43:11)
+     2621.48 real       570.06 user       111.91 sys
+          3563995136  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             2376904  page reclaims
+                3860  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+              450785  voluntary context switches
+             7369355  involuntary context switches
+           281316440  instructions retired
+           311902871  cycles elapsed
+            12714512  peak memory footprint
+        0.17 real         0.03 user         0.04 sys
+            30277632  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                3439  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+                 312  voluntary context switches
+                1132  involuntary context switches
+           178495389  instructions retired
+           133416004  cycles elapsed
+            12649000  peak memory footprint
+        0.09 real         0.02 user         0.02 sys
+            30244864  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                3439  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+                   0  voluntary context switches
+                 144  involuntary context switches
+           150265338  instructions retired
+            87742523  cycles elapsed
+            12599824  peak memory footprint
+12:27:53Z reuse the New York State cut: its hashes match its manifest
+12:27:53Z cut New York City from the New York State cut
 /Users/maxghenis/PolicyEngine/nyc-mamdani-tax-plan/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
   store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
 /Users/maxghenis/PolicyEngine/nyc-mamdani-tax-plan/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
@@ -83,30 +137,221 @@ tests/test_reform.py::test_whole_reading_jumps_at_thresholds
     "subset": 3082565.228284384
   },
   "output": "data/derived/populace_us_2024_acs_local_nyc.h5",
-  "output_sha256": "b6fc634fd9c54a56ce2c1923ed81830922ac0d0a86c55c97aee7cd6b12739840"
+  "output_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665"
 }
-04:17:06Z run pinned 2024
+        9.13 real         3.46 user         0.69 sys
+          2139750400  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              135556  page reclaims
+                 345  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+                1706  voluntary context switches
+               31484  involuntary context switches
+           134866595  instructions retired
+            77307826  cycles elapsed
+            12665384  peak memory footprint
+12:28:02Z run pinned 2024
 WARNING:root:The dataset contains 228 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, ADJHSG, ADJINC, AGEP, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, … (218 more)
-{"scenario": "pinned", "year": 2024, "seconds": 65.5, "peak_rss_gib": 4.96}
-04:18:53Z run pinned 2027
+{"scenario": "pinned", "year": 2024, "seconds": 111.5, "peak_rss_gib": 5.07}
+      175.54 real        61.36 user         8.61 sys
+          5444632576  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              581456  page reclaims
+                 574  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+               17997  voluntary context switches
+              798927  involuntary context switches
+           151319264  instructions retired
+            82154371  cycles elapsed
+            12599824  peak memory footprint
+12:30:57Z run pinned 2027
 WARNING:root:The dataset contains 228 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, ADJHSG, ADJINC, AGEP, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, … (218 more)
-{"scenario": "pinned", "year": 2027, "seconds": 39.7, "peak_rss_gib": 3.52}
-04:20:13Z run baseline 2027
+{"scenario": "pinned", "year": 2027, "seconds": 44.3, "peak_rss_gib": 3.53}
+       96.48 real        39.24 user         6.12 sys
+          3789750272  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              291787  page reclaims
+                 326  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+               18894  voluntary context switches
+              465055  involuntary context switches
+           178923440  instructions retired
+           153486846  cycles elapsed
+            12550672  peak memory footprint
+12:32:34Z run baseline 2027
 WARNING:root:The dataset contains 228 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, ADJHSG, ADJINC, AGEP, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, … (218 more)
-{"scenario": "baseline", "year": 2027, "seconds": 44.6, "peak_rss_gib": 4.51}
-04:21:35Z run dec2026_marginal 2027
+{"scenario": "baseline", "year": 2027, "seconds": 71.3, "peak_rss_gib": 4.5}
+      117.64 real        50.32 user         8.52 sys
+          4837097472  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              356592  page reclaims
+                 326  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+               27526  voluntary context switches
+              533043  involuntary context switches
+           175433154  instructions retired
+           137295856  cycles elapsed
+            12567056  peak memory footprint
+12:34:32Z run dec2026_marginal 2027
 WARNING:root:The dataset contains 228 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, ADJHSG, ADJINC, AGEP, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, … (218 more)
-{"scenario": "dec2026_marginal", "year": 2027, "seconds": 44.6, "peak_rss_gib": 4.51}
-04:22:50Z run dec2026_whole 2027
+{"scenario": "dec2026_marginal", "year": 2027, "seconds": 85.7, "peak_rss_gib": 4.44}
+      137.93 real        50.26 user         9.16 sys
+          4762861568  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              352648  page reclaims
+                 326  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+               33686  voluntary context switches
+              558278  involuntary context switches
+           175102254  instructions retired
+           125139778  cycles elapsed
+            12632592  peak memory footprint
+12:36:50Z run dec2026_whole 2027
 WARNING:root:The dataset contains 228 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, ADJHSG, ADJINC, AGEP, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, … (218 more)
-{"scenario": "dec2026_whole", "year": 2027, "seconds": 35.7, "peak_rss_gib": 4.51}
-04:23:45Z run campaign_marginal 2027
+{"scenario": "dec2026_whole", "year": 2027, "seconds": 73.2, "peak_rss_gib": 4.44}
+      114.51 real        51.58 user         8.24 sys
+          4765761536  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              355601  page reclaims
+                 326  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+               31115  voluntary context switches
+              475783  involuntary context switches
+           177779765  instructions retired
+           132935811  cycles elapsed
+            12649000  peak memory footprint
+12:38:44Z run campaign_marginal 2027
 WARNING:root:The dataset contains 228 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, ADJHSG, ADJINC, AGEP, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, … (218 more)
-{"scenario": "campaign_marginal", "year": 2027, "seconds": 32.1, "peak_rss_gib": 4.5}
-04:24:39Z run campaign_whole 2027
+{"scenario": "campaign_marginal", "year": 2027, "seconds": 112.9, "peak_rss_gib": 4.44}
+      176.93 real        53.17 user         8.07 sys
+          4766121984  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              355357  page reclaims
+                 326  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+               21934  voluntary context switches
+              489912  involuntary context switches
+           167672457  instructions retired
+            99748105  cycles elapsed
+            12567056  peak memory footprint
+12:41:41Z run campaign_whole 2027
 WARNING:root:The dataset contains 228 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, ADJHSG, ADJINC, AGEP, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, … (218 more)
-{"scenario": "campaign_whole", "year": 2027, "seconds": 30.3, "peak_rss_gib": 4.5}
-04:25:26Z summarize
+{"scenario": "campaign_whole", "year": 2027, "seconds": 105.7, "peak_rss_gib": 4.44}
+      171.68 real        53.38 user         9.17 sys
+          4770381824  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              355623  page reclaims
+                 326  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+               32692  voluntary context switches
+              556814  involuntary context switches
+           179924241  instructions retired
+           147262221  cycles elapsed
+            12616232  peak memory footprint
+12:44:33Z benchmark gate (recorded in results/gate.json; this file fails it)
+tax_units_1m_plus {"model": 130043.80217797923, "admin": 41322, "ratio": 3.1470839305449694, "passes": false}
+ny_agi_1m_plus {"model": 165272136259.5254, "admin": 189661071619, "ratio": 0.8714077952250093, "passes": true}
+taxable_income_excess_over_1m {"model": 33405034991.454384, "admin": 144618603836.0, "ratio": 0.23098712133423907, "passes": false}
+kish_n_1m_plus {"model": 3.5, "minimum": 30, "passes": false}
+gate fails
+       43.69 real        16.60 user         4.05 sys
+          1199849472  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               96965  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+               18754  voluntary context switches
+              181379  involuntary context switches
+           176123287  instructions retired
+           130984076  cycles elapsed
+            12665384  peak memory footprint
+12:45:16Z record-level diagnostics of the 2024 tail
+{"dataset_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665", "units_over_1m_ny_agi": {"records": 266, "weighted": 130043.80217797923, "share_on_top_records": 0.8356700670893418, "top_records": 5, "heaviest_record": {"weight": 65164.265625, "ny_agi": 1151854.75}, "donor_records": 25, "share_on_donor_records": 0.8500894009752092, "largest_ny_agi": 5501535.5}, "units_over_2_5m_nyc_taxable_income": {"records": 8, "weighted": 365.3647386119701, "nyc_taxable_income": 1116232928.4302235}, "donor_households": {"spine": "asec_puf", "records": 881, "share_of_household_weight": 0.6783383504298159}}
+largest income input: partnership_income 3882000.0
+       89.89 real        28.48 user         6.60 sys
+          1626505216  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              142959  page reclaims
+                 313  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+               23030  voluntary context switches
+              289524  involuntary context switches
+           162175372  instructions retired
+           120003892  cycles elapsed
+            12665360  peak memory footprint
+12:46:47Z summarize
+**Not estimates.** This dataset's 2024 NYC top tail fails the benchmark gate (gate.json), so the 2027 figures below are model output only.
+
 ## Benchmark: NYC tax units by NY AGI, tax year 2024 (pinned law)
 
 | NY AGI class | Tax units | Records | Kish n | NY AGI ($B) | NYC TI ($B) | NYC tax before credits ($B) |
@@ -120,7 +365,7 @@ WARNING:root:The dataset contains 228 column(s) that do not match any variable i
 
 ## Tax year 2027 static effects
 
-| Plan | NYC revenue ($B) | Federal income tax ($B) | Net income ($B) | Tax units paying | Kish n | People in them | Mean per paying unit |
+| Plan | Change in NYC tax ($B) | Federal income tax ($B) | Net income ($B) | Tax units paying | Kish n | People in them | Mean per paying unit |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | December 2026 plan, marginal reading | $1.16 | $0.00 | -$1.16 | 136,528 | 3.7 | 303,418 (3.51%) | $8,498 |
 | December 2026 plan, whole-income reading | $3.92 | $0.00 | -$3.92 | 136,528 | 3.7 | 303,418 (3.51%) | $28,697 |
@@ -167,7 +412,25 @@ WARNING:root:The dataset contains 228 column(s) that do not match any variable i
 | $5M-$10M | 13 | 2 | 1.0 | $1.4 | 0.0% | $103,824 | 1.99% |
 | $10M+ | 0 | 0 | 0.0 | $0.0 | 0.0% | $0 | 0.00% |
 
-04:25:45Z probe the national certified dataset's NYC tail, for comparison
+       38.56 real        16.53 user         3.71 sys
+          1283702784  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               96668  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+               15668  voluntary context switches
+              150330  involuntary context switches
+           175323272  instructions retired
+           141015574  cycles elapsed
+            12649000  peak memory footprint
+12:47:25Z probe the national certified dataset's NYC tail, for comparison
 WARNING:root:The dataset contains 189 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, A_FAMTYP, A_FNLWGT, A_FTPT, … (179 more)
 WARNING:root:The dataset contains 189 column(s) that do not match any variable in the tax-benefit system and were ignored: ACTC_CRD, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, A_FAMREL, A_FAMTYP, A_FNLWGT, A_FTPT, … (179 more)
 {
@@ -216,6 +479,24 @@ WARNING:root:The dataset contains 189 column(s) that do not match any variable i
   "nyc_agi_over_1m_weighted_units": 95821.20512368728,
   "nyc_ny_agi_over_1m_weighted_units": 95821.20512368728,
   "nyc_ny_agi_total": 398803822843.93036,
-  "seconds": 30.6
+  "seconds": 58.3
 }
-04:26:19Z done
+       65.38 real        31.86 user         6.46 sys
+          4858937344  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              440697  page reclaims
+                 530  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                  16  messages sent
+                  39  messages received
+                   1  signals received
+               14760  voluntary context switches
+              268167  involuntary context switches
+           161005465  instructions retired
+           105321403  cycles elapsed
+            12583440  peak memory footprint
+12:48:31Z done

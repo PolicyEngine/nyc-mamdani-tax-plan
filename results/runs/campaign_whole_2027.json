@@ -1,6 +1,6 @@
 {
   "dataset": "data/derived/populace_us_2024_acs_local_nyc.h5",
-  "dataset_sha256": "b6fc634fd9c54a56ce2c1923ed81830922ac0d0a86c55c97aee7cd6b12739840",
+  "dataset_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665",
   "year": 2027,
   "scenario": "campaign_whole",
   "plan": {
@@ -15,7 +15,7 @@
     "mode": "whole"
   },
   "code_sha256": {
-    "reform.py": "59edb54b354d0402f7f1f26b280453ac7f28e33a7896ddca423deef6f05b2cc2",
+    "reform.py": "f572487008b405a24cee89f287bb901cb067e698a8d0ab13e570fa2aac7f3f98",
     "run_scenario.py": "c61068fe98292b67e5322b56016102055cfae0972b9d7f58eae59be7ef830257"
   },
   "errors": {},
@@ -38,7 +38,7 @@
       "policyengine-core": "3.34.10",
       "spm-calculator": "1.1.0"
     },
-    "runtime_dataset_sha256": "b6fc634fd9c54a56ce2c1923ed81830922ac0d0a86c55c97aee7cd6b12739840",
+    "runtime_dataset_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665",
     "spm": {
       "forecast_content_sha256": "335e6755dc8e0bd883e09b76c2bd53a5315683773e44d50085c7d6b8832b6291",
       "scenario": "ce_trend",
@@ -49,6 +49,6 @@
     },
     "legacy_input_renames": {}
   },
-  "seconds": 30.3,
-  "peak_rss_gib": 4.5
+  "seconds": 105.7,
+  "peak_rss_gib": 4.44
 }

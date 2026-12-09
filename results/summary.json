@@ -1,6 +1,6 @@
 {
   "dataset": {
-    "nyc_cut_sha256": "b6fc634fd9c54a56ce2c1923ed81830922ac0d0a86c55c97aee7cd6b12739840",
+    "nyc_cut_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665",
     "nyc_cut_manifest": {
       "script_sha256": "00b0e565a7b20c5852fba67039488a52ec5ff0b2b80ae8d6263e92d1447f0684",
       "source": "data/derived/populace_us_2024_acs_local_ny.h5",
@@ -51,7 +51,7 @@
         "subset": 3082565.228284384
       },
       "output": "data/derived/populace_us_2024_acs_local_nyc.h5",
-      "output_sha256": "b6fc634fd9c54a56ce2c1923ed81830922ac0d0a86c55c97aee7cd6b12739840"
+      "output_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665"
     }
   },
   "benchmark_2024": {
@@ -528,8 +528,8 @@
   },
   "runs": {
     "pinned_2024": {
-      "seconds": 65.5,
-      "peak_rss_gib": 4.96,
+      "seconds": 111.5,
+      "peak_rss_gib": 5.07,
       "policyengine": "6.24.0",
       "bundle": {
         "managed_by": "policyengine.py",
@@ -549,7 +549,7 @@
           "policyengine-core": "3.34.10",
           "spm-calculator": "1.1.0"
         },
-        "runtime_dataset_sha256": "b6fc634fd9c54a56ce2c1923ed81830922ac0d0a86c55c97aee7cd6b12739840",
+        "runtime_dataset_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665",
         "spm": {
           "forecast_content_sha256": "335e6755dc8e0bd883e09b76c2bd53a5315683773e44d50085c7d6b8832b6291",
           "scenario": "ce_trend",
@@ -562,8 +562,8 @@
       }
     },
     "baseline_2027": {
-      "seconds": 44.6,
-      "peak_rss_gib": 4.51,
+      "seconds": 71.3,
+      "peak_rss_gib": 4.5,
       "policyengine": "6.24.0",
       "bundle": {
         "managed_by": "policyengine.py",
@@ -583,7 +583,7 @@
           "policyengine-core": "3.34.10",
           "spm-calculator": "1.1.0"
         },
-        "runtime_dataset_sha256": "b6fc634fd9c54a56ce2c1923ed81830922ac0d0a86c55c97aee7cd6b12739840",
+        "runtime_dataset_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665",
         "spm": {
           "forecast_content_sha256": "335e6755dc8e0bd883e09b76c2bd53a5315683773e44d50085c7d6b8832b6291",
           "scenario": "ce_trend",
@@ -596,8 +596,8 @@
       }
     },
     "pinned_2027": {
-      "seconds": 39.7,
-      "peak_rss_gib": 3.52,
+      "seconds": 44.3,
+      "peak_rss_gib": 3.53,
       "policyengine": "6.24.0",
       "bundle": {
         "managed_by": "policyengine.py",
@@ -617,7 +617,7 @@
           "policyengine-core": "3.34.10",
           "spm-calculator": "1.1.0"
         },
-        "runtime_dataset_sha256": "b6fc634fd9c54a56ce2c1923ed81830922ac0d0a86c55c97aee7cd6b12739840",
+        "runtime_dataset_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665",
         "spm": {
           "forecast_content_sha256": "335e6755dc8e0bd883e09b76c2bd53a5315683773e44d50085c7d6b8832b6291",
           "scenario": "ce_trend",
@@ -630,8 +630,8 @@
       }
     },
     "dec2026_marginal_2027": {
-      "seconds": 44.6,
-      "peak_rss_gib": 4.51,
+      "seconds": 85.7,
+      "peak_rss_gib": 4.44,
       "policyengine": "6.24.0",
       "bundle": {
         "managed_by": "policyengine.py",
@@ -651,7 +651,7 @@
           "policyengine-core": "3.34.10",
           "spm-calculator": "1.1.0"
         },
-        "runtime_dataset_sha256": "b6fc634fd9c54a56ce2c1923ed81830922ac0d0a86c55c97aee7cd6b12739840",
+        "runtime_dataset_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665",
         "spm": {
           "forecast_content_sha256": "335e6755dc8e0bd883e09b76c2bd53a5315683773e44d50085c7d6b8832b6291",
           "scenario": "ce_trend",
@@ -664,8 +664,8 @@
       }
     },
     "dec2026_whole_2027": {
-      "seconds": 35.7,
-      "peak_rss_gib": 4.51,
+      "seconds": 73.2,
+      "peak_rss_gib": 4.44,
       "policyengine": "6.24.0",
       "bundle": {
         "managed_by": "policyengine.py",
@@ -685,7 +685,7 @@
           "policyengine-core": "3.34.10",
           "spm-calculator": "1.1.0"
         },
-        "runtime_dataset_sha256": "b6fc634fd9c54a56ce2c1923ed81830922ac0d0a86c55c97aee7cd6b12739840",
+        "runtime_dataset_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665",
         "spm": {
           "forecast_content_sha256": "335e6755dc8e0bd883e09b76c2bd53a5315683773e44d50085c7d6b8832b6291",
           "scenario": "ce_trend",
@@ -698,8 +698,8 @@
       }
     },
     "campaign_marginal_2027": {
-      "seconds": 32.1,
-      "peak_rss_gib": 4.5,
+      "seconds": 112.9,
+      "peak_rss_gib": 4.44,
       "policyengine": "6.24.0",
       "bundle": {
         "managed_by": "policyengine.py",
@@ -719,7 +719,7 @@
           "policyengine-core": "3.34.10",
           "spm-calculator": "1.1.0"
         },
-        "runtime_dataset_sha256": "b6fc634fd9c54a56ce2c1923ed81830922ac0d0a86c55c97aee7cd6b12739840",
+        "runtime_dataset_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665",
         "spm": {
           "forecast_content_sha256": "335e6755dc8e0bd883e09b76c2bd53a5315683773e44d50085c7d6b8832b6291",
           "scenario": "ce_trend",
@@ -732,8 +732,8 @@
       }
     },
     "campaign_whole_2027": {
-      "seconds": 30.3,
-      "peak_rss_gib": 4.5,
+      "seconds": 105.7,
+      "peak_rss_gib": 4.44,
       "policyengine": "6.24.0",
       "bundle": {
         "managed_by": "policyengine.py",
@@ -753,7 +753,7 @@
           "policyengine-core": "3.34.10",
           "spm-calculator": "1.1.0"
         },
-        "runtime_dataset_sha256": "b6fc634fd9c54a56ce2c1923ed81830922ac0d0a86c55c97aee7cd6b12739840",
+        "runtime_dataset_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665",
         "spm": {
           "forecast_content_sha256": "335e6755dc8e0bd883e09b76c2bd53a5315683773e44d50085c7d6b8832b6291",
           "scenario": "ce_trend",
