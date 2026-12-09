@@ -1,0 +1,108 @@
+{
+  "dataset": "<local copy>/releases/microcosm-us-2024-local/populace-us-2024-buildo-acs-local-5e8944bfa-20261205T213746Z/microcosm_us_2024_acs_local.h5",
+  "nyc_cut_sha256": "5c603508c3430381ab7aa58aa25ec96c49a4dcc01ae421f16b4e2222f3cae389",
+  "benchmark_2024": {
+    "nyc_people": 8796066.91644147,
+    "nyc_tax_units": 5134859.490714654,
+    "classes": {
+      "under $1M": {
+        "tax_units": 5082185.1343410015,
+        "records": 55296,
+        "kish_n": 2789.2,
+        "ny_agi": 372580712938.7625,
+        "ny_taxable_income": 314222380624.49994,
+        "nyc_taxable_income": 314222380624.49994,
+        "nyc_tax_before_credits": 11664427363.633253,
+        "nyc_tax": 10364229448.738438
+      },
+      "$1M-$5M": {
+        "tax_units": 47312.94361008704,
+        "records": 475,
+        "kish_n": 33.6,
+        "ny_agi": 84738116741.81917,
+        "ny_taxable_income": 83464075044.24843,
+        "nyc_taxable_income": 83464075044.24843,
+        "nyc_tax_before_credits": 3225395179.8620167,
+        "nyc_tax": 3225395179.8620167
+      },
+      "$5M-$10M": {
+        "tax_units": 4960.04513913393,
+        "records": 57,
+        "kish_n": 2.2,
+        "ny_agi": 35166119257.38846,
+        "ny_taxable_income": 34992184126.48181,
+        "nyc_taxable_income": 34992184126.48181,
+        "nyc_tax_before_credits": 1355257847.8073394,
+        "nyc_tax": 1355257847.8073394
+      },
+      "$10M+": {
+        "tax_units": 401.3676244318485,
+        "records": 167,
+        "kish_n": 51.1,
+        "ny_agi": 18446413680.36158,
+        "ny_taxable_income": 18440912774.454834,
+        "nyc_taxable_income": 18440912774.454834,
+        "nyc_tax_before_credits": 714696749.3309789,
+        "nyc_tax": 714696749.3309789
+      },
+      "$1M+": {
+        "tax_units": 52674.356373652816,
+        "records": 699,
+        "kish_n": 35.7,
+        "ny_agi": 138350649679.5692,
+        "ny_taxable_income": 136897171945.18507,
+        "nyc_taxable_income": 136897171945.18507,
+        "nyc_tax_before_credits": 5295349777.000335,
+        "nyc_tax": 5295349777.000335
+      },
+      "all": {
+        "tax_units": 5134859.490714654,
+        "records": 55995,
+        "kish_n": 2823.7,
+        "ny_agi": 510931362618.3317,
+        "ny_taxable_income": 451119552569.68506,
+        "nyc_taxable_income": 451119552569.68506,
+        "nyc_tax_before_credits": 16959777140.633589,
+        "nyc_tax": 15659579225.738771
+      }
+    },
+    "nyc_ti_over_1m": {
+      "tax_units": 49858.58102594316,
+      "records": 683,
+      "kish_n": 33.1
+    },
+    "nyc_ti_excess_over_1m": 84292855944.12619,
+    "nyc_ti_excess_over_2_5m": 46199488348.215256
+  },
+  "gate": {
+    "tolerance": 0.25,
+    "min_kish_n_1m_plus": 30
+  },
+  "admin_source": "https://data.ny.gov/resource/f3t7-zvbx.json?$where=tax_year=2024 AND nys_residency_status='Full-Year Resident' AND place_of_residence='All New York City'&$order=sort_on_income_range",
+  "checks": {
+    "tax_units_1m_plus": {
+      "model": 52674.356373652816,
+      "admin": 41322,
+      "ratio": 1.2747291121836508,
+      "passes": false
+    },
+    "ny_agi_1m_plus": {
+      "model": 138350649679.5692,
+      "admin": 189661071619,
+      "ratio": 0.7294625539050758,
+      "passes": false
+    },
+    "taxable_income_excess_over_1m": {
+      "model": 84292855944.12619,
+      "admin": 144618603836.0,
+      "ratio": 0.5828631566635489,
+      "passes": false
+    },
+    "kish_n_1m_plus": {
+      "model": 35.7,
+      "minimum": 30,
+      "passes": true
+    }
+  },
+  "passes": false
+}

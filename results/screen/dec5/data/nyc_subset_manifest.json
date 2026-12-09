@@ -1,0 +1,52 @@
+{
+  "script_sha256": "00b0e565a7b20c5852fba67039488a52ec5ff0b2b80ae8d6263e92d1447f0684",
+  "source": "<local copy>/releases/microcosm-us-2024-local/populace-us-2024-buildo-acs-local-5e8944bfa-20261205T213746Z/microcosm_us_2024_acs_local.h5",
+  "source_sha256": "c5c2f642e63c8e77ad958f60b8d6915401a396cd6d53c4d3e4f13c36ea243cc9",
+  "state_fips": 36,
+  "county_fips": [
+    "36005",
+    "36047",
+    "36061",
+    "36081",
+    "36085"
+  ],
+  "households_by_county_fips": {
+    "36005": 5564,
+    "36047": 11754,
+    "36061": 7653,
+    "36081": 9777,
+    "36085": 2030
+  },
+  "rows": {
+    "household": {
+      "source": 1875610,
+      "subset": 36778
+    },
+    "person": {
+      "source": 4305930,
+      "subset": 82601
+    },
+    "tax_unit": {
+      "source": 2553807,
+      "subset": 55995
+    },
+    "spm_unit": {
+      "source": 1889414,
+      "subset": 37125
+    },
+    "family": {
+      "source": 1914876,
+      "subset": 37545
+    },
+    "marital_unit": {
+      "source": 3439842,
+      "subset": 70396
+    }
+  },
+  "household_weight_sum": {
+    "source": 138444648.07467645,
+    "subset": 3800396.0657382696
+  },
+  "output": "data/derived/dec5_nyc.h5",
+  "output_sha256": "5c603508c3430381ab7aa58aa25ec96c49a4dcc01ae421f16b4e2222f3cae389"
+}

@@ -2,24 +2,26 @@
 
 PolicyEngine-US microsimulation of the personal income tax piece of New York City Mayor Zohran Mamdani's tax plans: the plan his office announced on December 8, 2026, and the campaign plan that the Fair Share Act (S8577/A8953) would authorize.
 
-**Finding: PolicyEngine's current US microdata cannot score this tax for New York City.** Both plans tax only units with more than $1 million of income, and in both datasets that policyengine.py 6.24.0 ships, NYC's tax units over $1 million look nothing like the state's tax records for 2024. The local-area file (certified for state runs; its area-level receipts are uncertified) has three times too many of them, at most a quarter of their income above $1 million, and no record with more than $5.6 million of NY AGI. The national file carries even less income above $1 million. The reform, its tests and the run pipeline are ready. Until a dataset's NYC tail passes the benchmark below, `analysis/benchmark_gate.py` stops a screened build before its 2027 runs, and the summary labels every 2027 figure as not an estimate. This README reports no revenue estimate.
+**Finding: PolicyEngine's current US microdata cannot score this tax for New York City.** Both plans tax only units with more than $1 million of income, and in both datasets that policyengine.py 6.24.0 ships, NYC's tax units over $1 million look nothing like the state's tax records for 2024. The local-area file (certified for state runs; its area-level receipts are uncertified) has three times too many of them, at most a quarter of their income above $1 million, and no record with more than $5.6 million of NY AGI. The national file carries even less income above $1 million. An uncertified December 5, 2026 build of the local-area file comes much closer and has a usable effective sample, but it still fails three of the gate's four checks: it holds at most 58% of the records' taxable income above $1 million and 401 units over $10 million, against about 2,500. The reform, its tests and the run pipeline are ready. Until a dataset's NYC tail passes the benchmark below, `analysis/benchmark_gate.py` stops a screened build before its 2027 runs, and the summary labels every 2027 figure as not an estimate. This README reports no revenue estimate.
 
 ### Benchmark: NYC's top tail, tax year 2024
 
-| NYC full-year residents | Tax records | Local-area file | National file |
-|---|---:|---:|---:|
-| Tax units over $1 million of NY AGI | 41,322 | 130,044 | 95,821 |
-| Records over $1 million of taxable income (effective sample) | | 252 (3.5) | 24 (4.9) |
-| Their NY AGI | $189.7 billion | $165.3 billion | not computed |
-| Taxable income above $1 million | at least $144.6 billion | $33.4 billion | $30.0 billion |
-| Taxable income above $2.5 million | roughly $103 billion or more | $0.2 billion | not computed |
-| Units over $10 million of NY AGI | about 2,500 | 0 | not computed |
-| NY AGI, all units | $502.1 billion | $481.5 billion | $398.8 billion |
+| NYC full-year residents | Tax records | Local-area file | National file | December 5 build |
+|---|---:|---:|---:|---:|
+| Tax units over $1 million of NY AGI | 41,322 | 130,044 | 95,821 | 52,674 |
+| Records over $1 million of taxable income (effective sample) | | 252 (3.5) | 24 (4.9) | 683 (33.1) |
+| Their NY AGI | $189.7 billion | $165.3 billion | not computed | $138.4 billion |
+| Taxable income above $1 million | at least $144.6 billion | $33.4 billion | $30.0 billion | $84.3 billion |
+| Taxable income above $2.5 million | roughly $103 billion or more | $0.2 billion | not computed | $46.2 billion |
+| Units over $10 million of NY AGI | about 2,500 | 0 | not computed | 401 |
+| NY AGI, all units | $502.1 billion | $481.5 billion | $398.8 billion | $510.9 billion |
+| Passes the gate | | no | no | no |
 
 - **Tax records:** [New York State Department of Taxation and Finance, Personal Income Tax Filers, Summary Dataset 2](https://data.ny.gov/Government-Finance/Personal-Income-Tax-Filers-Summary-Dataset-2-Major/f3t7-zvbx), tax year 2024, full-year New York State residents who lived in New York City at the end of the year. DTF counts every return filed, and nothing in its documentation excludes dependent filers; the Independent Budget Office, which drops dependent filers' returns from the same state files, counts about 142,000 fewer NYC returns for 2023. "At least $144.6 billion" is the group's taxable income, $185.9 billion, less $1 million per return; returns with taxable income under $1 million make it a lower bound.
 - **Above $2.5 million and over $10 million:** [NYC Comptroller, June 9, 2026](https://comptroller.nyc.gov/reports/comments-on-new-york-citys-executive-budget-for-fiscal-year-2027-and-financial-plan-for-fiscal-years-2026-2030/), preliminary 2024 tables for full-year residents. About 3,500 returns with $5-10 million of AGI had $23.7 billion of taxable income, and about 2,500 returns over $10 million had $94.4 billion. Less $2.5 million per return, that is roughly $103 billion above $2.5 million (the Comptroller rounds the return counts), before counting returns between $2.5 million and $5 million.
 - **Local-area file:** the local-area dataset, cut to NYC and run under 2024 law (`results/summary.json`, `results/gate.json`). Five records carry 84% of the weight of its tax units over $1 million, and one record with $1.15 million of NY AGI stands for 65,164 of them. About 68% of NYC's household weight sits on 881 households carried over from the national file, which holds the same number of NYC households in each borough, and 25 of them carry 85% of the weight over $1 million. The largest single income input on any NYC record is $3.9 million. Even statewide, the calibrated weights carry 85% too many New York returns over $500,000 (351,000 against a target of 190,000) while matching their total AGI.
 - **National file:** policyengine.py's default national dataset, `populace_us_2024`, run under 2024 law and restricted to NYC households (`results/probe/`). The probe does not compute the rows marked "not computed".
+- **December 5 build:** an uncertified Microcosm build of the local-area file (`populace-us-2024-buildo-acs-local-5e8944bfa`), screened with `analysis/screen_dataset.zsh` (`results/screen/dec5/`). Microcosm built it with policyengine-us 2.145.3; the pinned 2.2.2 ignores the columns it does not know, which are raw survey fields and build bookkeeping, not income inputs. Against the records, it has 27% too many units over $1 million (the gate allows 25%), 73% of their NY AGI (the gate needs 75%) and at most 58% of their taxable income above $1 million. Its effective sample of units over $1 million of NY AGI, 35.7, passes. The gate stopped it before any 2027 run, so this README reports nothing from it beyond the 2024 aggregates above.
 
 The gap matters differently for each reading of the plans. Under the marginal reading, revenue scales with income above each threshold, which the local-area file holds at most at about a quarter of the true amount, and the December plan's 3-point tier above $2.5 million has almost nothing to tax. Under the whole-income reading, the campaign plan's revenue scales with the total income of units over $1 million, which the file gets within 13% only because three times too many units each have too little. That agreement is not a check: it matches the statewide pattern above, and it rests on an effective sample of 3.5. The December plan's whole-income reading also charges 3% on all income of units over $2.5 million, which the file almost lacks ($1.1 billion of taxable income, against at least $118 billion for returns over $5 million of AGI in the Comptroller's tables).
 
@@ -126,7 +128,7 @@ Then run the tests, the cuts, every scenario, the summary, the gate and the nati
 zsh -f analysis/run_all.zsh
 ```
 
-Each scenario runs as its own process. `results/runs/` holds each run's per-unit results and metadata, `results/summary.json` and `results/tables.md` hold the benchmark and the 2027 outputs, and `results/gate.json` holds the gate's result. The committed `results/runs/run_all.log` records the simulation runs; the gate, summary and tables were then regenerated from those runs with the current scripts, which add the gate step.
+Each scenario runs as its own process. `results/runs/` holds each run's metadata (the per-unit results stay local), `results/summary.json` and `results/tables.md` hold the benchmark and the 2027 outputs, and `results/gate.json` holds the gate's result. The committed `results/runs/run_all.log` records the simulation runs; the gate, summary and tables were then regenerated from those runs with the current scripts, which add the gate step.
 
 To screen another build, pass its file and a short name; the 2027 scenarios run only if its 2024 tail passes the gate:
 

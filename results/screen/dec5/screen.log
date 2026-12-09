@@ -1,0 +1,140 @@
+05:26:11Z cut New York City from <local copy>/releases/microcosm-us-2024-local/populace-us-2024-buildo-acs-local-5e8944bfa-20261205T213746Z/microcosm_us_2024_acs_local.h5
+/Users/maxghenis/PolicyEngine/nyc-mamdani-tax-plan/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+  store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
+/Users/maxghenis/PolicyEngine/nyc-mamdani-tax-plan/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+  store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
+/Users/maxghenis/PolicyEngine/nyc-mamdani-tax-plan/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+  store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
+/Users/maxghenis/PolicyEngine/nyc-mamdani-tax-plan/analysis/cut_subset.py:103: PerformanceWarning: 
+your performance may suffer as PyTables will pickle object types that it cannot
+map directly to c-types [inferred_type->mixed,key->block4_values] [items->Index(['puf_capital_gains_tail_transfer_applied',
+       'puf_capital_gains_tail_donor_is_synthetic'],
+      dtype='str')]
+
+  store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
+/Users/maxghenis/PolicyEngine/nyc-mamdani-tax-plan/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+  store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
+/Users/maxghenis/PolicyEngine/nyc-mamdani-tax-plan/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+  store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
+/Users/maxghenis/PolicyEngine/nyc-mamdani-tax-plan/analysis/cut_subset.py:103: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+  store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
+/Users/maxghenis/PolicyEngine/nyc-mamdani-tax-plan/analysis/cut_subset.py:104: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+  store.put("/_time_period", time_period, format="table")
+/Users/maxghenis/PolicyEngine/nyc-mamdani-tax-plan/analysis/cut_subset.py:105: Pandas4Warning: The default value of 'track_times' in HDFStore.put will change from True to False in a future version. Pass track_times=False explicitly to silence this warning and get deterministic HDF5 files.
+  store.put("/_populace_staging_metadata", staging_metadata, format="table")
+{
+  "script_sha256": "00b0e565a7b20c5852fba67039488a52ec5ff0b2b80ae8d6263e92d1447f0684",
+  "source": "<local copy>/releases/microcosm-us-2024-local/populace-us-2024-buildo-acs-local-5e8944bfa-20261205T213746Z/microcosm_us_2024_acs_local.h5",
+  "source_sha256": "c5c2f642e63c8e77ad958f60b8d6915401a396cd6d53c4d3e4f13c36ea243cc9",
+  "state_fips": 36,
+  "county_fips": [
+    "36005",
+    "36047",
+    "36061",
+    "36081",
+    "36085"
+  ],
+  "households_by_county_fips": {
+    "36005": 5564,
+    "36047": 11754,
+    "36061": 7653,
+    "36081": 9777,
+    "36085": 2030
+  },
+  "rows": {
+    "household": {
+      "source": 1875610,
+      "subset": 36778
+    },
+    "person": {
+      "source": 4305930,
+      "subset": 82601
+    },
+    "tax_unit": {
+      "source": 2553807,
+      "subset": 55995
+    },
+    "spm_unit": {
+      "source": 1889414,
+      "subset": 37125
+    },
+    "family": {
+      "source": 1914876,
+      "subset": 37545
+    },
+    "marital_unit": {
+      "source": 3439842,
+      "subset": 70396
+    }
+  },
+  "household_weight_sum": {
+    "source": 138444648.07467645,
+    "subset": 3800396.0657382696
+  },
+  "output": "data/derived/dec5_nyc.h5",
+  "output_sha256": "5c603508c3430381ab7aa58aa25ec96c49a4dcc01ae421f16b4e2222f3cae389"
+}
+       76.03 real        56.86 user         6.32 sys
+         25448448000  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1870751  page reclaims
+                1649  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+                3198  voluntary context switches
+              210753  involuntary context switches
+           174921168  instructions retired
+           103316031  cycles elapsed
+            12632592  peak memory footprint
+05:27:28Z run pinned 2024
+WARNING:root:The dataset contains 272 column(s) that do not match any variable in the tax-benefit system and were ignored: ACS_MIL, ACTC_CRD, ADJHSG, ADJINC, AGEP, AGI, ANN_VAL, A_AGE, A_ENRLW, A_EXPRRP, … (262 more)
+{"scenario": "pinned", "year": 2024, "seconds": 54.1, "peak_rss_gib": 5.62}
+       82.30 real        61.08 user         5.10 sys
+          6035243008  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              632785  page reclaims
+                1148  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+               18703  voluntary context switches
+              208016  involuntary context switches
+           168020963  instructions retired
+            83915670  cycles elapsed
+            12665384  peak memory footprint
+05:28:50Z benchmark gate
+tax_units_1m_plus {"model": 52674.356373652816, "admin": 41322, "ratio": 1.2747291121836508, "passes": false}
+ny_agi_1m_plus {"model": 138350649679.5692, "admin": 189661071619, "ratio": 0.7294625539050758, "passes": false}
+taxable_income_excess_over_1m {"model": 84292855944.12619, "admin": 144618603836.0, "ratio": 0.5828631566635489, "passes": false}
+kish_n_1m_plus {"model": 35.7, "minimum": 30, "passes": true}
+gate fails
+       32.34 real        17.26 user         3.58 sys
+          1265893376  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              101096  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+               18699  voluntary context switches
+               86734  involuntary context switches
+           173741055  instructions retired
+            95943587  cycles elapsed
+            12714512  peak memory footprint
+05:29:22Z done: the 2024 benchmark fails the gate, so no 2027 scenario runs
