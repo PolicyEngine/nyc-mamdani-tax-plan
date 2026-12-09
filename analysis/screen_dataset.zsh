@@ -7,7 +7,8 @@
 # values that may be published only as aggregates.
 set -euo pipefail
 UV=${UV:-uv}
-py() { $UV run --frozen python "$@"; }
+# /usr/bin/time -l logs each step's maximum resident set size.
+py() { /usr/bin/time -l $UV run --frozen python "$@"; }
 # STOP_BY (epoch seconds, optional): start no step after it, for a booked slot.
 STOP_BY=${STOP_BY:-0}
 step() {
