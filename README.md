@@ -6,7 +6,7 @@ PolicyEngine-US microsimulation of the personal income tax piece of New York Cit
 
 ![Extra NYC income tax for a single Manhattan filer by wages, tax year 2027, under each plan and reading](results/households.svg)
 
-This analysis applies both plans to NYC taxable income, the base the Fair Share Act names; the December release says only "incomes". Neither plan changes tax for a filer with $1 million or less of NYC taxable income. Across 11 example households in tax year 2027, PolicyEngine-US 2.184.2 gives these changes in city income tax (`results/households.md`):
+This analysis applies both plans to NYC taxable income, the base the Fair Share Act names; the December release says only "incomes". Neither plan changes tax for a filer with $1 million or less of NYC taxable income. Across 11 example households in tax year 2027, PolicyEngine-US 2.189.0 gives these changes in city income tax (`results/households.md`):
 
 | Household | NYC taxable income | NYC income tax now | December plan, marginal | December plan, whole income | Campaign plan, marginal | Campaign plan, whole income |
 |---|---:|---:|---:|---:|---:|---:|
@@ -31,7 +31,7 @@ The households live in Manhattan unless the table says otherwise, and they have 
 - **Federal and New York State income tax do not change** for any example household, so each household's net income falls by exactly its added city tax.
 - **Only city residents pay.** The Westchester resident with $3 million of wages pays nothing, because the city income tax applies only to city residents ([Tax Law § 1301](https://www.nysenate.gov/legislation/laws/TAX/1301)).
 
-These examples run policyengine-us 2.184.2, the latest release as of December 9, 2026, directly. policyengine.py 6.25.0, its latest release on that date, pins policyengine-us 2.2.2, which cuts NYC's rates from 2027. 2.184.2 keeps them through 2029, as [Chapter 127 of the Laws of 2026](https://www.nysenate.gov/legislation/bills/2025/A11561) provides. Household results do not depend on the microdata, so the benchmark failure below does not affect them.
+These examples and the population runs below both run policyengine-us 2.189.0 directly (see Method). Household results do not depend on the microdata, so the benchmark failure below does not affect them.
 
 ## Revenue: no estimate yet
 
@@ -98,19 +98,16 @@ This analysis has no estimate to set beside these. They also measure different t
 
 ## Method
 
-- **Model:**
-  - **Population runs:** [policyengine.py](https://github.com/PolicyEngine/policyengine.py) 6.24.0, which pins policyengine-us 2.2.2 and policyengine-core 3.34.10. policyengine.py 6.25.0, released on December 9, 2026, pins the same versions.
-  - **Household examples:** policyengine-us 2.184.2 and policyengine-core 3.43.0, run directly and locked in `analysis/households.py.lock`.
+- **Model:** [policyengine-us](https://github.com/PolicyEngine/policyengine-us) 2.189.0 and policyengine-core 3.43.0, run directly for both the population runs (`uv.lock`) and the household examples (`analysis/households.py.lock`). policyengine.py 6.25.0, the latest release of PolicyEngine's Python interface on December 9, 2026, pins policyengine-us 2.2.2. That version cuts NYC's rates from 2027, which [Chapter 127 of the Laws of 2026](https://www.nysenate.gov/legislation/bills/2025/A11561) (Part D) postponed to 2030 ([PolicyEngine/policyengine-us#9664](https://github.com/PolicyEngine/policyengine-us/pull/9664)). It also predates a fix to the share of charitable gifts New York lets filers over $1 million deduct ([#11999](https://github.com/PolicyEngine/policyengine-us/pull/11999)).
 - **Tax year:** 2027, the first year the Fair Share Act allows. The December plan names no year.
-- **Data:** `populace_us_2024_acs_local` ([policyengine/populace-us](https://huggingface.co/datasets/policyengine/populace-us/tree/28f355b8931d14fd9705ebe818554f578f1719d6) at revision `28f355b8`, SHA-256 `3ce781c4...`), the local-area dataset that the policyengine.py 6.24.0 bundle uses for state and congressional-district runs.
+- **Data:** `populace_us_2024_acs_local` ([policyengine/populace-us](https://huggingface.co/datasets/policyengine/populace-us/tree/28f355b8931d14fd9705ebe818554f578f1719d6) at revision `28f355b8`, SHA-256 `3ce781c4...`), the local-area dataset that policyengine.py's bundle uses for state and congressional-district runs.
   - It combines 2024 American Community Survey records with households carried over from the national CPS-ASEC and IRS tax-model file. Microcosm calibrates its weights to state-level IRS income statistics, SNAP and Medicaid targets, and state and congressional-district population. No target pins incomes inside NYC or any county, so nothing in the calibration holds NYC's share of the state's top tail to tax records. The benchmark above checks it against NYC tax records.
   - The survey identifies where people live only by state and Public Use Microdata Area (PUMA). The dataset assigns each survey record a county from its PUMA. Each of NYC's 55 PUMAs lies within one borough ([Census 2020 tract-to-PUMA file](https://www2.census.gov/geo/docs/maps-data/data/rel2020/2020_Census_Tract_to_2020_PUMA.txt)), so the borough of each survey record is exact. The households from the national file, which carry 68% of NYC's household weight, keep the county that file assigned them.
-  - The bundle certifies the file for policyengine-us 2.2.2 on an accepted model mismatch (Microcosm built it with 2.2.1). Its area-level receipts are uncertified.
+  - The bundle certifies the file for policyengine-us 2.2.2 on an accepted model mismatch (Microcosm built it with 2.2.1). Its area-level receipts are uncertified. This analysis runs the file under 2.189.0, outside that certification. 2.189.0 ignores stored columns it doesn't define. One of them matters here: it reads mortgage interest only from the person-level input, not from the file's two tax-unit mortgage-interest columns, which policyengine-us removed in [#9605](https://github.com/PolicyEngine/policyengine-us/pull/9605). In the NYC cut, the two sources differ for 16,178 of 48,200 tax units. SMOKE_RESULT
   - `analysis/cut_subset.py` keeps the households in New York State, then those in the five NYC counties, and writes a manifest with row counts, weight totals and hashes (`results/data/`). An earlier version of the script made the statewide cut with the same filter; its manifest uses an older layout (a different weight-sum key and no script hash).
-  - policyengine.py's managed scoping refuses this file's legacy SPM declarations, so the runs load the NYC cut as an explicit local file (`allow_unmanaged=True`). policyengine-us ages the 2024 incomes and weights to 2027 with its default uprating.
+  - policyengine-us loads the NYC cut as a local file and ages its 2024 incomes and weights to 2027 with its default uprating.
 - **Why not the national dataset:** it fails every benchmark check its probe computes (see above), and it places 7.2 million people in NYC, against 8.5 million in the local-area file.
-- **The reform:** `analysis/reform.py` adds the plan's tax to the baseline formula for NYC income tax before credits, once per tax unit. policyengine-us ships a contributed version of the campaign plan, but the version in policyengine-us 2.2.2 levies it once per tax-unit member, multiplying it by the number of people in the tax unit. policyengine-us fixed that in [PolicyEngine/policyengine-us#9683](https://github.com/PolicyEngine/policyengine-us/pull/9683), but the 2.2 release line that policyengine.py pins does not carry the fix. `tests/test_upstream_differential.py` shows the bug in the pinned release and checks this reform against the fixed upstream one.
-- **Baseline correction (population runs only):** [Chapter 127 of the Laws of 2026](https://www.nysenate.gov/legislation/bills/2025/A11561) (Part D) extended NYC's current income tax rates, including the 14% additional tax, through tax year 2029. policyengine-us 2.184.2 encodes it, so the household examples need no correction. policyengine-us 2.2.2 does not encode it and cuts the rates from 2027 to 1.345%-1.687% (1.18%-1.48% before the additional tax). The baseline restores the 2026 rates for 2027-2029, as [PolicyEngine/policyengine-us#9664](https://github.com/PolicyEngine/policyengine-us/pull/9664) does upstream. On the local-area file, the correction raises 2027 NYC income tax from $7.1 billion to $18.0 billion (model output on a file that fails the benchmark, not an estimate of collections).
+- **The reform:** `analysis/reform.py` adds the plan's tax to the baseline formula for NYC income tax before credits, once per tax unit. policyengine-us ships a contributed version of the campaign plan's marginal reading, levied once per tax unit since [PolicyEngine/policyengine-us#9683](https://github.com/PolicyEngine/policyengine-us/pull/9683); the 2.2.2 that policyengine.py pins levies it once per member of the tax unit. `tests/test_upstream_differential.py` checks that this reform and the contributed one give each test household the same change in tax.
 - **Static scoring:** the pipeline holds incomes and population fixed across scenarios. It leaves out behavioral responses. The [NYC Comptroller's 2023 analysis](https://comptroller.nyc.gov/reports/raising-revenues/) of similar options found migration effects small, but assumed a large income-shifting response (an elasticity of taxable income of 1.1).
 
 ### What the model leaves out
@@ -129,17 +126,9 @@ This analysis has no estimate to set beside these. They also measure different t
 3. A filer owes the tax once, whatever the household size.
 4. A zero rate reproduces the baseline exactly.
 5. The marginal reading never lowers tax as wages rise; the whole-income reading jumps at each threshold.
-6. The 2027 baseline keeps the 2026 NYC rate schedule for tax before credits, and the plan adds its closed form on top of it.
+6. policyengine-us's 2027 baseline keeps the 2026 NYC rate schedule for tax before credits, and each plan adds its closed form on top of it.
 
-`tests/test_upstream_differential.py` always checks that the pinned contributed reform levies the tax per member. Its comparison with the fixed upstream reform needs policyengine-us 2.184.2 in `.venv-upstream` and skips without it:
-
-```bash
-uv venv .venv-upstream --python 3.12
-```
-
-```bash
-uv pip install --python .venv-upstream policyengine-us==2.184.2
-```
+`tests/test_upstream_differential.py` checks that this repo's campaign-plan reform and policyengine-us's contributed reform give nine test households the same change in NYC income tax, and that both equal 2% of NYC taxable income above $1 million.
 
 `analysis/households.py` writes nothing unless four checks pass:
 - for every filing status, the 2026 and 2027 NYC rates equal the ones in `analysis/reform.py`, and the bracket thresholds are the same in both years;
@@ -177,6 +166,12 @@ Download the local-area dataset to `data/releases/` (about 9.8 GB):
 
 ```bash
 uv run python -c "from huggingface_hub import hf_hub_download; hf_hub_download('policyengine/populace-us', 'releases/microcosm-us-2024-local/populace-us-2024-buildo-acs-local-766b7c7-20261017T030317Z/populace_us_2024_acs_local.h5', repo_type='dataset', revision='28f355b8931d14fd9705ebe818554f578f1719d6', local_dir='data')"
+```
+
+and the national dataset that the probe compares (about 0.8 GB):
+
+```bash
+uv run python -c "from huggingface_hub import hf_hub_download; hf_hub_download('policyengine/populace-us', 'releases/microcosm-us-2024-national/populace-us-2024-spm-20260915/populace_us_2024.h5', repo_type='dataset', revision='0ff35303e4e5c10bf1cfb2da8f65c83d7dfa9ab3', local_dir='data')"
 ```
 
 Then run the tests, the cuts, every scenario, the gate, the diagnostics, the summary and the national probe:
