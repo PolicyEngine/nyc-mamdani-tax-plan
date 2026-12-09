@@ -1,13 +1,15 @@
 """Compare saved scenario runs and write the results tables.
 
-Usage: uv run python analysis/summarize.py <runs dir> <out dir>
+Usage: uv run python analysis/summarize.py <runs dir> <out dir> <NYC cut manifest>
 
 Reads ``<scenario>_<year>.npz`` files written by run_scenario.py and writes
-``summary.json`` and ``tables.md``. Every weighted figure is a MicroSeries sum or
+``summary.json`` and ``tables.md``. It refuses any run whose metadata names a
+different scenario, year, plan, dataset or code than the current files. Every weighted figure is a MicroSeries sum or
 groupby over the simulation's own weights; raw weight arrays are read only for
 record counts and the Kish effective sample size.
 """
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -36,8 +38,35 @@ TI_CLASSES = [
 ]
 
 
-def load(runs: Path, scenario: str, year: int) -> dict:
-    with np.load(runs / f"{scenario}_{year}.npz") as f:
+CODE_FILES = ["reform.py", "run_scenario.py"]
+RUN_META: dict = {}
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def load(runs: Path, scenario: str, year: int, dataset_sha256: str) -> dict:
+    """Load one run after checking it was made by the current code and data."""
+    path = runs / f"{scenario}_{year}.npz"
+    meta = json.loads(path.with_suffix(".json").read_text())
+    here = Path(__file__).resolve().parent
+    expected = {
+        "scenario": scenario,
+        "year": year,
+        "dataset_sha256": dataset_sha256,
+        "code_sha256": {name: sha256(here / name) for name in CODE_FILES},
+        "plan": json.loads(json.dumps(PLANS[scenario].__dict__))
+        if scenario in PLANS
+        else None,
+    }
+    for key, value in expected.items():
+        if meta.get(key) != value:
+            raise AssertionError(f"{path.name}: stale or mismatched {key}")
+    RUN_META[path.stem] = {
+        k: meta[k] for k in ["seconds", "peak_rss_gib", "policyengine", "bundle"]
+    }
+    with np.load(path) as f:
         return {k: f[k] for k in f.files}
 
 
@@ -235,14 +264,23 @@ def tables(summary: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def main(runs_dir: str, out_dir: str) -> None:
+def main(runs_dir: str, out_dir: str, manifest_path: str) -> None:
     runs, out = Path(runs_dir), Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    pinned_2024 = load(runs, "pinned", BENCHMARK_YEAR)
-    base = load(runs, "baseline", YEAR)
-    pinned = load(runs, "pinned", YEAR)
+    manifest = json.loads(Path(manifest_path).read_text())
+    dataset_sha = manifest["output_sha256"]
+    if sha256(Path(manifest["output"])) != dataset_sha:
+        raise AssertionError("the NYC cut differs from its manifest")
+    pinned_2024 = load(runs, "pinned", BENCHMARK_YEAR, dataset_sha)
+    base = load(runs, "baseline", YEAR, dataset_sha)
+    pinned = load(runs, "pinned", YEAR, dataset_sha)
     assert_static(base, pinned)
+    plans = {key: load(runs, key, YEAR, dataset_sha) for key in PLANS}
     summary = {
+        "dataset": {
+            "nyc_cut_sha256": dataset_sha,
+            "nyc_cut_manifest": manifest,
+        },
         "benchmark_2024": benchmark(pinned_2024),
         "baseline_2027": benchmark(base),
         "rate_extension_2027": {
@@ -253,7 +291,8 @@ def main(runs_dir: str, out_dir: str) -> None:
                 ms(base, "tax_unit", base["tax_unit.nyc_income_tax"]).sum()
             ),
         },
-        "plans": {key: compare(base, load(runs, key, YEAR), key) for key in PLANS},
+        "plans": {key: compare(base, plans[key], key) for key in PLANS},
+        "runs": RUN_META,
     }
     (out / "summary.json").write_text(json.dumps(summary, indent=2))
     (out / "tables.md").write_text(tables(summary))
@@ -261,4 +300,4 @@ def main(runs_dir: str, out_dir: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], sys.argv[3])

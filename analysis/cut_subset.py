@@ -42,6 +42,7 @@ def main(
     nyc: bool = False,
 ) -> None:
     manifest = {
+        "script_sha256": sha256(__file__),
         "source": source,
         "source_sha256": sha256(source),
         "state_fips": state_fips,
@@ -57,17 +58,32 @@ def main(
     keep_hh = household["state_fips"] == state_fips
     if nyc:
         keep_hh &= household["county_fips"].astype(str).isin(NYC_COUNTY_FIPS)
+        # Cross-check the string filter with a numeric parse of the same codes,
+        # so a stored form such as 36005.0 or 36_005 can't silently drop NYC.
+        numeric = pd.to_numeric(household["county_fips"], errors="coerce")
+        numeric_keep = (household["state_fips"] == state_fips) & numeric.isin(
+            [int(code) for code in NYC_COUNTY_FIPS]
+        )
+        if not keep_hh.equals(numeric_keep):
+            raise AssertionError("county_fips string and numeric filters disagree")
+        manifest["households_by_county_fips"] = {
+            code: int((household.loc[keep_hh, "county_fips"].astype(str) == code).sum())
+            for code in NYC_COUNTY_FIPS
+        }
     hh_ids = set(household.loc[keep_hh, "household_id"])
     keep_person = person["person_household_id"].isin(hh_ids)
     out = {"household": household[keep_hh], "person": person[keep_person]}
     for name, frame in groups.items():
         member_ids = set(person.loc[keep_person, f"person_{name}_id"])
         out[name] = frame[frame[f"{name}_id"].isin(member_ids)]
-        # Every kept group must have all of its members kept: a group that
-        # straddles the state line would be cut in half.
+        # Every kept group must keep all of its members: a group with a member
+        # in a dropped household would be cut in half.
         all_members = person.loc[person[f"person_{name}_id"].isin(member_ids)]
-        straddling = (~all_members["person_household_id"].isin(hh_ids)).sum()
-        manifest[f"{name}_members_outside_state"] = int(straddling)
+        straddling = int((~all_members["person_household_id"].isin(hh_ids)).sum())
+        if straddling:
+            raise AssertionError(f"{straddling} {name} members fall outside the cut")
+        if len(out[name]) != len(member_ids):
+            raise AssertionError(f"{name}: kept members reference missing groups")
 
     manifest["rows"] = {
         name: {"source": len(frame), "subset": len(out[name])}
@@ -78,7 +94,7 @@ def main(
         ]
     }
     manifest["household_weight_sum"] = {
-        "source_kept": float(household.loc[keep_hh, "household_weight"].sum()),
+        "source": float(household["household_weight"].sum()),
         "subset": float(out["household"]["household_weight"].sum()),
     }
 

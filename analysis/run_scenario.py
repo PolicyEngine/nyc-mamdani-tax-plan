@@ -75,6 +75,14 @@ def sha256(path: str) -> str:
     return digest.hexdigest()
 
 
+CODE_FILES = ["reform.py", "run_scenario.py"]
+
+
+def code_hashes() -> dict:
+    here = Path(__file__).resolve().parent
+    return {name: sha256(str(here / name)) for name in CODE_FILES}
+
+
 def main(dataset: str, year: int, scenario: str, out_path: str) -> None:
     start = time.time()
     # An explicit local cut of the certified local-area file (cut_subset.py).
@@ -110,6 +118,8 @@ def main(dataset: str, year: int, scenario: str, out_path: str) -> None:
         "year": year,
         "scenario": scenario,
         "plan": PLANS[scenario].__dict__ if scenario in PLANS else None,
+        # summarize.py refuses a run whose code differs from the current files.
+        "code_sha256": code_hashes(),
         "policyengine": pe.__version__ if hasattr(pe, "__version__") else None,
         "bundle": json.loads(json.dumps(bundle, default=str)) if bundle else None,
         "seconds": round(time.time() - start, 1),

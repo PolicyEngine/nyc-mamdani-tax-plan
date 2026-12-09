@@ -2,7 +2,8 @@
 # Reproduce every number in the README, from the repository root:
 #   zsh -f analysis/run_all.zsh
 # Needs data/releases/.../populace_us_2024_acs_local.h5 (see README, "Data").
-# Runs one simulation per process, one at a time. Finished runs are skipped.
+# Runs one simulation per process, one at a time. Every run reruns; only the New
+# York State cut is reused, and only while its manifest's hashes still match.
 set -euo pipefail
 UV=${UV:-uv}
 py() { $UV run --frozen python "$@"; }
@@ -17,31 +18,32 @@ mkdir -p $RUNS results/data results/probe
 step "tests"
 $UV run --frozen pytest -x -q tests
 
-if [[ ! -e $NY ]]; then
+SOURCE_SHA256=3ce781c440a7f933b1d952ff4e9d9f65f4698c64b94d2fad165af0c662838d6c
+NY_MANIFEST=results/data/ny_subset_manifest.json
+manifest_field() { py -c "import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]])" $1 $2; }
+sha() { shasum -a 256 $1 | cut -d' ' -f1; }
+if [[ -e $NY && -e $NY_MANIFEST ]] \
+    && [[ $(manifest_field $NY_MANIFEST output_sha256) == $(sha $NY) ]] \
+    && [[ $(manifest_field $NY_MANIFEST source_sha256) == $SOURCE_SHA256 ]]; then
+  step "reuse the New York State cut: its hashes match its manifest"
+else
   step "cut New York State from the local-area file"
-  py analysis/cut_subset.py $SOURCE $NY results/data/ny_subset_manifest.json
+  py analysis/cut_subset.py $SOURCE $NY $NY_MANIFEST
 fi
-if [[ ! -e $NYC ]]; then
-  step "cut New York City from the New York State cut"
-  py analysis/cut_subset.py $NY $NYC results/data/nyc_subset_manifest.json --nyc
-fi
+step "cut New York City from the New York State cut"
+py analysis/cut_subset.py $NY $NYC results/data/nyc_subset_manifest.json --nyc
 
 for spec in pinned:2024 pinned:2027 baseline:2027 \
     dec2026_marginal:2027 dec2026_whole:2027 \
     campaign_marginal:2027 campaign_whole:2027; do
   scenario=${spec%%:*}; year=${spec##*:}
-  out=$RUNS/${scenario}_$year.npz
-  if [[ ! -e $out ]]; then
-    step "run $scenario $year"
-    py analysis/run_scenario.py $NYC $year $scenario $out
-  fi
+  step "run $scenario $year"
+  py analysis/run_scenario.py $NYC $year $scenario $RUNS/${scenario}_$year.npz
 done
 
 step "summarize"
-py analysis/summarize.py $RUNS results
+py analysis/summarize.py $RUNS results results/data/nyc_subset_manifest.json
 
-if [[ ! -e results/probe/populace_us_2024_2024.json ]]; then
-  step "probe the national certified dataset's NYC tail, for comparison"
-  py analysis/probe_data.py populace_us_2024 2024 results/probe/populace_us_2024_2024.json
-fi
+step "probe the national certified dataset's NYC tail, for comparison"
+py analysis/probe_data.py populace_us_2024 2024 results/probe/populace_us_2024_2024.json
 step "done"

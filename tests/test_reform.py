@@ -75,6 +75,7 @@ SETTINGS = settings(
 
 VARIABLES = [
     "nyc_income_tax",
+    "nyc_income_tax_before_credits",
     "nyc_taxable_income",
     "in_nyc",
     "household_net_income",
@@ -199,10 +200,16 @@ def test_2027_baseline_keeps_2026_nyc_schedule():
     fixed = run(households, nyc_rate_extension(), year=2027)
     ti = fixed["nyc_taxable_income"][0]
     # Single schedule, 2026 rates: 3.078% to $12k, 3.762% to $25k, 3.819% to $50k,
-    # 3.876% above; NYC household and school credits are zero at this income.
+    # 3.876% above. Compare tax before credits: at this income the filer still
+    # gets the refundable NYC school tax credit (taxable income under $500,000).
     schedule = (
         0.03078 * 12_000 + 0.03762 * 13_000 + 0.03819 * 25_000 + 0.03876 * (ti - 50_000)
     )
-    assert fixed["nyc_income_tax"][0] == pytest.approx(schedule, rel=1e-5)
+    assert fixed["nyc_income_tax_before_credits"][0] == pytest.approx(
+        schedule, rel=1e-5
+    )
     unfixed = run(households, year=2027)
-    assert unfixed["nyc_income_tax"][0] < 0.5 * fixed["nyc_income_tax"][0]
+    assert (
+        unfixed["nyc_income_tax_before_credits"][0]
+        < 0.5 * fixed["nyc_income_tax_before_credits"][0]
+    )
