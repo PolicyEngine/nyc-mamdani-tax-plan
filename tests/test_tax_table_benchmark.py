@@ -123,11 +123,25 @@ def test_checks_pass():
     tb.checks()
 
 
+def same(a, b, rel=1e-9):
+    """Whether two JSON values match, with floats equal to a relative tolerance.
+
+    Sums over the fitted bins differ in the last digits between platforms.
+    """
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(same(a[k], b[k], rel) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(same(x, y, rel) for x, y in zip(a, b))
+    if isinstance(a, float) or isinstance(b, float):
+        return a == pytest.approx(b, rel=rel, abs=0)
+    return a == b
+
+
 def test_committed_results_match_the_script():
     """results/tax_table_benchmark.json is what the script produces now."""
     r = tb.run()
     committed = json.loads((REPO / "results" / "tax_table_benchmark.json").read_text())
-    assert committed == json.loads(json.dumps(r, sort_keys=True))
+    assert same(committed, json.loads(json.dumps(r, sort_keys=True)))
     md = (REPO / "results" / "tax_table_benchmark.md").read_text()
     assert md == tb.to_markdown(r)
 
