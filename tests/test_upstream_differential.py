@@ -1,62 +1,60 @@
 """Differential check: this repo's reform against policyengine-us's own.
 
-The fixed upstream reform (policyengine-us >= the #9683 fix, installed in
-``.venv-upstream``) and this repo's reform (under the pinned 2.2.2) are two
-implementations of one rule, so each household's change in NYC income tax must
-match. The pinned contributed reform levies the tax once per tax-unit member;
-the last test pins that behaviour so the README's description of it stays true.
+policyengine-us's contributed reform (``gov.local.ny.mamdani_income_tax``,
+levied once per tax unit since PolicyEngine/policyengine-us#9683) and this
+repo's campaign-plan reform under the marginal reading are two implementations
+of one rule, so each household's change in NYC income tax must match, and both
+must equal 2% of NYC taxable income above $1 million.
 """
 
-import json
-import subprocess
 import sys
 from pathlib import Path
 
 import numpy as np
-import pytest
+from policyengine_us import Simulation
 
-ROOT = Path(__file__).resolve().parents[1]
-UPSTREAM_PYTHON = ROOT / ".venv-upstream" / "bin" / "python"
-SCRIPT = ROOT / "tests" / "upstream_delta.py"
-YEAR = 2026
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))
 
+from reform import plan_reform
+from situations import build_situation
 
-def deltas(python: str, mode: str) -> dict:
-    out = subprocess.run(
-        [python, str(SCRIPT), mode, str(YEAR)],
-        capture_output=True,
-        text=True,
-        check=True,
-        cwd=ROOT,
-    )
-    return json.loads(out.stdout.strip().splitlines()[-1])
-
-
-@pytest.fixture(scope="module")
-def local():
-    return deltas(sys.executable, "local")
-
-
-@pytest.mark.skipif(not UPSTREAM_PYTHON.exists(), reason="no .venv-upstream")
-def test_matches_fixed_upstream_reform(local):
-    upstream = deltas(str(UPSTREAM_PYTHON), "contrib")
-    # Same rule, different model versions: compare each against its own NYC
-    # taxable income, then the two against each other.
-    for result in (local, upstream):
-        ti = np.asarray(result["nyc_taxable_income"])
-        expected = 0.02 * np.maximum(ti - 1_000_000, 0)
-        np.testing.assert_allclose(result["delta"], expected, rtol=1e-6, atol=0.01)
-    np.testing.assert_allclose(local["delta"], upstream["delta"], atol=1.0)
+YEAR = 2027
+CONTRIB = {"gov.local.ny.mamdani_income_tax.in_effect": {"2026-01-01.2100-12-31": True}}
+HOUSEHOLDS = [
+    {"wages": w, "capital_gains": cg, "married": m, "kids": k, "county": c}
+    for w, cg, m, k, c in [
+        (2_000_000, 0, False, 0, "NEW_YORK_COUNTY_NY"),
+        (2_000_000, 0, True, 2, "NEW_YORK_COUNTY_NY"),
+        (900_000, 0, True, 1, "KINGS_COUNTY_NY"),
+        (1_000_000, 50_000, False, 0, "QUEENS_COUNTY_NY"),
+        (400_000, 5_000_000, True, 0, "NEW_YORK_COUNTY_NY"),
+        (25_000_000, 10_000_000, True, 3, "RICHMOND_COUNTY_NY"),
+        (3_000_000, 0, False, 2, "BRONX_COUNTY_NY"),
+        (3_000_000, 0, True, 0, "WESTCHESTER_COUNTY_NY"),
+        (60_000, 0, False, 1, "KINGS_COUNTY_NY"),
+    ]
+]
 
 
-def test_pinned_contrib_reform_levies_per_member(local):
-    pinned = deltas(sys.executable, "contrib")
-    ratio = np.divide(
-        pinned["delta"],
-        local["delta"],
-        out=np.full(len(local["delta"]), np.nan),
-        where=np.asarray(local["delta"]) > 0,
-    )
-    # Household 1 is single (1 member); household 2 is a couple with 2 kids.
-    assert ratio[0] == pytest.approx(1.0)
-    assert ratio[1] == pytest.approx(4.0)
+def test_matches_contributed_reform():
+    situation = build_situation(HOUSEHOLDS, YEAR)
+    base = Simulation(situation=situation)
+    tax = np.asarray(base.calculate("nyc_income_tax", YEAR), dtype=float)
+    ti = np.asarray(base.calculate("nyc_taxable_income", YEAR), dtype=float)
+    in_nyc = np.array([h["county"] != "WESTCHESTER_COUNTY_NY" for h in HOUSEHOLDS])
+    expected = np.where(in_nyc, 0.02 * np.maximum(ti - 1_000_000, 0), 0.0)
+    deltas = {}
+    for name, reform in [
+        ("local", plan_reform("campaign_marginal")),
+        ("contrib", CONTRIB),
+    ]:
+        sim = Simulation(situation=situation, reform=reform)
+        deltas[name] = np.asarray(sim.calculate("nyc_income_tax", YEAR)) - tax
+        np.testing.assert_allclose(
+            deltas[name], expected, rtol=1e-6, atol=0.01, err_msg=name
+        )
+    # Guard against a vacuous pass: several households owe the tax, including
+    # the married couple with two children, whom a per-member levy would charge
+    # four times.
+    assert (deltas["local"] > 0).sum() >= 4
+    np.testing.assert_allclose(deltas["local"], deltas["contrib"], atol=1.0)

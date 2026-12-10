@@ -59,34 +59,34 @@
     "nyc_tax_units": 4360474.352929787,
     "classes": {
       "under $1M": {
-        "tax_units": 4230430.550751807,
-        "records": 47934,
-        "kish_n": 338.0,
-        "ny_agi": 316192558237.19025,
-        "ny_taxable_income": 261153391025.05847,
-        "nyc_taxable_income": 261153391025.05847,
-        "nyc_tax_before_credits": 9684729957.232273,
-        "nyc_tax": 8497770840.752786
+        "tax_units": 4229948.064515831,
+        "records": 47926,
+        "kish_n": 337.9,
+        "ny_agi": 315180594156.8066,
+        "ny_taxable_income": 260688834146.76556,
+        "nyc_taxable_income": 260688834146.76556,
+        "nyc_tax_before_credits": 9669516298.225904,
+        "nyc_tax": 8489795794.029045
       },
       "$1M-$5M": {
-        "tax_units": 130043.79908935734,
-        "records": 265,
+        "tax_units": 130526.28532533356,
+        "records": 273,
         "kish_n": 3.5,
-        "ny_agi": 165272119267.36243,
-        "ny_taxable_income": 163435194025.82095,
-        "nyc_taxable_income": 163435194025.82095,
-        "nyc_tax_before_credits": 6312538341.116431,
-        "nyc_tax": 6312538341.116431
+        "ny_agi": 174205531510.1626,
+        "ny_taxable_income": 171711706745.25653,
+        "nyc_taxable_income": 171711706745.25653,
+        "nyc_tax_before_credits": 6633232573.838576,
+        "nyc_tax": 6633232573.838576
       },
       "$5M-$10M": {
         "tax_units": 0.003088621888309717,
         "records": 1,
         "kish_n": 1.0,
-        "ny_agi": 16992.162964612944,
-        "ny_taxable_income": 15435.165506051853,
-        "nyc_taxable_income": 15435.165506051853,
-        "nyc_tax_before_credits": 597.5730019696857,
-        "nyc_tax": 597.5730019696857
+        "ny_agi": 16925.757594014285,
+        "ny_taxable_income": 14891.52944593574,
+        "nyc_taxable_income": 14891.52944593574,
+        "nyc_tax_before_credits": 576.5016995518818,
+        "nyc_tax": 576.5016995518818
       },
       "$10M+": {
         "tax_units": 0.0,
@@ -99,67 +99,67 @@
         "nyc_tax": 0.0
       },
       "$1M+": {
-        "tax_units": 130043.80217797923,
-        "records": 266,
+        "tax_units": 130526.28841395545,
+        "records": 274,
         "kish_n": 3.5,
-        "ny_agi": 165272136259.5254,
-        "ny_taxable_income": 163435209460.98645,
-        "nyc_taxable_income": 163435209460.98645,
-        "nyc_tax_before_credits": 6312538938.689433,
-        "nyc_tax": 6312538938.689433
+        "ny_agi": 174205548435.9202,
+        "ny_taxable_income": 171711721636.78598,
+        "nyc_taxable_income": 171711721636.78598,
+        "nyc_tax_before_credits": 6633233150.340276,
+        "nyc_tax": 6633233150.340276
       },
       "all": {
         "tax_units": 4360474.352929787,
         "records": 48200,
         "kish_n": 329.1,
-        "ny_agi": 481464694496.7156,
-        "ny_taxable_income": 424588600486.04486,
-        "nyc_taxable_income": 424588600486.04486,
-        "nyc_tax_before_credits": 15997268895.921705,
-        "nyc_tax": 14810309779.442219
+        "ny_agi": 489386142592.72675,
+        "ny_taxable_income": 432400555783.55164,
+        "nyc_taxable_income": 432400555783.55164,
+        "nyc_tax_before_credits": 16302749448.566177,
+        "nyc_tax": 15123028944.36932
       }
     },
     "nyc_ti_over_1m": {
-      "tax_units": 129557.39861332251,
-      "records": 252,
+      "tax_units": 129630.97597804578,
+      "records": 259,
       "kish_n": 3.5
     },
-    "nyc_ti_excess_over_1m": 33405034991.454384,
-    "nyc_ti_excess_over_2_5m": 202821081.90029815
+    "nyc_ti_excess_over_1m": 41205289743.139915,
+    "nyc_ti_excess_over_2_5m": 258804913.2452003
   },
   "baseline_2027": {
     "nyc_people": 8648060.517293874,
     "nyc_tax_units": 4457512.739677284,
     "classes": {
       "under $1M": {
-        "tax_units": 4320315.056535542,
-        "records": 47841,
+        "tax_units": 4320365.945662916,
+        "records": 47859,
         "kish_n": 337.3,
-        "ny_agi": 373969688436.1511,
-        "ny_taxable_income": 315498025188.08295,
-        "nyc_taxable_income": 315498025188.08295,
-        "nyc_tax_before_credits": 11760611718.81488,
-        "nyc_tax": 10477051027.137321
+        "ny_agi": 365561947359.37823,
+        "ny_taxable_income": 307670940368.59076,
+        "nyc_taxable_income": 307670940368.59076,
+        "nyc_tax_before_credits": 11463283751.60166,
+        "nyc_tax": 10121902837.56208
       },
       "$1M-$5M": {
-        "tax_units": 137184.64360647884,
-        "records": 357,
+        "tax_units": 137133.75447910515,
+        "records": 339,
         "kish_n": 3.7,
-        "ny_agi": 196854559705.09192,
-        "ny_taxable_income": 194867263929.94373,
-        "nyc_taxable_income": 194867263929.94373,
-        "nyc_tax_before_credits": 7529462002.52182,
-        "nyc_tax": 7529462002.52182
+        "ny_agi": 202505945370.32874,
+        "ny_taxable_income": 199920125090.34778,
+        "nyc_taxable_income": 199920125090.34778,
+        "nyc_tax_before_credits": 7725321940.729236,
+        "nyc_tax": 7725321940.729236
       },
       "$5M-$10M": {
         "tax_units": 13.0395352630876,
         "records": 2,
         "kish_n": 1.0,
-        "ny_agi": 67915060.32272169,
-        "ny_taxable_income": 67690943.79795574,
-        "nyc_taxable_income": 67690943.79795574,
-        "nyc_tax_before_credits": 2620771.019968484,
-        "nyc_tax": 2620771.019968484
+        "ny_agi": 66433343.44212954,
+        "ny_taxable_income": 66208742.92779682,
+        "nyc_taxable_income": 66208742.92779682,
+        "nyc_tax_before_credits": 2563321.0687832804,
+        "nyc_tax": 2563321.0687832804
       },
       "$10M+": {
         "tax_units": 0.0,
@@ -172,38 +172,35 @@
         "nyc_tax": 0.0
       },
       "$1M+": {
-        "tax_units": 137197.68314174193,
-        "records": 359,
+        "tax_units": 137146.79401436824,
+        "records": 341,
         "kish_n": 3.7,
-        "ny_agi": 196922474765.41464,
-        "ny_taxable_income": 194934954873.74164,
-        "nyc_taxable_income": 194934954873.74164,
-        "nyc_tax_before_credits": 7532082773.541788,
-        "nyc_tax": 7532082773.541788
+        "ny_agi": 202572378713.77087,
+        "ny_taxable_income": 199986333833.27557,
+        "nyc_taxable_income": 199986333833.27557,
+        "nyc_tax_before_credits": 7727885261.798019,
+        "nyc_tax": 7727885261.798019
       },
       "all": {
         "tax_units": 4457512.739677284,
         "records": 48200,
         "kish_n": 329.1,
-        "ny_agi": 570892163201.5658,
-        "ny_taxable_income": 510432980061.8245,
-        "nyc_taxable_income": 510432980061.8245,
-        "nyc_tax_before_credits": 19292694492.35667,
-        "nyc_tax": 18009133800.679108
+        "ny_agi": 568134326073.149,
+        "ny_taxable_income": 507657274201.86633,
+        "nyc_taxable_income": 507657274201.86633,
+        "nyc_tax_before_credits": 19191169013.39968,
+        "nyc_tax": 17849788099.3601
       }
     },
     "nyc_ti_over_1m": {
-      "tax_units": 136528.1111798622,
-      "records": 339,
+      "tax_units": 136446.77411380786,
+      "records": 321,
       "kish_n": 3.7
     },
-    "nyc_ti_excess_over_1m": 57748249072.12259,
-    "nyc_ti_excess_over_2_5m": 524595563.97111976
+    "nyc_ti_excess_over_1m": 62851563964.33426,
+    "nyc_ti_excess_over_2_5m": 561040158.285796
   },
-  "rate_extension_2027": {
-    "nyc_tax_pinned": 7115066729.007548,
-    "nyc_tax_with_extension": 18009133800.679108
-  },
+  "nyc_income_tax_2027": 17849788099.3601,
   "plans": {
     "dec2026_marginal": {
       "plan": {
@@ -221,59 +218,59 @@
         ],
         "mode": "marginal"
       },
-      "nyc_revenue": 1160210994.956545,
-      "nyc_revenue_before_credits": 1160210994.956545,
+      "nyc_revenue": 1262641773.2555432,
+      "nyc_revenue_before_credits": 1262641773.2555432,
       "federal_income_tax_change": 0.0,
       "ny_state_income_tax_change": 0.0,
-      "household_net_income_change": -1160211047.7114825,
+      "household_net_income_change": -1262640409.5860417,
       "affected": {
-        "tax_units": 136528.1111798622,
-        "records": 339,
+        "tax_units": 136446.77411380786,
+        "records": 321,
         "kish_n": 3.7
       },
-      "affected_people": 303418.06237110135,
-      "affected_share_of_nyc_people": 0.03508509934271899,
-      "mean_change_per_affected_unit": 8497.964155001622,
+      "affected_people": 303050.6785853767,
+      "affected_share_of_nyc_people": 0.03504261770362893,
+      "mean_change_per_affected_unit": 9253.731218316645,
       "by_nyc_taxable_income": {
         "under $1M": {
-          "tax_units": 4320984.628497422,
-          "records": 47861,
+          "tax_units": 4321065.965563476,
+          "records": 47879,
           "kish_n": 337.4,
-          "nyc_taxable_income": 316156619809.83984,
+          "nyc_taxable_income": 308358936123.72424,
           "nyc_tax_change": 0.0,
           "share_of_revenue": 0.0,
           "mean_change": 0.0,
           "change_as_share_of_ny_agi": 0.0
         },
         "$1M-$2.5M": {
-          "tax_units": 135443.85893803326,
-          "records": 326,
+          "tax_units": 135340.5414738008,
+          "records": 306,
           "kish_n": 3.6,
-          "nyc_taxable_income": 191041134083.4413,
-          "nyc_tax_change": 1111945560.8972704,
-          "share_of_revenue": 0.9583994340089128,
-          "mean_change": 8209.641763130769,
-          "change_as_share_of_ny_agi": 0.005761996071033829
+          "nyc_taxable_income": 195971716319.83875,
+          "nyc_tax_change": 1212623588.9281013,
+          "share_of_revenue": 0.9603860846465763,
+          "mean_change": 8959.795606868032,
+          "change_as_share_of_ny_agi": 0.0061090256267515705
         },
         "$2.5M-$5M": {
-          "tax_units": 1071.212706565857,
-          "records": 11,
-          "kish_n": 4.7,
-          "nyc_taxable_income": 3167535224.7455254,
-          "nyc_tax_change": 46821484.718088984,
-          "share_of_revenue": 0.0403560084515857,
-          "mean_change": 43708.85859652604,
-          "change_as_share_of_ny_agi": 0.01467940375014844
+          "tax_units": 1093.1931047439575,
+          "records": 13,
+          "kish_n": 4.9,
+          "nyc_taxable_income": 3260413015.3756123,
+          "nyc_tax_change": 48618701.18354235,
+          "share_of_revenue": 0.03850553831922249,
+          "mean_change": 44474.02839677587,
+          "change_as_share_of_ny_agi": 0.014788902114766286
         },
         "$5M-$10M": {
           "tax_units": 13.0395352630876,
           "records": 2,
           "kish_n": 1.0,
-          "nyc_taxable_income": 67690943.79795574,
-          "nyc_tax_change": 1443949.3411857968,
-          "share_of_revenue": 0.0012445575395015791,
-          "mean_change": 110736.25800708847,
-          "change_as_share_of_ny_agi": 0.021261106657704146
+          "nyc_taxable_income": 66208742.92779682,
+          "nyc_tax_change": 1399483.1438996354,
+          "share_of_revenue": 0.001108377034201289,
+          "mean_change": 107326.15201872273,
+          "change_as_share_of_ny_agi": 0.021065974876286832
         },
         "$10M+": {
           "tax_units": 0.0,
@@ -303,59 +300,59 @@
         ],
         "mode": "whole"
       },
-      "nyc_revenue": 3917879275.009231,
-      "nyc_revenue_before_credits": 3917879275.009231,
+      "nyc_revenue": 4019232953.3861833,
+      "nyc_revenue_before_credits": 4019232953.3861833,
       "federal_income_tax_change": 0.0,
       "ny_state_income_tax_change": 0.0,
-      "household_net_income_change": -3917880872.358173,
+      "household_net_income_change": -4019231720.950215,
       "affected": {
-        "tax_units": 136528.1111798622,
-        "records": 339,
+        "tax_units": 136446.77411380786,
+        "records": 321,
         "kish_n": 3.7
       },
-      "affected_people": 303418.06237110135,
-      "affected_share_of_nyc_people": 0.03508509934271899,
-      "mean_change_per_affected_unit": 28696.502435661878,
+      "affected_people": 303050.6785853767,
+      "affected_share_of_nyc_people": 0.03504261770362893,
+      "mean_change_per_affected_unit": 29456.41609697428,
       "by_nyc_taxable_income": {
         "under $1M": {
-          "tax_units": 4320984.628497422,
-          "records": 47861,
+          "tax_units": 4321065.965563476,
+          "records": 47879,
           "kish_n": 337.4,
-          "nyc_taxable_income": 316156619809.83984,
+          "nyc_taxable_income": 308358936123.72424,
           "nyc_tax_change": 0.0,
           "share_of_revenue": 0.0,
           "mean_change": 0.0,
           "change_as_share_of_ny_agi": 0.0
         },
         "$1M-$2.5M": {
-          "tax_units": 135443.85893803326,
-          "records": 326,
+          "tax_units": 135340.5414738008,
+          "records": 306,
           "kish_n": 3.6,
-          "nyc_taxable_income": 191041134083.4413,
-          "nyc_tax_change": 3820822489.3513637,
-          "share_of_revenue": 0.9752272137947285,
-          "mean_change": 28209.639915084103,
-          "change_as_share_of_ny_agi": 0.019799138506380716
+          "nyc_taxable_income": 195971716319.83875,
+          "nyc_tax_change": 3919434301.2599087,
+          "share_of_revenue": 0.9751697268399945,
+          "mean_change": 28959.79474131653,
+          "change_as_share_of_ny_agi": 0.019745554026316732
         },
         "$2.5M-$5M": {
-          "tax_units": 1071.212706565857,
-          "records": 11,
-          "kish_n": 4.7,
-          "nyc_taxable_income": 3167535224.7455254,
-          "nyc_tax_change": 95026057.22994125,
-          "share_of_revenue": 0.024254462825355268,
-          "mean_change": 88708.85926529023,
-          "change_as_share_of_ny_agi": 0.02979243117260878
+          "tax_units": 1093.1931047439575,
+          "records": 13,
+          "kish_n": 4.9,
+          "nyc_taxable_income": 3260413015.3756123,
+          "nyc_tax_change": 97812389.89553621,
+          "share_of_revenue": 0.024336083782635635,
+          "mean_change": 89474.02748066671,
+          "change_as_share_of_ny_agi": 0.029752704711620302
         },
         "$5M-$10M": {
           "tax_units": 13.0395352630876,
           "records": 2,
           "kish_n": 1.0,
-          "nyc_taxable_income": 67690943.79795574,
-          "nyc_tax_change": 2030728.4279260712,
-          "share_of_revenue": 0.000518323379916112,
-          "mean_change": 155736.25799952168,
-          "change_as_share_of_ny_agi": 0.02990100308055929
+          "nyc_taxable_income": 66208742.92779682,
+          "nyc_tax_change": 1986262.2307385774,
+          "share_of_revenue": 0.0004941893773699188,
+          "mean_change": 152326.15201872273,
+          "change_as_share_of_ny_agi": 0.02989857393627677
         },
         "$10M+": {
           "tax_units": 0.0,
@@ -381,59 +378,59 @@
         ],
         "mode": "marginal"
       },
-      "nyc_revenue": 1154965037.8495436,
-      "nyc_revenue_before_credits": 1154965037.8495436,
+      "nyc_revenue": 1257031373.6067913,
+      "nyc_revenue_before_credits": 1257031373.6067913,
       "federal_income_tax_change": 0.0,
       "ny_state_income_tax_change": 0.0,
-      "household_net_income_change": -1154965096.6591735,
+      "household_net_income_change": -1257030022.483712,
       "affected": {
-        "tax_units": 136528.1111798622,
-        "records": 339,
+        "tax_units": 136446.77411380786,
+        "records": 321,
         "kish_n": 3.7
       },
-      "affected_people": 303418.06237110135,
-      "affected_share_of_nyc_people": 0.03508509934271899,
-      "mean_change_per_affected_unit": 8459.540147947935,
+      "affected_people": 303050.6785853767,
+      "affected_share_of_nyc_people": 0.03504261770362893,
+      "mean_change_per_affected_unit": 9212.61335616717,
       "by_nyc_taxable_income": {
         "under $1M": {
-          "tax_units": 4320984.628497422,
-          "records": 47861,
+          "tax_units": 4321065.965563476,
+          "records": 47879,
           "kish_n": 337.4,
-          "nyc_taxable_income": 316156619809.83984,
+          "nyc_taxable_income": 308358936123.72424,
           "nyc_tax_change": 0.0,
           "share_of_revenue": 0.0,
           "mean_change": 0.0,
           "change_as_share_of_ny_agi": 0.0
         },
         "$1M-$2.5M": {
-          "tax_units": 135443.85893803326,
-          "records": 326,
+          "tax_units": 135340.5414738008,
+          "records": 306,
           "kish_n": 3.6,
-          "nyc_taxable_income": 191041134083.4413,
-          "nyc_tax_change": 1111945560.8972704,
-          "share_of_revenue": 0.9627525721190902,
-          "mean_change": 8209.641763130769,
-          "change_as_share_of_ny_agi": 0.005761996071033829
+          "nyc_taxable_income": 195971716319.83875,
+          "nyc_tax_change": 1212623588.9281013,
+          "share_of_revenue": 0.9646724929774259,
+          "mean_change": 8959.795606868032,
+          "change_as_share_of_ny_agi": 0.0061090256267515705
         },
         "$2.5M-$5M": {
-          "tax_units": 1071.212706565857,
-          "records": 11,
-          "kish_n": 4.7,
-          "nyc_taxable_income": 3167535224.7455254,
-          "nyc_tax_change": 41926448.56977223,
-          "share_of_revenue": 0.036301054314021544,
-          "mean_change": 39139.23753218161,
-          "change_as_share_of_ny_agi": 0.013144719140607379
+          "tax_units": 1093.1931047439575,
+          "records": 13,
+          "kish_n": 4.9,
+          "nyc_taxable_income": 3260413015.3756123,
+          "nyc_tax_change": 43344400.63137375,
+          "share_of_revenue": 0.034481558329770214,
+          "mean_change": 39649.354211327256,
+          "change_as_share_of_ny_agi": 0.013184558257545293
         },
         "$5M-$10M": {
           "tax_units": 13.0395352630876,
           "records": 2,
           "kish_n": 1.0,
-          "nyc_taxable_income": 67690943.79795574,
-          "nyc_tax_change": 1093028.3825010099,
-          "share_of_revenue": 0.0009463735668883492,
-          "mean_change": 83824.18241508665,
-          "change_as_share_of_ny_agi": 0.016094050087080994
+          "nyc_taxable_income": 66208742.92779682,
+          "nyc_tax_change": 1063384.0473163868,
+          "share_of_revenue": 0.0008459486928040838,
+          "mean_change": 81550.76280414849,
+          "change_as_share_of_ny_agi": 0.016006782019675207
         },
         "$10M+": {
           "tax_units": 0.0,
@@ -459,59 +456,59 @@
         ],
         "mode": "whole"
       },
-      "nyc_revenue": 3885527015.0249176,
-      "nyc_revenue_before_credits": 3885527015.0249176,
+      "nyc_revenue": 3985966738.628658,
+      "nyc_revenue_before_credits": 3985966738.628658,
       "federal_income_tax_change": 0.0,
       "ny_state_income_tax_change": 0.0,
-      "household_net_income_change": -3885528615.2601404,
+      "household_net_income_change": -3985965516.0863986,
       "affected": {
-        "tax_units": 136528.1111798622,
-        "records": 339,
+        "tax_units": 136446.77411380786,
+        "records": 321,
         "kish_n": 3.7
       },
-      "affected_people": 303418.06237110135,
-      "affected_share_of_nyc_people": 0.03508509934271899,
-      "mean_change_per_affected_unit": 28459.53834303122,
+      "affected_people": 303050.6785853767,
+      "affected_share_of_nyc_people": 0.03504261770362893,
+      "mean_change_per_affected_unit": 29212.612496826292,
       "by_nyc_taxable_income": {
         "under $1M": {
-          "tax_units": 4320984.628497422,
-          "records": 47861,
+          "tax_units": 4321065.965563476,
+          "records": 47879,
           "kish_n": 337.4,
-          "nyc_taxable_income": 316156619809.83984,
+          "nyc_taxable_income": 308358936123.72424,
           "nyc_tax_change": 0.0,
           "share_of_revenue": 0.0,
           "mean_change": 0.0,
           "change_as_share_of_ny_agi": 0.0
         },
         "$1M-$2.5M": {
-          "tax_units": 135443.85893803326,
-          "records": 326,
+          "tax_units": 135340.5414738008,
+          "records": 306,
           "kish_n": 3.6,
-          "nyc_taxable_income": 191041134083.4413,
-          "nyc_tax_change": 3820822489.3513637,
-          "share_of_revenue": 0.9833472974390994,
-          "mean_change": 28209.639915084103,
-          "change_as_share_of_ny_agi": 0.019799138506380716
+          "nyc_taxable_income": 195971716319.83875,
+          "nyc_tax_change": 3919434301.2599087,
+          "share_of_revenue": 0.9833083310194306,
+          "mean_change": 28959.79474131653,
+          "change_as_share_of_ny_agi": 0.019745554026316732
         },
         "$2.5M-$5M": {
-          "tax_units": 1071.212706565857,
-          "records": 11,
-          "kish_n": 4.7,
-          "nyc_taxable_income": 3167535224.7455254,
-          "nyc_tax_change": 63350706.58579181,
-          "share_of_revenue": 0.016304276444565023,
-          "mean_change": 59139.24115863452,
-          "change_as_share_of_ny_agi": 0.019861621335359944
+          "tax_units": 1093.1931047439575,
+          "records": 13,
+          "kish_n": 4.9,
+          "nyc_taxable_income": 3260413015.3756123,
+          "nyc_tax_change": 65208262.616171025,
+          "share_of_revenue": 0.016359459797852062,
+          "mean_change": 59649.3541106297,
+          "change_as_share_of_ny_agi": 0.019835137291387923
         },
         "$5M-$10M": {
           "tax_units": 13.0395352630876,
           "records": 2,
           "kish_n": 1.0,
-          "nyc_taxable_income": 67690943.79795574,
-          "nyc_tax_change": 1353819.0877627619,
-          "share_of_revenue": 0.00034842611633574755,
-          "mean_change": 103824.18241508665,
-          "change_as_share_of_ny_agi": 0.01993400405344008
+          "nyc_taxable_income": 66208742.92779682,
+          "nyc_tax_change": 1324174.7525781388,
+          "share_of_revenue": 0.00033220918271729266,
+          "mean_change": 101550.76280414849,
+          "change_as_share_of_ny_agi": 0.019932381601892955
         },
         "$10M+": {
           "tax_units": 0.0,
@@ -527,243 +524,41 @@
     }
   },
   "runs": {
-    "pinned_2024": {
-      "seconds": 111.5,
-      "peak_rss_gib": 5.07,
-      "policyengine": "6.24.0",
-      "bundle": {
-        "managed_by": "policyengine.py",
-        "runtime_dataset": "populace_us_2024_acs_local_nyc",
-        "runtime_dataset_uri": "data/derived/populace_us_2024_acs_local_nyc.h5",
-        "runtime_dataset_source": "data/derived/populace_us_2024_acs_local_nyc.h5",
-        "data_selection": "explicit_local_unmanaged",
-        "compatibility_basis": "unverified_explicit_local_unmanaged",
-        "certified_by": null,
-        "country_id": "us",
-        "model_package": "policyengine-us",
-        "model_version": "2.2.2",
-        "policyengine_version": "6.24.0",
-        "runtime_packages": {
-          "policyengine": "6.24.0",
-          "policyengine-us": "2.2.2",
-          "policyengine-core": "3.34.10",
-          "spm-calculator": "1.1.0"
-        },
-        "runtime_dataset_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665",
-        "spm": {
-          "forecast_content_sha256": "335e6755dc8e0bd883e09b76c2bd53a5315683773e44d50085c7d6b8832b6291",
-          "scenario": "ce_trend",
-          "geography_kind": "county",
-          "geography_id": null,
-          "county_vintage": "2020",
-          "as_of": null
-        },
-        "legacy_input_renames": {}
-      }
+    "baseline_2024": {
+      "seconds": 96.2,
+      "peak_rss_gib": 4.53,
+      "policyengine_us": "2.189.0",
+      "policyengine_core": "3.43.0"
     },
     "baseline_2027": {
-      "seconds": 71.3,
-      "peak_rss_gib": 4.5,
-      "policyengine": "6.24.0",
-      "bundle": {
-        "managed_by": "policyengine.py",
-        "runtime_dataset": "populace_us_2024_acs_local_nyc",
-        "runtime_dataset_uri": "data/derived/populace_us_2024_acs_local_nyc.h5",
-        "runtime_dataset_source": "data/derived/populace_us_2024_acs_local_nyc.h5",
-        "data_selection": "explicit_local_unmanaged",
-        "compatibility_basis": "unverified_explicit_local_unmanaged",
-        "certified_by": null,
-        "country_id": "us",
-        "model_package": "policyengine-us",
-        "model_version": "2.2.2",
-        "policyengine_version": "6.24.0",
-        "runtime_packages": {
-          "policyengine": "6.24.0",
-          "policyengine-us": "2.2.2",
-          "policyengine-core": "3.34.10",
-          "spm-calculator": "1.1.0"
-        },
-        "runtime_dataset_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665",
-        "spm": {
-          "forecast_content_sha256": "335e6755dc8e0bd883e09b76c2bd53a5315683773e44d50085c7d6b8832b6291",
-          "scenario": "ce_trend",
-          "geography_kind": "county",
-          "geography_id": null,
-          "county_vintage": "2020",
-          "as_of": null
-        },
-        "legacy_input_renames": {}
-      }
-    },
-    "pinned_2027": {
-      "seconds": 44.3,
-      "peak_rss_gib": 3.53,
-      "policyengine": "6.24.0",
-      "bundle": {
-        "managed_by": "policyengine.py",
-        "runtime_dataset": "populace_us_2024_acs_local_nyc",
-        "runtime_dataset_uri": "data/derived/populace_us_2024_acs_local_nyc.h5",
-        "runtime_dataset_source": "data/derived/populace_us_2024_acs_local_nyc.h5",
-        "data_selection": "explicit_local_unmanaged",
-        "compatibility_basis": "unverified_explicit_local_unmanaged",
-        "certified_by": null,
-        "country_id": "us",
-        "model_package": "policyengine-us",
-        "model_version": "2.2.2",
-        "policyengine_version": "6.24.0",
-        "runtime_packages": {
-          "policyengine": "6.24.0",
-          "policyengine-us": "2.2.2",
-          "policyengine-core": "3.34.10",
-          "spm-calculator": "1.1.0"
-        },
-        "runtime_dataset_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665",
-        "spm": {
-          "forecast_content_sha256": "335e6755dc8e0bd883e09b76c2bd53a5315683773e44d50085c7d6b8832b6291",
-          "scenario": "ce_trend",
-          "geography_kind": "county",
-          "geography_id": null,
-          "county_vintage": "2020",
-          "as_of": null
-        },
-        "legacy_input_renames": {}
-      }
+      "seconds": 76.5,
+      "peak_rss_gib": 3.89,
+      "policyengine_us": "2.189.0",
+      "policyengine_core": "3.43.0"
     },
     "dec2026_marginal_2027": {
-      "seconds": 85.7,
-      "peak_rss_gib": 4.44,
-      "policyengine": "6.24.0",
-      "bundle": {
-        "managed_by": "policyengine.py",
-        "runtime_dataset": "populace_us_2024_acs_local_nyc",
-        "runtime_dataset_uri": "data/derived/populace_us_2024_acs_local_nyc.h5",
-        "runtime_dataset_source": "data/derived/populace_us_2024_acs_local_nyc.h5",
-        "data_selection": "explicit_local_unmanaged",
-        "compatibility_basis": "unverified_explicit_local_unmanaged",
-        "certified_by": null,
-        "country_id": "us",
-        "model_package": "policyengine-us",
-        "model_version": "2.2.2",
-        "policyengine_version": "6.24.0",
-        "runtime_packages": {
-          "policyengine": "6.24.0",
-          "policyengine-us": "2.2.2",
-          "policyengine-core": "3.34.10",
-          "spm-calculator": "1.1.0"
-        },
-        "runtime_dataset_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665",
-        "spm": {
-          "forecast_content_sha256": "335e6755dc8e0bd883e09b76c2bd53a5315683773e44d50085c7d6b8832b6291",
-          "scenario": "ce_trend",
-          "geography_kind": "county",
-          "geography_id": null,
-          "county_vintage": "2020",
-          "as_of": null
-        },
-        "legacy_input_renames": {}
-      }
+      "seconds": 98.4,
+      "peak_rss_gib": 4.43,
+      "policyengine_us": "2.189.0",
+      "policyengine_core": "3.43.0"
     },
     "dec2026_whole_2027": {
-      "seconds": 73.2,
+      "seconds": 111.4,
       "peak_rss_gib": 4.44,
-      "policyengine": "6.24.0",
-      "bundle": {
-        "managed_by": "policyengine.py",
-        "runtime_dataset": "populace_us_2024_acs_local_nyc",
-        "runtime_dataset_uri": "data/derived/populace_us_2024_acs_local_nyc.h5",
-        "runtime_dataset_source": "data/derived/populace_us_2024_acs_local_nyc.h5",
-        "data_selection": "explicit_local_unmanaged",
-        "compatibility_basis": "unverified_explicit_local_unmanaged",
-        "certified_by": null,
-        "country_id": "us",
-        "model_package": "policyengine-us",
-        "model_version": "2.2.2",
-        "policyengine_version": "6.24.0",
-        "runtime_packages": {
-          "policyengine": "6.24.0",
-          "policyengine-us": "2.2.2",
-          "policyengine-core": "3.34.10",
-          "spm-calculator": "1.1.0"
-        },
-        "runtime_dataset_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665",
-        "spm": {
-          "forecast_content_sha256": "335e6755dc8e0bd883e09b76c2bd53a5315683773e44d50085c7d6b8832b6291",
-          "scenario": "ce_trend",
-          "geography_kind": "county",
-          "geography_id": null,
-          "county_vintage": "2020",
-          "as_of": null
-        },
-        "legacy_input_renames": {}
-      }
+      "policyengine_us": "2.189.0",
+      "policyengine_core": "3.43.0"
     },
     "campaign_marginal_2027": {
-      "seconds": 112.9,
-      "peak_rss_gib": 4.44,
-      "policyengine": "6.24.0",
-      "bundle": {
-        "managed_by": "policyengine.py",
-        "runtime_dataset": "populace_us_2024_acs_local_nyc",
-        "runtime_dataset_uri": "data/derived/populace_us_2024_acs_local_nyc.h5",
-        "runtime_dataset_source": "data/derived/populace_us_2024_acs_local_nyc.h5",
-        "data_selection": "explicit_local_unmanaged",
-        "compatibility_basis": "unverified_explicit_local_unmanaged",
-        "certified_by": null,
-        "country_id": "us",
-        "model_package": "policyengine-us",
-        "model_version": "2.2.2",
-        "policyengine_version": "6.24.0",
-        "runtime_packages": {
-          "policyengine": "6.24.0",
-          "policyengine-us": "2.2.2",
-          "policyengine-core": "3.34.10",
-          "spm-calculator": "1.1.0"
-        },
-        "runtime_dataset_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665",
-        "spm": {
-          "forecast_content_sha256": "335e6755dc8e0bd883e09b76c2bd53a5315683773e44d50085c7d6b8832b6291",
-          "scenario": "ce_trend",
-          "geography_kind": "county",
-          "geography_id": null,
-          "county_vintage": "2020",
-          "as_of": null
-        },
-        "legacy_input_renames": {}
-      }
+      "seconds": 109.9,
+      "peak_rss_gib": 4.42,
+      "policyengine_us": "2.189.0",
+      "policyengine_core": "3.43.0"
     },
     "campaign_whole_2027": {
-      "seconds": 105.7,
-      "peak_rss_gib": 4.44,
-      "policyengine": "6.24.0",
-      "bundle": {
-        "managed_by": "policyengine.py",
-        "runtime_dataset": "populace_us_2024_acs_local_nyc",
-        "runtime_dataset_uri": "data/derived/populace_us_2024_acs_local_nyc.h5",
-        "runtime_dataset_source": "data/derived/populace_us_2024_acs_local_nyc.h5",
-        "data_selection": "explicit_local_unmanaged",
-        "compatibility_basis": "unverified_explicit_local_unmanaged",
-        "certified_by": null,
-        "country_id": "us",
-        "model_package": "policyengine-us",
-        "model_version": "2.2.2",
-        "policyengine_version": "6.24.0",
-        "runtime_packages": {
-          "policyengine": "6.24.0",
-          "policyengine-us": "2.2.2",
-          "policyengine-core": "3.34.10",
-          "spm-calculator": "1.1.0"
-        },
-        "runtime_dataset_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665",
-        "spm": {
-          "forecast_content_sha256": "335e6755dc8e0bd883e09b76c2bd53a5315683773e44d50085c7d6b8832b6291",
-          "scenario": "ce_trend",
-          "geography_kind": "county",
-          "geography_id": null,
-          "county_vintage": "2020",
-          "as_of": null
-        },
-        "legacy_input_renames": {}
-      }
+      "seconds": 92.3,
+      "peak_rss_gib": 4.45,
+      "policyengine_us": "2.189.0",
+      "policyengine_core": "3.43.0"
     }
   },
   "gate_passes": false

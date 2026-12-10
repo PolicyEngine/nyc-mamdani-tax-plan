@@ -1,0 +1,39 @@
+{
+  "script_sha256": "f557bde6c11230b2b4b0338a55702f641e2d0634fb41f90b6396d6c6ad33d7f3",
+  "source": "data/releases/microcosm-us-2024-national/populace-us-2024-spm-20260915/populace_us_2024.h5",
+  "source_sha256": "6496cc4393d4d3c6574f76eca231de5898c803b9067645591fd5c4d3e65aee84",
+  "state_fips": 36,
+  "county_fips": null,
+  "rows": {
+    "household": {
+      "source": 57240,
+      "subset": 2166
+    },
+    "person": {
+      "source": 166321,
+      "subset": 6263
+    },
+    "tax_unit": {
+      "source": 79729,
+      "subset": 3229
+    },
+    "spm_unit": {
+      "source": 59900,
+      "subset": 2276
+    },
+    "family": {
+      "source": 65206,
+      "subset": 2475
+    },
+    "marital_unit": {
+      "source": 130729,
+      "subset": 5031
+    }
+  },
+  "household_weight_sum": {
+    "source": 122537091.8856833,
+    "subset": 7522431.530461671
+  },
+  "output": "data/derived/populace_us_2024_ny.h5",
+  "output_sha256": "7b98b249924b23839aff60514cf8b8ddadabd62c83270c749900e40fdc1b0524"
+}

@@ -2,7 +2,7 @@
 
 Usage: uv run python analysis/diagnostics.py <runs dir> <NYC cut manifest> <out json>
 
-Reads the pinned 2024 run (checked by summarize.load) and the NYC cut it ran on,
+Reads the 2024 baseline run (checked by summarize.load) and the NYC cut it ran on,
 and writes how concentrated the weight of NYC's tax units over $1 million of NY
 AGI is: the share on the heaviest records, the heaviest record, the share on
 households the local-area file carries over from the national file, and the
@@ -49,7 +49,7 @@ def main(runs_dir: str, manifest_path: str, out_path: str) -> None:
     dataset_sha = manifest["output_sha256"]
     if sha256(Path(manifest["output"])) != dataset_sha:
         raise AssertionError("the NYC cut differs from its manifest")
-    run = load(Path(runs_dir), "pinned", BENCHMARK_YEAR, dataset_sha)
+    run = load(Path(runs_dir), "baseline", BENCHMARK_YEAR, dataset_sha)
     check_nyc_only(run)
 
     with pd.HDFStore(manifest["output"], "r") as store:

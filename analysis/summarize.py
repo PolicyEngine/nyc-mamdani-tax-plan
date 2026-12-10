@@ -4,7 +4,8 @@ Usage: uv run python analysis/summarize.py <runs dir> <out dir> <NYC cut manifes
 
 Reads ``<scenario>_<year>.npz`` files written by run_scenario.py and writes
 ``summary.json`` and ``tables.md``. It refuses any run whose metadata names a
-different scenario, year, plan, dataset or code than the current files. Every weighted figure is a MicroSeries sum or
+different scenario, year, plan, dataset, code or policyengine-us version than the
+current files and environment. Every weighted figure is a MicroSeries sum or
 groupby over the simulation's own weights; raw weight arrays are read only for
 record counts and the Kish effective sample size.
 """
@@ -12,6 +13,7 @@ record counts and the Kish effective sample size.
 import hashlib
 import json
 import sys
+from importlib.metadata import version
 from pathlib import Path
 
 import numpy as np
@@ -38,7 +40,7 @@ TI_CLASSES = [
 ]
 
 
-CODE_FILES = ["reform.py", "run_scenario.py"]
+CODE_FILES = ["dataset.py", "reform.py", "run_scenario.py"]
 RUN_META: dict = {}
 
 
@@ -56,6 +58,7 @@ def load(runs: Path, scenario: str, year: int, dataset_sha256: str) -> dict:
         "year": year,
         "dataset_sha256": dataset_sha256,
         "code_sha256": {name: sha256(here / name) for name in CODE_FILES},
+        "policyengine_us": version("policyengine-us"),
         "plan": json.loads(json.dumps(PLANS[scenario].__dict__))
         if scenario in PLANS
         else None,
@@ -64,7 +67,8 @@ def load(runs: Path, scenario: str, year: int, dataset_sha256: str) -> dict:
         if meta.get(key) != value:
             raise AssertionError(f"{path.name}: stale or mismatched {key}")
     RUN_META[path.stem] = {
-        k: meta[k] for k in ["seconds", "peak_rss_gib", "policyengine", "bundle"]
+        k: meta[k]
+        for k in ["seconds", "peak_rss_gib", "policyengine_us", "policyengine_core"]
     }
     with np.load(path) as f:
         return {k: f[k] for k in f.files}
@@ -223,7 +227,7 @@ def money(x, unit: float = 1e9, digits: int = 2) -> str:
 
 
 def tables(summary: dict) -> str:
-    lines = ["## Benchmark: NYC tax units by NY AGI, tax year 2024 (pinned law)", ""]
+    lines = ["## Benchmark: NYC tax units by NY AGI, tax year 2024 (current law)", ""]
     lines.append(
         "| NY AGI class | Tax units | Records | Kish n | NY AGI ($B) | NYC TI ($B) "
         "| NYC tax before credits ($B) |"
@@ -276,31 +280,37 @@ def main(runs_dir: str, out_dir: str, manifest_path: str) -> None:
     dataset_sha = manifest["output_sha256"]
     if sha256(Path(manifest["output"])) != dataset_sha:
         raise AssertionError("the NYC cut differs from its manifest")
-    pinned_2024 = load(runs, "pinned", BENCHMARK_YEAR, dataset_sha)
+    base_2024 = load(runs, "baseline", BENCHMARK_YEAR, dataset_sha)
     base = load(runs, "baseline", YEAR, dataset_sha)
-    pinned = load(runs, "pinned", YEAR, dataset_sha)
-    assert_static(base, pinned)
     plans = {key: load(runs, key, YEAR, dataset_sha) for key in PLANS}
     summary = {
         "dataset": {
             "nyc_cut_sha256": dataset_sha,
             "nyc_cut_manifest": manifest,
         },
-        "benchmark_2024": benchmark(pinned_2024),
+        "benchmark_2024": benchmark(base_2024),
         "baseline_2027": benchmark(base),
-        "rate_extension_2027": {
-            "nyc_tax_pinned": float(
-                ms(pinned, "tax_unit", pinned["tax_unit.nyc_income_tax"]).sum()
-            ),
-            "nyc_tax_with_extension": float(
-                ms(base, "tax_unit", base["tax_unit.nyc_income_tax"]).sum()
-            ),
-        },
+        "nyc_income_tax_2027": float(
+            ms(base, "tax_unit", base["tax_unit.nyc_income_tax"]).sum()
+        ),
         "plans": {key: compare(base, plans[key], key) for key in PLANS},
         "runs": RUN_META,
     }
     gate_path = out / "gate.json"
     gate = json.loads(gate_path.read_text()) if gate_path.exists() else None
+    if gate is not None:
+        # benchmark_gate imports this module, so import it here, not at the top.
+        from benchmark_gate import gate as check_gate
+
+        # Trust gate.json only if the checked 2024 baseline, the current gate
+        # and the current tax records reproduce it.
+        expected = {
+            "nyc_cut_sha256": dataset_sha,
+            "benchmark_2024": summary["benchmark_2024"],
+            **check_gate(summary["benchmark_2024"]),
+        }
+        if any(gate.get(key) != value for key, value in expected.items()):
+            raise AssertionError("gate.json is stale: rerun benchmark_gate.py")
     summary["gate_passes"] = None if gate is None else gate["passes"]
     (out / "summary.json").write_text(json.dumps(summary, indent=2))
     text = tables(summary)

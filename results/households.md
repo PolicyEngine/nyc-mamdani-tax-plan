@@ -1,4 +1,4 @@
-Change in 2027 NYC income tax, PolicyEngine-US 2.184.2.
+Change in 2027 NYC income tax, PolicyEngine-US 2.189.0.
 
 | Household | NYC taxable income | NYC income tax now | December plan, marginal | December plan, whole income | Campaign plan, marginal | Campaign plan, whole income |
 |---|---:|---:|---:|---:|---:|---:|

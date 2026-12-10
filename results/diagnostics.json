@@ -1,22 +1,22 @@
 {
   "dataset_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665",
   "units_over_1m_ny_agi": {
-    "records": 266,
-    "weighted": 130043.80217797923,
-    "share_on_top_records": 0.8356700670893418,
+    "records": 274,
+    "weighted": 130526.28841395545,
+    "share_on_top_records": 0.832581039506567,
     "top_records": 5,
     "heaviest_record": {
       "weight": 65164.265625,
-      "ny_agi": 1151854.75
+      "ny_agi": 1277113.125
     },
     "donor_records": 25,
-    "share_on_donor_records": 0.8500894009752092,
-    "largest_ny_agi": 5501535.5
+    "share_on_donor_records": 0.8469470727875034,
+    "largest_ny_agi": 5480035.5
   },
   "units_over_2_5m_nyc_taxable_income": {
-    "records": 8,
-    "weighted": 365.3647386119701,
-    "nyc_taxable_income": 1116232928.4302235
+    "records": 11,
+    "weighted": 779.2058946178295,
+    "nyc_taxable_income": 2206819649.789774
   },
   "donor_households": {
     "spine": "asec_puf",

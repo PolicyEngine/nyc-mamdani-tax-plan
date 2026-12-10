@@ -1,17 +1,16 @@
 # /// script
 # requires-python = ">=3.12,<3.13"
 # dependencies = [
-#     "policyengine-us==2.184.2",
+#     "policyengine-us==2.189.0",
 #     "matplotlib==3.11.2",
 # ]
 # ///
 """Hypothetical New York City households under each plan, tax year 2027.
 
-This runs policyengine-us 2.184.2 directly, not the policyengine.py bundle. The
-bundle pins policyengine-us 2.2.2, which cuts NYC's rates from 2027 and levies
-the contributed campaign-plan reform once per tax-unit member. 2.184.2 carries
-NYC's current rates through 2029 (PolicyEngine/policyengine-us#9664) and levies
-that reform once per tax unit (#9683), so these runs need no baseline correction.
+This runs policyengine-us directly, at the version locked in households.py.lock,
+the same version the population runs use. That version carries NYC's current
+rates through 2029 (PolicyEngine/policyengine-us#9664) and levies the contributed
+campaign-plan reform once per tax unit (#9683).
 
 Every figure is a PolicyEngine-US household simulation. Before writing anything,
 the script checks that:
@@ -48,6 +47,7 @@ from reform import (
 )
 from situations import build_situation
 
+PE_US = version("policyengine-us")
 YEAR = 2027
 MANHATTAN = "NEW_YORK_COUNTY_NY"
 CONTRIB = {"gov.local.ny.mamdani_income_tax.in_effect": {"2026-01-01.2100-12-31": True}}
@@ -238,7 +238,7 @@ def chart(sweep: dict, path: Path) -> None:
     axes[0].set_ylabel("Extra NYC income tax ($ thousand)")
     axes[0].legend(frameon=False, loc="upper left")
     fig.suptitle(
-        "Single Manhattan filer, tax year 2027 (PolicyEngine-US 2.184.2)",
+        f"Single Manhattan filer, tax year 2027 (PolicyEngine-US {PE_US})",
         x=0.01,
         ha="left",
         color="#666666",
