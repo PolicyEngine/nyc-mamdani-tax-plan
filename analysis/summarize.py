@@ -298,6 +298,19 @@ def main(runs_dir: str, out_dir: str, manifest_path: str) -> None:
     }
     gate_path = out / "gate.json"
     gate = json.loads(gate_path.read_text()) if gate_path.exists() else None
+    if gate is not None:
+        # benchmark_gate imports this module, so import it here, not at the top.
+        from benchmark_gate import gate as check_gate
+
+        # Trust gate.json only if the checked 2024 baseline, the current gate
+        # and the current tax records reproduce it.
+        expected = {
+            "nyc_cut_sha256": dataset_sha,
+            "benchmark_2024": summary["benchmark_2024"],
+            **check_gate(summary["benchmark_2024"]),
+        }
+        if any(gate.get(key) != value for key, value in expected.items()):
+            raise AssertionError("gate.json is stale: rerun benchmark_gate.py")
     summary["gate_passes"] = None if gate is None else gate["passes"]
     (out / "summary.json").write_text(json.dumps(summary, indent=2))
     text = tables(summary)

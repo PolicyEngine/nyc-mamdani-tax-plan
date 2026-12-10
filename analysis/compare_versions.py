@@ -20,7 +20,7 @@ AGI by cause, from the cut and the two runs:
   subtracts since #9422. Both are summed over each unit's head and spouse,
   since policyengine-us leaves dependents' income out of gross income.
 - What remains of each unit's change, grouped by the first of these it meets:
-  - its head or spouse differs between the versions (2.2.2 assigned them by
+  - its set of head and spouse differs between the versions (2.2.2 assigned them by
     age; since #9617 policyengine-us reads the roles the file stores);
   - a head or spouse has disability benefits (counted in gross income since
     #10185);
@@ -136,12 +136,14 @@ def main(old_path: str, new_path: str, dataset: str, out_path: str) -> None:
     new_meta = json.loads(new_npz.with_suffix(".json").read_text())
     cut_sha = sha256(cut)
     expected = {
-        "old": (old_meta, OLD_VERSION),
-        "new": (new_meta, version("policyengine-us")),
+        "old": (old_meta, OLD_VERSION, "pinned"),
+        "new": (new_meta, version("policyengine-us"), "baseline"),
     }
-    for name, (meta, want) in expected.items():
+    for name, (meta, want, scenario) in expected.items():
         if model_version(meta) != want:
             raise AssertionError(f"{name} run used {model_version(meta)}, not {want}")
+        if meta["scenario"] != scenario or meta.get("plan") is not None:
+            raise AssertionError(f"{name} run is not the {scenario} scenario")
         if meta["year"] != 2024 or meta["dataset_sha256"] != cut_sha:
             raise AssertionError(f"{name} run is not a 2024 run on this NYC cut")
     old, new = dict(np.load(old_npz)), dict(np.load(new_npz))
