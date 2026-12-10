@@ -50,8 +50,10 @@ Scenarios:
   2.189.0 uprates dollar inputs per capita (PolicyEngine/policyengine-us#9526).
   The number of filers grows with population. Thresholds stay at $1 million and
   $2.5 million. Filers below $1 million in 2024 can cross it by 2027, so the 2027
-  populations add DTF's NYC full-year residents with NY AGI of $500,000-999,999
-  (64,447 returns), fitted and grown the same way with their own income mix.
+  populations add DTF's filers with NY AGI of $500,000-999,999 (64,447 returns),
+  fitted and grown the same way with their own income mix. DTF's rows are
+  full-year New York State residents who lived in the city at the end of the
+  year, so they include people who moved into the city during the year.
 - **2027, low and high:** the central incomes moved down or up by one standard
   deviation of each class's year-over-year change in taxable income. The June
   report gives about 15, 20 and 38 percentage points for the three classes in
@@ -67,12 +69,22 @@ tax) on capital gains and on the dividend share of dividends and interest, and
 income mix in the scenario's year. The tables don't split dividends from
 interest, so the dividend share is DTF's for NYC filers over $1 million (39%),
 and every dividend counts as qualified. Short-term gains, taxed as ordinary
-income, sit in capital gains. Revenue is the city's: the plan's tax on the new
+income, sit in capital gains. The state part is New York's bracket rate for each
+class (Tax Law § 601): 6.85% for $500,000-999,999, 9.65% for $1-5 million, 10.3%
+for $5-10 million and 10.9% for $10 million and over. The first class's crossers
+end just over $1 million (at most $1,075,630 of taxable income in the central
+case), below the 9.65% bracket, which starts at $1,077,550 for single filers.
+The class rates are representative, since the brackets depend on filing status:
+9.65% overstates the rate for joint filers in the $1-5 million class below
+$2,155,350, and 10.9% applies only above $25 million, where the fit puts filers
+with 72% of the $10 million-and-over class's taxable income. Revenue is the city's: the plan's tax on the new
 income, plus the city's existing 3.876% top rate on the change in income. ``e``
 is the elasticity of taxable income; 1.1 is the value the Comptroller's 2023
 report "Raising Revenues" uses.
 
-Not modeled: part-year residents (the tables cover full-year residents only),
+Not modeled: part-year residents (the Comptroller's tables cover full-year
+residents only; DTF's filers who moved into the city count here as full-year,
+though they figure city tax for part of the year on Form IT-360.1),
 bunching below each threshold under the whole-income reading, migration beyond
 what the elasticity captures, timing of collections across fiscal years, and the
 December plan's business taxes.
@@ -131,7 +143,7 @@ DTF = {
 
 @dataclass(frozen=True)
 class AGIClass:
-    """One NY AGI class of full-year NYC residents, tax year 2024."""
+    """One NY AGI class of full-year residents, tax year 2024."""
 
     label: str
     lower: float
@@ -158,8 +170,9 @@ TY2024 = (
         "$10M+", 10e6, INF, 2_500, 96.4e9, 94.4e9, 14.7e9, 36.0e9, 27.7e9, 11.4e9, 0.38
     ),
 )
-# DTF's NYC full-year residents with NY AGI of $500,000-999,999, the 2024 filers
-# who can cross $1 million of taxable income by 2027. Capital gains are DTF's
+# DTF's full-year New York State residents who lived in the city at the end of
+# 2024, with NY AGI of $500,000-999,999: the filers who can cross $1 million of
+# taxable income by 2027. Capital gains are DTF's
 # gains less losses from capital and supplemental income; business income adds
 # business and farm income to rent, royalty, partnership, estate and trust
 # income. The year-over-year SD is the $1M-$5M class's (none is published).
@@ -207,9 +220,12 @@ MEDICARE_OR_NIIT = 0.03  # blend of 2.35% on wages and 3.8% on investment income
 FEDERAL_ORDINARY_RATE = FEDERAL_TOP_RATE + MEDICARE_OR_NIIT
 FEDERAL_PREFERENTIAL_RATE = 0.20 + 0.038  # long-term gains and qualified dividends
 DIVIDEND_SHARE = DTF["dividends"] / (DTF["dividends"] + DTF["interest"])
-# The $500K-$1M class's filers face the state's top rate once they cross $1M.
+# New York's bracket rate for each class (Tax Law § 601; policyengine-us 2.189.0's
+# gov.states.ny.tax.income.main). The $500K-$1M class's crossers stay in the 6.85%
+# bracket, which runs to $1,077,550 for single filers and $2,155,350 for joint
+# filers. The other rates are representative: see the module docstring.
 STATE_RATE_BY_CLASS = {
-    "$500K-$1M": 0.0965,
+    "$500K-$1M": 0.0685,
     "$1M-$5M": 0.0965,
     "$5M-$10M": 0.103,
     "$10M+": 0.109,
@@ -540,6 +556,11 @@ def fmt_b(x: float) -> str:
     return f"${x / 1e9:,.2f}B"
 
 
+def fmt_m(x: float) -> str:
+    """Millions, rounded down to $0.1M, for "more than" statements."""
+    return f"${int(x / 1e5) / 10:,.1f}M"
+
+
 def to_markdown(r: dict) -> str:
     d = r["distribution_2024"]
     dtf_bound = DTF["taxable_income"] - DTF["returns"] * 1e6
@@ -549,6 +570,11 @@ def to_markdown(r: dict) -> str:
         d["returns_over_2_5m_ti"] - d["returns_over_2_5m_from_5m_plus_classes"]
     )
     fit_ti = d["ti_above_2_5m"] - d["ti_above_2_5m_from_5m_plus_classes"]
+    class_bound = class_ti - 1e6 * comptroller_returns
+    fit_adds = d["ti_above_1m"] - class_bound
+    over_5m = [c for c in TY2024 if c.lower >= 5e6]
+    ratios = " and ".join(f"{c.taxable_income / c.agi:.1%}" for c in over_5m)
+    min_ti_5m = min(c.lower * c.taxable_income / c.agi for c in over_5m)
     x = r["crossers_2027_central"]
     lines = [
         (
@@ -577,24 +603,38 @@ def to_markdown(r: dict) -> str:
             f"{DTF['returns']:,} returns over $1M of NY AGI, less $1M a return, or "
             f"{fmt_b(dtf_bound)}. The figure here, from the Comptroller's NY AGI "
             f"classes, is {1 - d['ti_above_1m'] / dtf_bound:.1%} lower. Both group "
-            "returns by NY AGI, so the gap is in the source totals, not the fit: "
-            f"the Comptroller's tables count {comptroller_returns:,.0f} returns and "
-            f"{fmt_b(COMPTROLLER_TI_TOTAL)} of taxable income (Table F-14's total "
-            f"row; its class rows sum to {fmt_b(class_ti)}). The gate has no check "
-            "above $2.5M."
+            "returns by NY AGI, and the gap is almost entirely in the source "
+            f"totals: the Comptroller's tables count {comptroller_returns:,.0f} "
+            f"returns and {fmt_b(class_ti)} of taxable income in their class rows "
+            f"({fmt_b(COMPTROLLER_TI_TOTAL)} in Table F-14's total row), which less "
+            f"$1M a return is {fmt_b(class_bound)}. The fit adds "
+            f"${fit_adds / 1e6:,.1f} million, because filers with NY AGI just over "
+            "$1M have taxable income just under it. The gate has no check above "
+            "$2.5M."
         ),
         "",
         (
-            "Of the returns over $2.5M, the tables' $5M-and-over classes give "
-            f"{d['returns_over_2_5m_from_5m_plus_classes']:,.0f} directly, with "
-            f"{fmt_b(d['ti_above_2_5m_from_5m_plus_classes'])} of taxable income "
-            f"above $2.5M. The other {fit_returns:,.0f} returns and {fmt_b(fit_ti)} "
-            "come from the Pareto fit inside the $1M-$5M class."
+            "Of the returns over $2.5M, "
+            f"{d['returns_over_2_5m_from_5m_plus_classes']:,.0f} come from the "
+            "tables' $5M-and-over classes, which count that many returns over $5M "
+            "of NY AGI. At those classes' ratios of taxable income to AGI "
+            f"({ratios}), each has more than {fmt_m(min_ti_5m)} of taxable income, "
+            "so their "
+            f"{fmt_b(d['ti_above_2_5m_from_5m_plus_classes'])} above $2.5M follows "
+            f"from the class totals. The other {fit_returns:,.0f} returns and "
+            f"{fmt_b(fit_ti)} come from the Pareto fit inside the $1M-$5M class."
         ),
         "",
         (
-            "## Implied annual NYC revenue from full-year residents, by plan, reading "
-            "and scenario (static)"
+            "## Implied annual NYC revenue from full-year state residents living in "
+            "NYC, by plan, reading and scenario (static)"
+        ),
+        "",
+        (
+            "The Comptroller's tables cover full-year residents. The 2027 columns "
+            "add DTF's filers with NY AGI of $500K-$1M, full-year New York State "
+            "residents who lived in NYC at the end of the year, so they include "
+            "people who moved into the city during the year."
         ),
         "",
         "| Plan | " + " | ".join(r["scenarios"][s] for s in r["scenarios"]) + " |",
@@ -606,8 +646,8 @@ def to_markdown(r: dict) -> str:
     lines += [
         "",
         (
-            "## Implied tax year 2027 revenue from full-year residents (central "
-            "growth), by elasticity"
+            "## Implied tax year 2027 revenue from full-year state residents living "
+            "in NYC (central growth), by elasticity"
         ),
         "",
         "| Plan | " + " | ".join(f"e = {e}" for e in r["elasticities"]) + " |",

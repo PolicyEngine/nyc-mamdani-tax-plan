@@ -1,7 +1,9 @@
 """Checks of the tax-table benchmark (analysis/tax_table_benchmark.py).
 
-Needs only numpy, pytest and hypothesis, so it also runs without the project's
-PolicyEngine environment:
+    uv run --frozen pytest tests/test_tax_table_benchmark.py
+
+They need only numpy, pytest and hypothesis, so they also run without the
+project's PolicyEngine environment:
 
     uv run --no-project --python 3.12 --with numpy==2.3.5 --with pytest==9.2.0 \
         --with hypothesis==6.170.35 pytest tests/test_tax_table_benchmark.py
@@ -149,6 +151,17 @@ def test_2027_adds_filers_who_cross_1m():
     whole = np.sum(tb.extra_tax(ti27[below], b, "whole") * w27[below])
     marginal = np.sum(tb.extra_tax(ti27[below], b, "marginal") * w27[below])
     assert whole > 10 * marginal > 0
+
+
+def test_crossers_stay_in_the_6_85_bracket():
+    """Every central-case crosser is below New York's 9.65% bracket."""
+    ti, _, _, labels = tb.build_population("2027_central")
+    crossers = (labels == tb.BELOW_THRESHOLD.label) & (ti > 1e6)
+    assert crossers.any()
+    # 9.65% starts at $1,077,550 of taxable income for single filers (Tax Law § 601)
+    # and higher for the other filing statuses.
+    assert ti[crossers].max() < 1_077_550
+    assert tb.STATE_RATE_BY_CLASS[tb.BELOW_THRESHOLD.label] == 0.0685
 
 
 def test_federal_rate_weights_the_income_mix():
