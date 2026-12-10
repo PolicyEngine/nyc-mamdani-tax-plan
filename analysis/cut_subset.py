@@ -1,4 +1,4 @@
-"""Cut New York State or New York City rows out of the certified local-area dataset.
+"""Cut New York State or New York City rows out of a certified US dataset.
 
 Usage: uv run python analysis/cut_subset.py <source .h5> <output .h5> <manifest .json> [--nyc]
 
@@ -6,14 +6,14 @@ With ``--nyc``, keep only households in the five boroughs (county FIPS 36005,
 36047, 36061, 36081, 36085); households elsewhere pay no NYC income tax, so the
 reform cannot change them.
 
-policyengine.py's managed surface can't scope the certified local-area file
-(``populace_us_2024_acs_local``) to one state, because that file carries legacy
-SPM declarations, and a national run over its 1.6M households needs far more
-memory than one state. So this script keeps every household with state FIPS 36
-and every person and group entity that belongs to one, leaving all columns and
-weights unchanged. The analysis then runs on the subset as an explicit local
-(unmanaged) dataset, and the manifest records the source hash, row counts and
-weight sums so the cut can be checked and rebuilt.
+A run over all 1.6M households of the local-area file
+(``populace_us_2024_acs_local``) needs far more memory than one state. So this
+script keeps every household with state FIPS 36 and every person and group
+entity that belongs to one, leaving all columns and weights unchanged. The
+analysis then runs on the subset as a local dataset, and the manifest records the
+source hash, row counts and weight sums so the cut can be checked and rebuilt.
+The national file (``populace_us_2024``) has no staging-metadata table, so the
+cut copies that table only when the source has it.
 """
 
 import hashlib
@@ -53,7 +53,12 @@ def main(
         person = store["/person"]
         groups = {name: store[f"/{name}"] for name in GROUP_ENTITIES}
         time_period = store["/_time_period"]
-        staging_metadata = store["/_populace_staging_metadata"]
+        # HDFStore.get takes no default, so test membership first.
+        staging_metadata = (
+            store["/_populace_staging_metadata"]  # noqa: SIM401
+            if "/_populace_staging_metadata" in store
+            else None
+        )
 
     keep_hh = household["state_fips"] == state_fips
     if nyc:
@@ -102,7 +107,8 @@ def main(
         for name, frame in out.items():
             store.put(f"/{name}", frame.reset_index(drop=True), format="fixed")
         store.put("/_time_period", time_period, format="table")
-        store.put("/_populace_staging_metadata", staging_metadata, format="table")
+        if staging_metadata is not None:
+            store.put("/_populace_staging_metadata", staging_metadata, format="table")
     manifest["output"] = output
     manifest["output_sha256"] = sha256(output)
     with open(manifest_path, "w") as f:

@@ -1,0 +1,212 @@
+{
+  "inputs": {
+    "nyc_cut_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665",
+    "old": {
+      "run": "pinned_2024.npz",
+      "run_sha256": "4ef6ed9255e8656d868c4f025650b06a06b666f3c0e586517d1d52d2391a2655",
+      "scenario": "pinned",
+      "policyengine_us": "2.2.2"
+    },
+    "new": {
+      "run": "baseline_2024.npz",
+      "run_sha256": "b4387181f2b0de35ff7d8f1a90f83d185db7d0b112de36c68fc49303baa50ed9",
+      "scenario": "baseline",
+      "policyengine_us": "2.189.0"
+    }
+  },
+  "over_1m_ny_agi": {
+    "old": {
+      "tax_units": 266,
+      "weighted": 130043.80217797923
+    },
+    "new": {
+      "tax_units": 274,
+      "weighted": 130526.28841395545
+    }
+  },
+  "taxable_income_above_1m": {
+    "old": 33405034991.454384,
+    "new": 41205289743.139915
+  },
+  "totals": {
+    "employment_income": {
+      "all_old": 318610655135.05206,
+      "all_new": 318610655135.05206,
+      "over_1m_old": 99540122135.88313,
+      "over_1m_new": 99701265002.70522,
+      "tax_units_changed": 0
+    },
+    "long_term_capital_gains": {
+      "all_old": 39562039957.77872,
+      "all_new": 39562039957.77872,
+      "over_1m_old": 9999470155.09005,
+      "over_1m_new": 10024404331.683168,
+      "tax_units_changed": 0
+    },
+    "adjusted_gross_income": {
+      "all_old": 496670416587.39197,
+      "all_new": 508101572116.0989,
+      "over_1m_old": 165532185973.23636,
+      "over_1m_new": 174953125118.85236,
+      "tax_units_changed": 6658
+    },
+    "ny_agi": {
+      "all_old": 481464694496.7156,
+      "all_new": 489386142592.72675,
+      "over_1m_old": 165272136259.5254,
+      "over_1m_new": 174205548435.9202,
+      "tax_units_changed": 3374
+    },
+    "ny_taxable_income": {
+      "all_old": 424588600486.04486,
+      "all_new": 432400555783.55164,
+      "over_1m_old": 163435209460.98645,
+      "over_1m_new": 171711721636.78598,
+      "tax_units_changed": 7149
+    },
+    "nyc_taxable_income": {
+      "all_old": 424588600486.04486,
+      "all_new": 432400555783.55164,
+      "over_1m_old": 163435209460.98645,
+      "over_1m_new": 171711721636.78598,
+      "tax_units_changed": 7149
+    },
+    "nyc_income_tax": {
+      "all_old": 14810309779.442219,
+      "all_new": 15123028944.36932,
+      "over_1m_old": 6312538938.689433,
+      "over_1m_new": 6633233150.340276,
+      "tax_units_changed": 7048
+    },
+    "ny_income_tax": {
+      "all_old": 27633800182.54884,
+      "all_new": 28380050483.00804,
+      "over_1m_old": 13531398267.80625,
+      "over_1m_new": 14313398455.333778,
+      "tax_units_changed": 7955
+    },
+    "income_tax": {
+      "all_old": 88869645936.1799,
+      "all_new": 92380332670.1438,
+      "over_1m_old": 50335590465.502304,
+      "over_1m_new": 54097446208.043,
+      "tax_units_changed": 7900
+    }
+  },
+  "federal_agi_change": {
+    "all": 11431155528.7068,
+    "over_1m": 8981255766.27085,
+    "estate_income": {
+      "all": 9496458259.477306,
+      "over_1m": 8485550273.892313
+    },
+    "state_income_tax_refunds": {
+      "all": 1936333932.588386,
+      "over_1m": 451176426.2523376
+    },
+    "rest": {
+      "head_or_spouse_changed": {
+        "tax_units": 577,
+        "change": -1015271410.3162328,
+        "tax_units_changed": {
+          "tax_units": 138,
+          "weighted": 67081.91617843857,
+          "over_1m_either_version": 0,
+          "largest_ny_agi_either_version": 778749.375
+        }
+      },
+      "disability_benefits": {
+        "tax_units": 5,
+        "change": 716760451.619236,
+        "tax_units_changed": {
+          "tax_units": 5,
+          "weighted": 46727.124697056635,
+          "over_1m_either_version": 0,
+          "largest_ny_agi_either_version": 253908.1875
+        }
+      },
+      "ira_contributions": {
+        "tax_units": 11746,
+        "change": 210019276.99765748,
+        "tax_units_changed": {
+          "tax_units": 1026,
+          "weighted": 362633.0871197389,
+          "over_1m_either_version": 34,
+          "largest_ny_agi_either_version": 3233597.5
+        }
+      },
+      "other": {
+        "tax_units": 35872,
+        "change": 86855018.34044237,
+        "tax_units_changed": {
+          "tax_units": 575,
+          "weighted": 42267.705831665735,
+          "over_1m_either_version": 3,
+          "largest_ny_agi_either_version": 1642056.375
+        }
+      }
+    }
+  },
+  "ny_agi_change": {
+    "all": 7921448096.011126,
+    "over_1m": 8493728797.049695,
+    "federal_agi_change_less_refunds": 9494821596.118414,
+    "rest_of_new_york_change": {
+      "head_or_spouse_changed": {
+        "tax_units": 577,
+        "change": 808785.4173552584,
+        "tax_units_changed": {
+          "tax_units": 7,
+          "weighted": 90.69642790185026,
+          "over_1m_either_version": 0,
+          "largest_ny_agi_either_version": 119444.5703125
+        }
+      },
+      "disability_benefits": {
+        "tax_units": 5,
+        "change": -139946190.7412518,
+        "tax_units_changed": {
+          "tax_units": 2,
+          "weighted": 19361.214950841277,
+          "over_1m_either_version": 0,
+          "largest_ny_agi_either_version": 90000.0
+        }
+      },
+      "retirement_distributions": {
+        "tax_units": 2396,
+        "change": -1429228414.1738825,
+        "tax_units_changed": {
+          "tax_units": 1530,
+          "weighted": 146546.6476141047,
+          "over_1m_either_version": 18,
+          "largest_ny_agi_either_version": 5501535.5
+        }
+      },
+      "other": {
+        "tax_units": 45222,
+        "change": -5007680.609507969,
+        "tax_units_changed": {
+          "tax_units": 87,
+          "weighted": 3615.2875645987224,
+          "over_1m_either_version": 0,
+          "largest_ny_agi_either_version": 126906.2421875
+        }
+      }
+    }
+  },
+  "taxable_income_above_1m_change": {
+    "all": 7800254751.685533,
+    "units_with_estate_income": 7905953926.375309,
+    "other_units": -105699174.68977529
+  },
+  "mortgage_interest_dropped": {
+    "tax_units": 6224,
+    "weighted": 244559.78750292212,
+    "interest": 2572396113.299215,
+    "over_1m_either_version": {
+      "tax_units": 38,
+      "weighted": 2539.1006479263306,
+      "interest": 80703021.70024852
+    }
+  }
+}

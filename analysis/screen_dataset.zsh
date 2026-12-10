@@ -25,18 +25,24 @@ OUT=results/screen/$TAG
 RUNS=$OUT/runs
 CUT=data/derived/${TAG}_nyc.h5
 MANIFEST=$OUT/data/nyc_subset_manifest.json
-mkdir -p $RUNS $OUT/data
+mkdir -p $RUNS $OUT/data data/derived
 
 step "cut New York City from $SOURCE"
 py analysis/cut_subset.py $SOURCE $CUT $MANIFEST --nyc
-step "run pinned 2024"
-py analysis/run_scenario.py $CUT 2024 pinned $RUNS/pinned_2024.npz
+step "run baseline 2024"
+py analysis/run_scenario.py $CUT 2024 baseline $RUNS/baseline_2024.npz
 step "benchmark gate"
-if ! py analysis/benchmark_gate.py $RUNS $OUT $MANIFEST; then
+# Exit 3 means the build fails the gate; anything else nonzero is a crash.
+gate_rc=0
+py analysis/benchmark_gate.py $RUNS $OUT $MANIFEST || gate_rc=$?
+if (( gate_rc == 3 )); then
   print -r -- "$(date -u +%H:%M:%SZ) done: the 2024 benchmark fails the gate, so no 2027 scenario runs"
   exit 0
+elif (( gate_rc != 0 )); then
+  print -r -- "$(date -u +%H:%M:%SZ) the benchmark gate crashed (exit $gate_rc)"
+  exit $gate_rc
 fi
-for scenario in pinned baseline dec2026_marginal dec2026_whole \
+for scenario in baseline dec2026_marginal dec2026_whole \
     campaign_marginal campaign_whole; do
   step "run $scenario 2027"
   py analysis/run_scenario.py $CUT 2027 $scenario $RUNS/${scenario}_2027.npz

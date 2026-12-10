@@ -21,14 +21,11 @@ base the Fair Share Act names. Thresholds are the same for every filing status,
 as in every source.
 
 policyengine-us carries a contributed version of the campaign plan
-(``policyengine_us.reforms.local.ny.mamdani_income_tax``). The version pinned by
-the latest policyengine.py bundle (policyengine-us 2.2.2) levies it once per
-tax-unit member, which multiplies the tax by the number of people in the tax
-unit. policyengine-us fixed that in PolicyEngine/policyengine-us#9683
-(2026-09-29), but the 2.2 release line that policyengine.py pins does not carry
-the fix. This module implements the fixed semantics so the analysis can run on
-the certified bundle. ``tests/`` checks it against a closed form, the baseline,
-and the fixed upstream reform.
+(``policyengine_us.reforms.local.ny.mamdani_income_tax``), which implements only
+the marginal reading, levied once per tax unit since
+PolicyEngine/policyengine-us#9683. This module implements every plan and reading.
+``tests/`` checks it against a closed form, the baseline, and the contributed
+reform.
 
 The reform wraps the baseline ``nyc_income_tax_before_credits`` formula rather
 than copying it, so a zero rate reproduces the baseline by construction.
@@ -36,7 +33,6 @@ than copying it, so a zero rate reproduces the baseline by construction.
 
 from dataclasses import dataclass
 
-from policyengine_core.reforms import Reform as CoreReform
 from policyengine_us.model_api import USD, YEAR, Reform, TaxUnit, Variable, where
 
 
@@ -159,12 +155,10 @@ def plan_reform(plan_key: str, start_year: int = 2026):
     return build_reform(plan.brackets, plan.mode, start_year)
 
 
-# Baseline correction. Chapter 127 of 2026 (A.11561 Part D, signed 2026-06-05)
-# extended NYC's resident income tax rates and its 14% additional tax through
-# taxable years beginning before 2030. policyengine-us 2.2.2 predates that and
-# drops the rates to the lower Tax Law § 1304(b) schedule from 2027.
-# policyengine-us fixed it upstream in PolicyEngine/policyengine-us#9664.
-# This keeps the 2026 schedule for 2027-2029, as #9664 does.
+# Chapter 127 of 2026 (A.11561 Part D, signed 2026-06-05) extended NYC's resident
+# income tax rates and its 14% additional tax through taxable years beginning
+# before 2030; policyengine-us encodes this since PolicyEngine/policyengine-us#9664.
+# tests/ and households.py check that the model's 2027 rates equal these 2026 ones.
 NYC_FILING_STATUSES = [
     "single",
     "joint",
@@ -173,16 +167,3 @@ NYC_FILING_STATUSES = [
     "separate",
 ]
 NYC_2026_RATES = [0.03078, 0.03762, 0.03819, 0.03876]
-
-
-def nyc_rate_extension_dict():
-    period = "2027-01-01.2029-12-31"
-    return {
-        f"gov.local.ny.nyc.tax.income.rates.{fs}[{i}].rate": {period: rate}
-        for fs in NYC_FILING_STATUSES
-        for i, rate in enumerate(NYC_2026_RATES)
-    }
-
-
-def nyc_rate_extension():
-    return CoreReform.from_dict(nyc_rate_extension_dict(), country_id="us")
