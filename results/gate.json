@@ -1,5 +1,5 @@
 {
-  "dataset": "data/derived/populace_us_2024_acs_local_ny.h5",
+  "nyc_cut_source": "data/derived/populace_us_2024_acs_local_ny.h5",
   "nyc_cut_sha256": "b147f50d0095598a7fc4038520ed383297cb2587dc8ba4f0e0825ed48a237665",
   "benchmark_2024": {
     "nyc_people": 8459795.483006533,

@@ -26,11 +26,13 @@ TY2024_NYC = {
     "returns_1m_plus": 41_322,
     "ny_agi_1m_plus": 189_661_071_619,
     "taxable_income_1m_plus": 185_940_603_836,
-    # The same row's federal AGI and its additions to federal AGI. DTF reports
-    # "other" additions as one figure; they include the add-back of
-    # pass-through entity tax credits (Form IT-225, codes A-219 and A-222).
+    # The same row's federal AGI and its additions to federal AGI: the four
+    # addition columns. DTF's "NY addition adjustments" column adjusts itemized
+    # deductions, not federal AGI, so it is left out. DTF reports "other"
+    # additions as one figure; they include the add-back of pass-through
+    # entity tax credits (Form IT-225, codes A-219 and A-222).
     "federal_agi_1m_plus": 181_251_653_047,
-    "ny_additions_1m_plus": 17_929_749_468,
+    "ny_additions_1m_plus": 17_888_429_006,
     "other_ny_additions_1m_plus": 17_279_291_232,
 }
 # In total, the returns over $1 million of NY AGI carry at least this much

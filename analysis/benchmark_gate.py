@@ -64,7 +64,7 @@ def main(runs_dir: str, out_dir: str, manifest_path: str) -> int:
     if sha256(Path(manifest["output"])) != dataset_sha:
         raise AssertionError("the NYC cut differs from its manifest")
     run = load(Path(runs_dir), "baseline", BENCHMARK_YEAR, dataset_sha)
-    result = {"dataset": manifest["source"], "nyc_cut_sha256": dataset_sha}
+    result = {"nyc_cut_source": manifest["source"], "nyc_cut_sha256": dataset_sha}
     result["benchmark_2024"] = benchmark(run)
     result.update(gate(result["benchmark_2024"]))
     (out / "gate.json").write_text(json.dumps(result, indent=2))
